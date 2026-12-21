@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{margin:0;background:#0c1918;color:#faf6e9;font:18px/1.3 system-ui,sans-serif;--gold:#f3ce8f;--line:#35504b;--light:#bed6ce}body.big{font-size:22px}button,input{font:inherit;color:inherit}button{background:none;border:none;padding:0;cursor:pointer;min-height:48px;touch-action:manipulation}button:active{filter:brightness(1.4)}:focus-visible{outline:3px solid var(--gold);outline-offset:1px}svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}header,main,nav{max-width:620px;margin:auto}header,nav,.row,.brand,#size{display:flex;align-items:center}header{justify-content:space-between;padding:8px 16px}.brand{gap:9px;font: bold 26px Georgia,serif;color:var(--gold)}.brand svg{width:36px;height:36px;stroke-width:1.2}.brand small{display:block;color:var(--light);font:500 15px system-ui}#size{justify-content:center;gap:6px;border:1px solid var(--line);border-radius:16px;padding:0 12px;font-weight:600;font-size:16px}#size b{font: bold 21px Georgia}main{padding:0 14px calc(110px + env(safe-area-inset-bottom))}article{text-align:center;border-radius:24px;background:radial-gradient(ellipse at 50% 0,#31584b,#183832 74%);border:1px solid #49675b;position:relative;overflow:hidden;padding:18px 10px 16px}h1,h2,p{margin:0}h1{font: bold 1.64em/1.14 Georgia,serif;letter-spacing:-.02em;margin:10px 0 5px;text-wrap:balance;overflow-wrap:anywhere}h2{font-size:1.07em;font-weight:600;display:flex;align-items:center;gap:9px;margin:20px 2px 10px}h2 svg{color:var(--gold);width:22px}h2:after{content:'';flex:1;height:1px;background:var(--line);margin-left:5px}.avatar{display:grid;place-items:center;width:48px;aspect-ratio:1;border-radius:50%;background:#34594e;color:#ceefdc;font:bold 20px Georgia;flex:none;overflow:hidden}.v1{background:#584734;color:#ffdea6}.v2{background:#374f63;color:#cae7ff}.v3{background:#564152;color:#ffd9e8}.avatar img{width:100%;height:100%;object-fit:cover;grid-area:1/1}.avatar span{grid-area:1/1}article .avatar{margin:auto;position:relative;width:86px;background:#16332d;color:var(--gold);font-size:34px;border:2px solid var(--gold);box-shadow:0 0 0 4px #203c36,0 0 0 5px #ae9866}.plant{position:absolute;top:3px;width:calc(50% - 46px);height:114px;color:#acc6a4;stroke-width:1.5;left:0}.flip{left:auto;right:0;transform:scaleX(-1)}article p{color:#d9e8dc;font-size:1em}.row,.tile{border:1px solid var(--line);background:#172c29;border-radius:17px;width:100%;gap:12px;padding:12px;text-align:left}.row+.row{margin-top:8px}.info{flex:1;min-width:0;display:block;overflow-wrap:anywhere;font-weight:600}.info small{display:block;font-weight:450;color:var(--light);font-size:.92em;margin-top:3px}.go{color:var(--gold);width:20px}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}.tile{display:flex;align-items:center;flex-direction:column;position:relative;gap:7px;text-align:center;padding:11px 6px}.tile .go{position:absolute;right:8px;top:22px}.tile .info{text-wrap:balance}.big .pair{grid-template-columns:1fr}.big .tile{flex-direction:row;text-align:left;padding:12px}.big .tile .go{position:static}nav{position:fixed;bottom:0;left:0;right:0;background:#122521;border-top:1px solid #425851;padding:5px 0 calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 22px #09141377}nav button{flex:1;display:grid;place-items:center;gap:3px;padding:5px;font-size:.95em;font-weight:600}nav svg{color:var(--gold)}nav button:disabled{opacity:.5;cursor:default}nav button[aria-pressed=true]{color:var(--gold);background:#294239;border-radius:16px}input{width:100%;background:#182f2c;border:1px solid #9dbdb0;border-radius:14px;padding:14px;margin:14px 0}input::placeholder{color:var(--light)}footer,#count{color:var(--light);margin:10px 0 16px;font-size:.93em}footer{text-align:center;margin-top:24px}#list{padding-bottom:12px}button:hover{border-color:#9bb59f} @media(max-width:350px){.pair{grid-template-columns:1fr}#size{padding:0 7px}}
 </style>
 <style>
-body{padding-top:24px}
+body{padding-top:env(safe-area-inset-top,0px)}
 #appVersion,dialog:modal::after{position:fixed;top:0;right:0;z-index:1000;height:24px;padding:2px 8px;background:#10241f;color:#fff;font:600 15px/20px system-ui,sans-serif;pointer-events:none}
 
 dialog:modal::after{content:none}
@@ -249,7 +249,7 @@ body[data-look=paper] :is(#startBox,#selection,header,nav,dialog .return){backgr
 </style>
 
 <dialog id="lab"><div id="inside"></div></dialog>
-<dialog id="prefs"><h2>Axustes</h2><div id="appVersion">Raíces v76<span><span class="versionDash60"> · </span>20261221</span></div><section id="letters"><h3>Tamaño da letra</h3><div class="font17"><button type="button" data-font17="15">Pequena · 15</button><button type="button" data-font17="18">Normal · 18</button><button type="button" data-font17="22">Grande · 22</button><button type="button" data-font17="26">Moi grande · 26</button></div></section><h3>Idioma</h3><div id="flags"><button type="button" data-lang="gl"><svg aria-hidden="true" viewBox="0 0 30 20" style="stroke:none;background:white;width:30px;height:20px"><path stroke="#52ace5" stroke-width="6" d="M-1 -1L31 21"/></svg>Galego</button><button type="button" data-lang="es"><svg aria-hidden="true" viewBox="0 0 30 20" style="stroke:none;background:white;width:30px;height:20px"><path fill="#ad1528" d="M0 0H30V20H0Z"/><path fill="#ffcc25" d="M0 5H30V15H0Z"/></svg>Castellano</button><button type="button" data-lang="en"><svg aria-hidden="true" viewBox="0 0 30 20" style="stroke:none;background:white;width:30px;height:20px"><path fill="#123572" d="M0 0H30V20H0Z"/><path stroke="white" stroke-width="4" d="M0 0L30 20M0 20L30 0"/><path stroke="#c82038" stroke-width="1.5" d="M0 0L30 20M0 20L30 0"/><path stroke="white" stroke-width="7" d="M15 0V20M0 10H30"/><path stroke="#c82038" stroke-width="4" d="M15 0V20M0 10H30"/></svg>English</button></div><details id="home75"><summary>Engadir Raíces á pantalla de inicio</summary><p>Android · No menú do navegador, busca a opción de engadir á pantalla de inicio.</p><p>iPhone ou iPad · En Safari, pulsa Compartir e logo Engadir á pantalla de inicio.</p><p>Ordenador · Garda esta páxina nos favoritos do navegador.</p></details><h3>Deseño</h3><div id="looks"><button type="button" data-theme="forest" style="background:#173932;color:#ffe1aa;--trim:#ffe1aa"><i aria-hidden="true">❧</i>Bosque</button><button type="button" data-theme="paper" style="background:#fffdf6;color:#302519;--trim:#894322"><i aria-hidden="true">Aa</i>Papel</button><button type="button" data-theme="ocean" style="background:#112b49;color:#f2fbff;--trim:#81e7ff"><i aria-hidden="true">Aa</i>Océano</button><button type="button" data-theme="contrast" style="background:#080808;color:#ffffff;--trim:#ffec49"><i aria-hidden="true">Aa</i>Alto contraste</button><button type="button" data-theme="dune" style="background:#fffbf4;color:#43281d;--trim:#963e1f"><i aria-hidden="true">Aa</i>Duna</button><button type="button" data-theme="ice" style="background:#ffffff;color:#112d4e;--trim:#265994"><i aria-hidden="true">Aa</i>Alba</button><button type="button" data-theme="rose" style="background:#fffafc;color:#472538;--trim:#932c56"><i aria-hidden="true">Aa</i>Camelia</button><button type="button" data-theme="night" style="background:#26263f;color:#f6f2ff;--trim:#e4bbff"><i aria-hidden="true">Aa</i>Noite</button><button type="button" data-theme="slate" style="background:#29323c;color:#f1f7fa;--trim:#72e3de"><i aria-hidden="true">Aa</i>Lousa</button></div></dialog>
+<dialog id="prefs"><h2>Axustes</h2><div id="appVersion">Raíces v78<span><span class="versionDash60"> · </span>20261221</span></div><button type="button" id="data77">Datos</button><section id="backupInfo78" aria-live="polite" style="margin:1em 0;font-size:.9em"><p id="backupDate78"></p><p id="backupChanges78"></p><p id="backupReminder78" hidden></p></section><section id="letters"><h3>Tamaño da letra</h3><div class="font17"><button type="button" data-font17="15">Pequena · 15</button><button type="button" data-font17="18">Normal · 18</button><button type="button" data-font17="22">Grande · 22</button><button type="button" data-font17="26">Moi grande · 26</button></div></section><h3>Idioma</h3><div id="flags"><button type="button" data-lang="gl"><svg aria-hidden="true" viewBox="0 0 30 20" style="stroke:none;background:white;width:30px;height:20px"><path stroke="#52ace5" stroke-width="6" d="M-1 -1L31 21"/></svg>Galego</button><button type="button" data-lang="es"><svg aria-hidden="true" viewBox="0 0 30 20" style="stroke:none;background:white;width:30px;height:20px"><path fill="#ad1528" d="M0 0H30V20H0Z"/><path fill="#ffcc25" d="M0 5H30V15H0Z"/></svg>Castellano</button><button type="button" data-lang="en"><svg aria-hidden="true" viewBox="0 0 30 20" style="stroke:none;background:white;width:30px;height:20px"><path fill="#123572" d="M0 0H30V20H0Z"/><path stroke="white" stroke-width="4" d="M0 0L30 20M0 20L30 0"/><path stroke="#c82038" stroke-width="1.5" d="M0 0L30 20M0 20L30 0"/><path stroke="white" stroke-width="7" d="M15 0V20M0 10H30"/><path stroke="#c82038" stroke-width="4" d="M15 0V20M0 10H30"/></svg>English</button></div><details id="home75"><summary>Engadir Raíces á pantalla de inicio</summary><p>Android · No menú do navegador, busca a opción de engadir á pantalla de inicio.</p><p>iPhone ou iPad · En Safari, pulsa Compartir e logo Engadir á pantalla de inicio.</p><p>Ordenador · Garda esta páxina nos favoritos do navegador.</p></details><h3>Deseño</h3><div id="looks"><button type="button" data-theme="forest" style="background:#173932;color:#ffe1aa;--trim:#ffe1aa"><i aria-hidden="true">❧</i>Bosque</button><button type="button" data-theme="paper" style="background:#fffdf6;color:#302519;--trim:#894322"><i aria-hidden="true">Aa</i>Papel</button><button type="button" data-theme="ocean" style="background:#112b49;color:#f2fbff;--trim:#81e7ff"><i aria-hidden="true">Aa</i>Océano</button><button type="button" data-theme="contrast" style="background:#080808;color:#ffffff;--trim:#ffec49"><i aria-hidden="true">Aa</i>Alto contraste</button><button type="button" data-theme="dune" style="background:#fffbf4;color:#43281d;--trim:#963e1f"><i aria-hidden="true">Aa</i>Duna</button><button type="button" data-theme="ice" style="background:#ffffff;color:#112d4e;--trim:#265994"><i aria-hidden="true">Aa</i>Alba</button><button type="button" data-theme="rose" style="background:#fffafc;color:#472538;--trim:#932c56"><i aria-hidden="true">Aa</i>Camelia</button><button type="button" data-theme="night" style="background:#26263f;color:#f6f2ff;--trim:#e4bbff"><i aria-hidden="true">Aa</i>Noite</button><button type="button" data-theme="slate" style="background:#29323c;color:#f1f7fa;--trim:#72e3de"><i aria-hidden="true">Aa</i>Lousa</button></div></dialog>
 <dialog id="links"><h2>Editar vínculos</h2><p id="who"></p>
 <h3>Vincular unha ficha existente</h3>
 <label>Relación con esta persoa<select id="action"><option value="Pai">Pai</option><option value="Nai">Nai</option><option value="Fillo">Fillo</option><option value="Filla">Filla</option><option value="Irmán">Irmán</option><option value="Irmá">Irmá</option><option value="Parella">Parella</option></select></label>
@@ -347,7 +347,7 @@ dialog button:disabled{opacity:.55}
 <button onclick="identity()">Indicar quen son eu</button>
 <details id="toolsMore"><summary>Papeleira</summary><p>Recupera fichas eliminadas sen substituír a árbore actual.</p><div id="bin"></div></details>
 <details><summary>Historial de cambios</summary><button id="undo">Desfacer o último cambio</button><div id="history"></div></details>
-<details><summary>Árbore anterior á última substitución</summary><p>Se abrías outra árbore ou creabas unha familia nova, aquí podes descargar a árbore que estaba aberta xusto antes. Só se conserva a última substitución. Para volver abrila, usa Recuperar ZIP.</p><button id="downloadPreviousData" type="button">Descargar o ZIP anterior</button></details>
+<details><summary id="previousTitle78"></summary><p id="previousHelp78"></p><button id="restorePrevious78" type="button"></button> <button id="downloadPreviousData" type="button">Descargar o ZIP anterior</button><p id="previousStatus78" role="status"></p></details>
 </dialog>
 <dialog id="renameFamily66">
 <h2>Cambiar o nome da familia</h2>
@@ -448,7 +448,7 @@ header #headerActions65{max-width:100%;flex-wrap:wrap}
 }
 </style>
 <dialog id="startBox">
-<div class="startHead75"><h1><span>Raíces <small>v76</small></span><span id="newTitle55" hidden>Crear unha familia nova</span></h1>
+<div class="startHead75"><h1><span>Raíces <small>v78</small></span><span id="newTitle55" hidden>Crear unha familia nova</span></h1>
 <button type="button" id="startPrefs" aria-label="Axustes">⚙ <span>Axustes</span></button></div>
 <form id="startForm">
 <label><span id="firstLabel75">O teu nome e apelidos</span><input id="firstName" required maxlength="110" autocomplete="name" placeholder="Nome e apelidos"></label>
@@ -516,7 +516,7 @@ body[data-look=paper] #views17 button[aria-pressed=true]{color:white}
 .storageDebug39{font-size:max(14px,.78em)}
 </style>
 <header><div class="brand"><span id="identity751" translate="no"></span><span id="familyTitle">Árbore familiar</span></div><button id="prefsBtn" aria-label="Axustes" title="Axustes"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" stroke-width="3"/><circle cx="12" cy="12" r="2"/><path stroke-width="3" d="M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6 6M18 18L19 19M5 19L6 18M18 6L19 5"/></svg><span>Axustes</span></button><button id="files">Datos</button><button id="quickShare" title="Compartir árbore" aria-label="Compartir árbore"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8 11l7-5M8 13l7 5"/></svg><span>Compartir</span></button></header><div class="top17"><div id="views17"><button id="simple17" onclick="switch17(false)">Resumido</button><button id="detail17" onclick="switch17(true)">Detallado</button></div><div id="send17"></div></div>
-<div id="layout"><section id="map" hidden aria-label="Árbore familiar"><div id="toolbar"><button id="minus" aria-label="Reducir">−</button><button id="plus" aria-label="Ampliar">+</button><button id="all">Ver todo</button><button id="center">Centrar</button><details id="parentMenu"><summary aria-label="Ir aos pais" title="Ir aos pais"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3h6v5H9zM3 16h6v5H3zm12 0h6v5h-6zM12 8v4m-6 4v-4h12v4"/></svg></summary><div><button type="button" id="goFather">Pai</button><button type="button" id="goMother">Nai</button></div></details></div><div id="field"><div id="paper"><div id="canvas"></div></div></div><div id="hint"></div><button id="selection"></button></section><main id="view"></main></div><nav aria-label="Navegación"><button id="back">Atrás</button><button id="home">Inicio</button><button id="treeBtn">Árbore</button><button id="explore"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16 7L13 14L7 17L10 10Z"/></svg>Máis</button><button id="search">Buscar</button></nav>
+<style>body.mapping #backupNotice78{display:none!important}</style><div id="backupNotice78" hidden style="margin:.5em 1em;padding:.5em;border:1px solid currentColor;border-radius:.5em;font-size:.9em"><span id="backupNoticeText78"></span> <button type="button" id="backupDismiss78"></button></div><div id="layout"><section id="map" hidden aria-label="Árbore familiar"><div id="toolbar"><button id="minus" aria-label="Reducir">−</button><button id="plus" aria-label="Ampliar">+</button><button id="all">Ver todo</button><button id="center">Centrar</button><details id="parentMenu"><summary aria-label="Ir aos pais" title="Ir aos pais"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3h6v5H9zM3 16h6v5H3zm12 0h6v5h-6zM12 8v4m-6 4v-4h12v4"/></svg></summary><div><button type="button" id="goFather">Pai</button><button type="button" id="goMother">Nai</button></div></details></div><div id="field"><div id="paper"><div id="canvas"></div></div></div><div id="hint"></div><button id="selection"></button></section><main id="view"></main></div><nav aria-label="Navegación"><button id="back"><span class="label77">Atrás</span></button><button id="home"><span class="label77">Inicio</span></button><button id="treeBtn"><span class="label77">Árbore</span></button><button id="explore"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16 7L13 14L7 17L10 10Z"/></svg><span class="label77">Máis</span></button><button id="search"><span class="label77">Buscar</span></button></nav>
 <style>#prefsBtn{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:8px}
 #prefsBtn svg{display:block;width:25px;height:25px}
 @media(max-width:680px){#prefsBtn span{display:none}header{gap:4px;padding-inline:5px}}
@@ -695,6 +695,39 @@ body header .brand,body.mapping header .brand{display:flex;align-items:center;ga
  body.mapping header #identity751{font-size:14px}
  body.mapping header #familyTitle{flex:1 1 10ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  body:not(.mapping) header .brand{flex:1 1 140px}
+}
+
+/* v77 */
+body:not(.mapping) header{width:100%;min-width:0}
+@media (orientation:landscape){body header .brand #familyTitle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}body header .brand{flex-wrap:nowrap}body:not(.mapping) header #headerActions65 #files{padding-inline:6px;min-width:44px;font-size:min(1em,16px)}}
+body nav{padding:1px 0 calc(1px + env(safe-area-inset-bottom));box-shadow:none}
+body nav button,body.big nav button{display:flex;align-items:center;justify-content:center;flex-direction:row;gap:6px;min-height:44px;padding:2px 3px;font-size:clamp(15px,1em,2.4vw)}
+body nav button svg{width:23px;height:23px;flex:none}
+#data77{display:none}
+body.mapping #selection{padding:4px 10px;min-height:46px}
+@media(orientation:portrait),(max-width:699px){
+ body nav button .label77{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;white-space:nowrap;clip-path:inset(50%)}
+ body nav button svg{width:25px;height:25px}
+}
+@media(orientation:portrait){
+ body.mapping #hint{display:none}
+ body:not(.mapping) header,body.mapping header{display:flex;flex-wrap:nowrap;align-items:center;gap:5px;padding:3px 6px}
+ body:not(.mapping) header .brand,body.mapping header .brand{flex:1 1 0;min-width:0;flex-wrap:nowrap;gap:6px}
+ body header #identity751{font-size:clamp(14px,3.8vw,19px);flex:none}
+ body header #familyTitle{font-size:clamp(15px,4.2vw,22px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;flex:1 1 0}
+ body:not(.mapping) header #headerActions65,body.mapping header #headerActions65{margin:0;gap:4px;flex-wrap:nowrap}
+ header #headerActions65 :is(#files,#prefsBtn span,#quickShare span){display:none}
+ header #headerActions65 :is(#prefsBtn,#quickShare){display:flex;align-items:center;justify-content:center;width:44px;height:44px;min-height:44px;padding:0;margin:0}
+ body:not(:has(#startBox[open])) #prefs #data77{display:block;width:100%;margin:0 0 12px}
+}
+@media(orientation:landscape) and (max-height:540px){
+ body.mapping{grid-template-columns:58px minmax(0,1fr)}
+ body.mapping header{gap:3px;padding:3px 2px}
+ body.mapping header #headerActions65{gap:3px}
+ body.mapping header #headerActions65 :is(#files,#prefsBtn,#exitMap59,#quickShare){display:flex;justify-content:center;align-items:center;width:52px;min-height:44px;height:44px;padding:0;font-size:14px}
+ body.mapping header #exitMap59 span{display:none}
+ body.mapping header .brand{left:60px;flex-wrap:nowrap}
+ body.mapping #map #toolbar :is(#center,#all){top:32px}
 }
 </style><script id="raices-zip-45">
 /* zip.js 2.7.57
@@ -1611,7 +1644,12 @@ async function productionCopy73(data){
 }
 async function normalBackup73(){
  if(receiveReplacing73)return;
- try{downloadCopy66(await productionCopy73(packet(true)))}catch(error){alert(copyError73(error))}
+ try{
+  const data78=packet(true), key78=backupKey78(), captured78=backupRead78(key78).changed;
+  const result78=await productionCopy73(data78);
+  downloadCopy66(result78);
+  backupExport78(key78,captured78);
+ }catch(error){alert(copyError73(error))}
 }
 async function zipBackup47(data,marker){
  check(data&&typeof data==='object'&&!Array.isArray(data)&&data.format===key&&data.version===10,'Datos de copia incompatibles.');
@@ -1647,7 +1685,8 @@ window.RaicesStorage18=(function(){
  function writeCheckpoint(){return {revision:0,editRevision:editRevision,pending:localPending>0||pendingDraft}}
  function writesChanged(checkpoint){return checkpoint.pending||checkpoint.revision!==0||checkpoint.editRevision!==editRevision}
  async function backup(){try{
-  var result=await zipBackup47(opts.getData());downloadCopy66(result);
+  var key78=backupKey78(), captured78=backupRead78(key78).changed, data78=opts.getData();
+  var result=await zipBackup47(data78);downloadCopy66(result);backupExport78(key78,captured78);
   $('message').textContent=T('Iniciouse a descarga. Busca o ficheiro en Descargas.');
  }catch(e){error(e)}}
  function changed(){draft();if(!draftLocked)status('Gardando neste dispositivo.')}
@@ -1685,7 +1724,12 @@ window.RaicesStorage18=(function(){
   picker='replace';try{await session.flush();if(draftLocked||session.getState().status==='blocked')throw Error('O almacenamento local está bloqueado.')}catch(e){picker=null;throw e}
   return function(){picker=null}
  }
- async function replaceAtomic73(data,unchanged){
+ function canonical78(value){
+  if(Array.isArray(value))return value.map(canonical78);
+  if(value&&typeof value==='object')return Object.fromEntries(Object.keys(value).sort().map(key=>[key,canonical78(value[key])]));
+  return value
+ }
+ async function replaceAtomic73(data,unchanged,install){
   var release,wasInert=document.documentElement.inert;
   document.documentElement.inert=true;
   try{
@@ -1693,9 +1737,9 @@ window.RaicesStorage18=(function(){
    release=await prepareReplace();
    if(release.memoryOnly||!unchanged()||localPending||pendingDraft||session.getState().status!=='saved')throw Error('A árbore ou o seu gardado cambiou. Volve seleccionar o ficheiro.');
    var record=await window.RaicesLocal42.read();
-   if(!unchanged()||!record||JSON.stringify(record.data)!==JSON.stringify(opts.getData()))throw Error('A árbore actual non está gardada completamente. Conserva unha copia e volve intentalo.');
+   if(!unchanged()||!record||JSON.stringify(canonical78({...record.data,home:0}))!==JSON.stringify(canonical78({...opts.getData(),home:0})))throw Error('A árbore actual non está gardada completamente. Conserva unha copia e volve intentalo.');
    await session.change(data,true);
-   editRevision++;replaceNext=false;opts.setData(data);
+   editRevision++;replaceNext=false;if(install)install();else opts.setData(data);
   }finally{if(release)release();document.documentElement.inert=wasInert}
  }
  function isDirty(){return dirty||readingDraft||draftLocked||pendingDraft||!!(session&&session.getState().status!=='saved')}
@@ -1710,6 +1754,7 @@ const people=[];
 const $=s=>document.getElementById(s),find=id=>people.find(p=>p.id===id);
 const paths={back:'M20 12H4m8-8-8 8 8 8',home:'M3 11 12 3l9 8v10h-6v-7H9v7H3z',search:'M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0m-2 6 6 6',go:'M9 5l7 7-7 7',parents:'M9 3h6v5H9zM3 16h6v5H3zm12 0h6v5h-6zM12 8v4m-6 4v-4h12v4',partners:'M12 21 3 12C-2 4 8 0 12 7c4-7 14-3 9 5Z',children:'M12 3v18M12 13Q1 14 2 5q9-1 10 8Zm0 5q0-9 10-9 0 9-10 9Z',siblings:'M10 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0Zm10 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM2 20v-2a5 5 0 0 1 10 0v2m0-2a5 5 0 0 1 10 0v2'};
 const icon=k=>'<svg class="'+k+'" viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
+$('treeBtn').insertAdjacentHTML('afterbegin',icon('parents'));
 for(let k of ['back','home','search'])$(k).insertAdjacentHTML('afterbegin',icon(k));
 function plant(f){return '<svg aria-hidden="true" class="plant '+f+'" viewBox="0 0 130 114"><path d="M-9 106Q68 98 111 19M30 95Q25 75 4 62M54 83Q56 55 42 39M74 67Q95 68 117 58M89 49Q84 25 73 18"/>'+[[17,75,-58],[30,93,-10],[49,62,-38],[54,79,20],[72,66,-10],[86,42,-30],[90,48,62],[101,34,25],[91,66,100],[64,78,100],[38,94,115],[9,99,120]].map(([x,y,a],i)=>'<path transform="translate('+x+' '+y+') rotate('+a+')" fill="'+(i%3?'#7aa48b':'#e5c586')+'" opacity=".77" stroke="none" d="M0 0Q-13-14 0-30Q12-13 0 0"/>').join('')+'<g fill="#eac88c" stroke="none"><circle cx="23" cy="50" r="3"/><circle cx="110" cy="87" r="3"/><circle cx="64" cy="12" r="2"/></g></svg>'}
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -2015,7 +2060,7 @@ function optionsForLink(){
  $('asBox').hidden=r!=='child'||!!a.role;
  if(!$('asBox').hidden)$('asTitle53').textContent=parentQuestion53(a);
  let q=norm($('look').value.trim());
- let candidates=people.filter(p=>p.id!==current&&norm(displayName(p)).includes(q)&&(!sex||!p.role||p.role===sex)&&!a[{partner:'partners',child:'children',parent:'parents',sibling:'siblings'}[r]].includes(p.id)&&!(replaceLink52&&r==='child'&&p.parents.some(id=>find(id).role===a.role))).sort((a,b)=>a.name.localeCompare(b.name,'gl'));
+ let candidates=people.filter(p=>p.id!==current&&q.split(/\s+/).every(word=>norm(displayName(p)).includes(word))&&(!sex||!p.role||p.role===sex)&&!a[{partner:'partners',child:'children',parent:'parents',sibling:'siblings'}[r]].includes(p.id)&&!(replaceLink52&&r==='child'&&p.parents.some(id=>find(id).role===a.role))).sort((a,b)=>a.name.localeCompare(b.name,'gl'));
  $('candidate').innerHTML=candidates.map(p=>'<button data-existing="'+p.id+'">'+esc(displayName(p))+'</button>').join('')||'<p>Sen coincidencias</p>'
 }
 $('look').oninput=optionsForLink;$('action').onchange=optionsForLink;
@@ -2412,6 +2457,7 @@ function commit(ops,list,map){
  check(ops.length<=50000,'A árbore supera o límite de 50.000 cambios.');
  if(!window.replacing18){const ids=photoPeople50(list,ops);check((photoState49.photos||[]).every(photo=>ids.has(photo.personId)),'Non se pode retirar unha ficha con fotografías ou marcas de baixa.');}
  if(!map)map=familyLayout(list);
+ if(!window.replacing18)backupCompare78(people,list);
  log=ops;titleFamily();people.splice(0,people.length,...list);
  ({pos,W,H}=map);familyLayout.routes=map.routes;canvas.innerHTML='';
  if(window.storageReady18&&!window.replacing18)RaicesStorage18.changed();
@@ -2563,6 +2609,7 @@ const photoUI49=createPhotoUI({
   }
   const next=photos.length?{photos,photoAssets:assets}:{};
   checkPhotoCopy49({...packet(true),photos,photoAssets:assets},people);
+  if(JSON.stringify(photoState49)!==JSON.stringify(next))backupMark78([id]);
   photoState49=next;RaicesStorage18.changed();
  }
 });
@@ -2583,6 +2630,58 @@ $('photo17').addEventListener('close',()=>{
   }
  }
 });
+// Backup status belongs to this browser and is never included in a shared tree.
+const backupMemory78=new Map();
+function backupIdentity78(data78){
+ if(!data78.family)return null;
+ const root78=(data78.changes||[]).find(o=>o.kind==='root'||o.kind==='foundation');
+ return 'raices-backup-78:'+String(data78.treeId||('legacy:'+data78.family+':'+(root78?.id??'')));
+}
+function backupKey78(){return backupIdentity78({family,treeId:treeId73,changes:log})}
+function backupPhotos78(before78,after78){
+ const ids78=new Set([...(before78.photos||[]),...(after78.photos||[])].map(p=>p.personId));
+ const extract78=(data78,id78)=>JSON.stringify((data78.photos||[]).filter(p=>p.personId===id78).map(p=>[p,data78.photoAssets?.[p.file]]).sort((a,b)=>a[0].slot-b[0].slot));
+ backupMark78([...ids78].filter(id78=>extract78(before78,id78)!==extract78(after78,id78)));
+}
+function backupRead78(key78=backupKey78()){
+ if(!key78)return {date:null,changed:{},sequence:0};
+ if(backupMemory78.has(key78))return structuredClone(backupMemory78.get(key78));
+ try{const x78=JSON.parse(localStorage.getItem(key78)||'null');if(x78&&x78.changed&&typeof x78.changed==='object')return x78}catch(e){}
+ return {date:null,changed:{},sequence:0};
+}
+function backupWrite78(key78,state78){if(!key78)return;backupMemory78.set(key78,structuredClone(state78));try{localStorage.setItem(key78,JSON.stringify(state78))}catch(e){}}
+function backupMark78(ids78){
+ const key78=backupKey78();if(!key78||!ids78.length)return;
+ const state78=backupRead78(key78);state78.sequence=(Number(state78.sequence)||0)+1;
+ for(const id78 of ids78)state78.changed[String(id78)]=state78.sequence;
+ backupWrite78(key78,state78);backupRender78();
+}
+function backupCompare78(before78,after78){
+ const a78=new Map(before78.map(p=>[p.id,JSON.stringify(p)])),b78=new Map(after78.map(p=>[p.id,JSON.stringify(p)]));
+ backupMark78([...new Set([...a78.keys(),...b78.keys()])].filter(id=>a78.get(id)!==b78.get(id)));
+}
+function backupExport78(key78,captured78){
+ if(!key78)return;
+ const state78=backupRead78(key78);
+ for(const [id78,revision78] of Object.entries(captured78))if(state78.changed[id78]===revision78)delete state78.changed[id78];
+ state78.date=new Date().toISOString();if(Object.keys(state78.changed).length<5)state78.dismissed=false;backupWrite78(key78,state78);backupRender78();
+}
+function backupRender78(){
+ const date78=document.getElementById('backupDate78'),changes78=document.getElementById('backupChanges78'),reminder78=document.getElementById('backupReminder78');
+ if(!date78||!changes78||!reminder78||typeof prefs==='undefined')return;
+ const key78=backupKey78(),state78=backupRead78(key78),count78=Object.keys(state78.changed).length;
+ document.getElementById('backupInfo78').hidden=!key78;
+ const locale78=prefs.lang==='en'?'en-GB':'es-ES';
+ const time78=state78.date&&Number.isFinite(Date.parse(state78.date))?new Date(state78.date).toLocaleString(locale78,{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}):null;
+ date78.textContent=time78?lang3('Última descarga iniciada: ','Última descarga iniciada: ','Last download started: ')+time78+' · '+lang3('O navegador non confirma que se gardase.','El navegador no confirma que se guardara.','The browser does not confirm that it was saved.'):lang3('Aínda non descargaches unha copia neste navegador.','Todavía no has descargado una copia en este navegador.','You have not downloaded a copy in this browser yet.');
+ changes78.textContent=(time78?lang3('Persoas con cambios desde a descarga: ','Personas con cambios desde la descarga: ','People changed since the download: '):lang3('Persoas con cambios: ','Personas con cambios: ','People changed: '))+count78;
+ reminder78.hidden=count78<5;reminder78.textContent=lang3('Garda unha copia en Datos.','Guarda una copia en Datos.','Save a copy in Data.');
+ const notice78=document.getElementById('backupNotice78');
+ if(notice78){notice78.hidden=!key78||count78<5||!!state78.dismissed;document.getElementById('backupNoticeText78').textContent=reminder78.textContent;document.getElementById('backupDismiss78').textContent=lang3('Pechar','Cerrar','Dismiss')}
+
+}
+$('prefs').addEventListener('toggle',backupRender78);
+$('backupDismiss78').onclick=()=>{const key78=backupKey78(),state78=backupRead78(key78);state78.dismissed=true;backupWrite78(key78,state78);backupRender78()};
 function validTreeId73(value){return value===undefined||typeof value==='string'&&value.length===36&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value)}
 function newTreeId73(){check(typeof globalThis.crypto?.randomUUID==='function','Este navegador non permite crear un identificador de árbore.');return globalThis.crypto.randomUUID()}
 function packet(all){let p={format:key,version:10,family,home:people.length?homeId():0,changes:log,...photoState49};if(treeId73!==undefined)p.treeId=treeId73;if(sourceRows18!==undefined)p.sourceRows=sourceRows18;return p}
@@ -2631,7 +2730,7 @@ function shareCurrent73(request){
 }
 async function fullShareX(){
  if($('shareBox').open)return;
- const snapshot=structuredClone(packet(true)),request={snapshot:JSON.stringify(snapshot),origin:modalOrigin73()};sharing66=request;
+ const snapshot=structuredClone(packet(true)),request={snapshot:JSON.stringify(snapshot),origin:modalOrigin73(),key78:backupKey78(),captured78:backupRead78().changed};sharing66=request;
  $('shareTitle73').textContent=T('Compartir coa familia');
  $('sharePrivacy73').textContent=T('Compartes toda a árbore, fotos, notas e historial de baixas. Escolle alguén de confianza.');
  $('shareGuide73').textContent=T('Recomendamos correo ou Telegram. Se usas WhatsApp, quen reciba o ficheiro pode gardalo en Google Drive e importalo desde Raíces.');
@@ -2675,10 +2774,10 @@ $('sendNative66').onclick=async()=>{
 $('sendDownload66').onclick=()=>{
  if(!sharing66?.copy||$('sendDownload66').disabled)return;
  if(!shareCurrent73(sharing66))return;
- $('sendDownload66').disabled=true;downloadCopy66(sharing66.copy);
+ $('sendDownload66').disabled=true;downloadCopy66(sharing66.copy);backupExport78(sharing66.key78,sharing66.captured78);
  $('sendStatus').textContent=T('Iniciouse a descarga. Busca o ficheiro en Descargas.');
 };
-$('files').onclick=()=>panel();
+$('files').onclick=()=>panel();$('data77').onclick=()=>{$('prefs').close();panel()};
 $('deceased').onchange=()=>{$('deathBox').hidden=!$('deceased').checked};
 function entryDirty(){return fields.some(k=>k==='deceased'?$(k).checked!==find(current).deceased:$(k).value!==(find(current)[k]||''))}
 $('useExisting').onclick=()=>{
@@ -2875,6 +2974,7 @@ function readChanges(raw,received,stillCurrent=()=>true){
   ' · Filas de fuentes nuevas: '+addedSources.length,
   ' · New source rows: '+addedSources.length);
  if(pending)$('reviewInfo').textContent+=' · '+pending+pendingSources;
+ $('reviewInfo').textContent+=' · '+copyDetails78(received?.manifest?.copyMetadata73);
  $('reviewList').innerHTML=diff.map(o=>{
  let warning='';
  if(['root','parent','child','partner','sibling'].includes(o.kind)){
@@ -2929,10 +3029,27 @@ function readChanges(raw,received,stillCurrent=()=>true){
   if(independent74&&!confirm(lang3('Queres incorporar os datos das dúas árbores sen unir fichas?','¿Quieres incorporar los datos de ambos árboles sin unir fichas?','Import both trees without merging profiles?')))return;
   apply74(ops,list,nextPhotos,incoming.home,null)
  };
- function apply74(events,result,photos,home,join){
+ async function apply74(events,result,photos,home,join){
   if(!stillCurrent()||log!==before||photoState49!==beforePhotos)return uiAlert('A árbore cambiou. Volve abrir o ficheiro.');
   const map=familyLayout(result);
   const firstImport=!family;
+  if(!firstImport){
+   const candidate={...combined,changes:events,home:homeIdFor(result,join&&preferred===join.target?join.ref:preferred,events),...photos};
+   try{
+    await RaicesStorage18.replaceAtomic73(candidate,()=>stillCurrent()&&log===before&&photoState49===beforePhotos,()=>{
+     if(join&&preferred===join.target)preferred=join.ref;
+     if(join&&current===join.target)current=join.ref;
+     backupCompare78(people,result);backupPhotos78(photoState49,photos);
+     sourceRows18=combined.sourceRows;photoState49=photos;
+     window.replacing18=true;try{commit(events,result,map)}finally{window.replacing18=false}
+    });
+    show(find(current)?current:homeId());
+    stack=[];if($('review').open)$('review').close();if($('startBox').open)$('startBox').close();
+    panel(join?lang3('Datos incorporados e fichas unidas.','Datos incorporados y fichas unidas.','Changes imported and profiles merged.'):lang3('Datos incorporados. Podes recuperar a árbore anterior en Datos.','Datos incorporados. Puedes recuperar el árbol anterior en Datos.','Changes imported. You can restore the previous tree in Data.'));
+    if(pending&&!join)panel(pending+pendingSources);
+   }catch(error){uiAlert(lang3('Non se importou nada. ','No se importó nada. ','Nothing was imported. ')+error.message)}
+   return;
+  }
   if(!family){family=incoming.family;treeId73=incoming.treeId;preferred=home;current=preferred}
   if(join&&preferred===join.target)preferred=join.ref;
   if(join&&current===join.target)current=join.ref;
@@ -3273,7 +3390,7 @@ function localize(root){
  originalAttrs.set(root,attrs);
  for(let n of root.childNodes)localize(n)
 }
-function updatePrefs(){display17();
+function updatePrefs(){display17();backupRender78();
  const lookChanged=document.body.dataset.look!==prefs.look;
  document.documentElement.lang=prefs.lang;document.body.dataset.look=prefs.look;for(let b of document.querySelectorAll('[data-lang]'))b.setAttribute('aria-pressed',String(b.dataset.lang===prefs.lang));
  for(let b of document.querySelectorAll('[data-theme]'))b.setAttribute('aria-pressed',String(b.dataset.theme===prefs.look));
@@ -3515,11 +3632,51 @@ function setMe17(){
 function record17(o){
  try{let ops=log.concat({...o,id:uid(),time:new Date().toISOString(),author:author52()});commit(ops,replay(ops));show(current,scrollY);return true}catch(e){uiAlert(e.message);return false}
 }
+function kinProfile78(a,b){
+ const index=new Map(people.map(p=>[p.id,p])), target=index.get(b), root=index.get(a);
+ if(!root||!target)return '';
+ const L=(gl,es,en)=>lang3(gl,es,en);
+ const gender=(m,f,n)=>target.role==='P'?m:target.role==='M'?f:n;
+ const word=(gl,es,en)=>L(gender(...gl),gender(...es),gender(...en));
+ const siblings=(x,y)=>x.siblings?.includes(y.id)||y.siblings?.includes(x.id);
+ const ancestors=id=>{let m=new Map([[id,0]]),q=[id];for(let i=0;i<q.length;i++){let p=index.get(q[i]);for(let k of p?.parents||[])if(index.has(k)&&!m.has(k)){m.set(k,m.get(p.id)+1);q.push(k)}}return m};
+ function blood(x,y){
+  if(x.id===y.id)return {kind:'self',d:0};
+  if(siblings(x,y))return {kind:'sibling',d:1};
+  const A=ancestors(x.id),B=ancestors(y.id), common=[...A.keys()].filter(k=>B.has(k)).sort((i,j)=>(A.get(i)+B.get(i))-(A.get(j)+B.get(j))||Math.max(A.get(i),B.get(i))-Math.max(A.get(j),B.get(j)))[0];
+  let u=common==null?Infinity:A.get(common),v=common==null?Infinity:B.get(common);
+  for(const [i,di] of A)for(const j of index.get(i)?.siblings||[]){const dj=B.get(j);if(dj!==undefined&&i!==j&&di+dj+2<u+v){u=di+1;v=dj+1}}
+  if(!Number.isFinite(u))return null;
+  if(!v)return {kind:'ancestor',d:u}; if(!u)return {kind:'descendant',d:v};
+  if(u===1&&v===1)return {kind:'sibling',d:1};
+  if(v===1)return {kind:'aunt',d:u-1}; if(u===1)return {kind:'niece',d:v-1};
+  return {kind:'cousin',d:Math.min(u,v)-1,removed:Math.abs(u-v)};
+ }
+ function name(r){if(!r)return '';
+  const W=(gl,es,en)=>word(gl,es,en);
+  switch(r.kind){
+   case 'self':return L('A miña ficha','Mi ficha','My profile');
+   case 'sibling':return W(['Irmán','Irmá','Irmán ou irmá'],['Hermano','Hermana','Hermano o hermana'],['Brother','Sister','Sibling']);
+   case 'ancestor':return (r.d===1?W(['Pai','Nai','Proxenitor/a'],['Padre','Madre','Progenitor/a'],['Father','Mother','Parent']):r.d===2?W(['Avó','Avoa','Avó ou avoa'],['Abuelo','Abuela','Abuelo o abuela'],['Grandfather','Grandmother','Grandparent']):r.d===3?W(['Bisavó','Bisavoa','Bisavó ou bisavoa'],['Bisabuelo','Bisabuela','Bisabuelo o bisabuela'],['Great-grandfather','Great-grandmother','Great-grandparent']):L('Antepasado/a','Antepasado/a','Ancestor')+' · '+r.d+' '+L('xeracións','generaciones','generations'));
+   case 'descendant':return (r.d===1?W(['Fillo','Filla','Fillo ou filla'],['Hijo','Hija','Hijo o hija'],['Son','Daughter','Child']):r.d===2?W(['Neto','Neta','Neto ou neta'],['Nieto','Nieta','Nieto o nieta'],['Grandson','Granddaughter','Grandchild']):r.d===3?W(['Bisneto','Bisneta','Bisneto ou bisneta'],['Bisnieto','Bisnieta','Bisnieto o bisnieta'],['Great-grandson','Great-granddaughter','Great-grandchild']):L('Descendente','Descendiente','Descendant')+' · '+r.d+' '+L('xeracións','generaciones','generations'));
+   case 'aunt':return (r.d===1?W(['Tío','Tía','Tío ou tía'],['Tío','Tía','Tío o tía'],['Uncle','Aunt','Aunt or uncle']):W(['Tío avó','Tía avoa','Tío avó ou tía avoa'],['Tío abuelo','Tía abuela','Tío abuelo o tía abuela'],['Great-uncle','Great-aunt','Great-aunt or great-uncle'])+(r.d>2?' · '+(r.d-1)+' '+L('xeracións','generaciones','generations'):'' ));
+   case 'niece':return (r.d===1?W(['Sobriño','Sobriña','Sobriño ou sobriña'],['Sobrino','Sobrina','Sobrino o sobrina'],['Nephew','Niece','Niece or nephew']).trim():W(['Sobriño neto','Sobriña neta','Sobriño neto ou sobriña neta'],['Sobrino nieto','Sobrina nieta','Sobrino nieto o sobrina nieta'],['Great-nephew','Great-niece','Great-niece or great-nephew'])+(r.d>2?' · '+(r.d-1)+' '+L('xeracións','generaciones','generations'):'' ));
+   case 'cousin':{let ord=r.d===1?L(gender('primeiro','primeira','primeiro/a'),gender('primero','primera','primero/a'),'first'):r.d===2?L(gender('segundo','segunda','segundo/a'),gender('segundo','segunda','segundo/a'),'second'):r.d===3?L(gender('terceiro','terceira','terceiro/a'),gender('tercero','tercera','tercero/a'),'third'):String(r.d)+'º';let base=W(['Primo','Prima','Primo ou prima'],['Primo','Prima','Primo o prima'],['Cousin','Cousin','Cousin']);return (L(base+' '+ord,base+' '+ord,ord+' '+base.toLowerCase()))+(r.removed?' · '+r.removed+' '+L(r.removed===1?'xeración de diferenza':'xeracións de diferenza',r.removed===1?'generación de diferencia':'generaciones de diferencia',r.removed===1?'generation removed':'generations removed'):'')}
+  }return '';
+ }
+ const active=(x,id)=>{let u=x.unions?.[id];return !u?.until||+u.until>new Date().getFullYear()};
+ if(root.partners?.includes(b))return active(root,b)?L('Parella','Pareja','Partner'):L('Exparella','Expareja','Former partner');
+ let direct=blood(root,target);if(direct)return name(direct);
+ const inlaw=(r)=>{if(r.kind==='ancestor'&&r.d===1)return word(['Sogro','Sogra','Sogro ou sogra'],['Suegro','Suegra','Suegro o suegra'],['Father-in-law','Mother-in-law','Parent-in-law']);if(r.kind==='descendant'&&r.d===1)return word(['Xenro','Nora','Xenro ou nora'],['Yerno','Nuera','Yerno o nuera'],['Son-in-law','Daughter-in-law','Child-in-law']);if(r.kind==='sibling')return word(['Cuñado','Cuñada','Cuñado ou cuñada'],['Cuñado','Cuñada','Cuñado o cuñada'],['Brother-in-law','Sister-in-law','Sibling-in-law']);return name(r)+' '+L('por afinidade','por afinidad','by marriage')};
+ for(const id of root.partners||[]){const partner=index.get(id);if(partner&&active(root,id)){let r=blood(partner,target);if(r&&r.kind!=='self')return r.kind==='descendant'?name(r)+' '+L('da parella','de la pareja','of partner'):inlaw(r)}}
+ for(const id of target.partners||[]){const partner=index.get(id);if(partner&&active(target,id)){let r=blood(root,partner);if(r&&r.kind!=='self')return r.kind==='ancestor'?(r.d===1?(partner.role==='P'?L('Parella do pai','Pareja del padre','Father’s partner'):partner.role==='M'?L('Parella da nai','Pareja de la madre','Mother’s partner'):L('Parella dun proxenitor','Pareja de un progenitor','Parent’s partner')):L('Parella dun antepasado','Pareja de un antepasado','Ancestor’s partner')):inlaw(r)}}
+ return L('Sen parentesco rexistrado','Sin parentesco registrado','No recorded relationship');
+}
 function profile17(p){
  if(people.length&&p){prefs.last17=p.id;try{localStorage.setItem('family-display-v1',JSON.stringify(prefs))}catch{}}
  let art=document.querySelector('#view .profileInfo58'),h='';
  const personal=personalId(people,log);
- if(personal!==null)h+='<p>'+esc(p.id===personal?'A miña ficha':relationX(personal,p.id)[0])+'</p>';
+ if(personal!==null)h+='<p>'+esc(kinProfile78(personal,p.id))+'</p>';
  art.insertAdjacentHTML('beforeend',h);
 }
 function pairEdit17(id){
@@ -3680,7 +3837,27 @@ function fileActions40(){
  <section class="fileSection40"><h3>Cambios entre familiares</h3><div class="fileGrid40">${action('Compartir coa familia','Escolle a quen enviar unha copia completa.','fullShareX()')}</div></section>
  <details class="fileOptions40"><summary>Outras opcións</summary><div class="fileGrid40">${action(lang3('Gardar ZIP de rescate','Guardar ZIP de rescate','Save rescue ZIP'),'Descarga unha copia ZIP.','RaicesStorage18.backup()',true)}${action('Cambiar o nome da familia','','editFamily66()',true)}${action(lang3('Crear unha familia nova','Crear una familia nueva','Create a new family'),'Comeza unha árbore en branco.','newFamily55()',true)}${action('Importar árbore doutro programa','Prepara unha copia para abrir en Raíces.','showGedcom57()',true)}</div></details>`
 }
+async function restorePrevious78(){
+ const status=$('previousStatus78');status.textContent='';
+ if(pendingForm27()){status.textContent=lang3('Remata ou cancela a edición pendente.','Termina o cancela la edición pendiente.','Finish or cancel the pending edit.');return}
+ const checkpoint=receiveCheckpoint73();
+ const unchanged=()=>checkpoint.sequence===window.openSequence18&&!pendingForm27()&&formState18()===checkpoint.form&&log===checkpoint.log&&!RaicesStorage18.writesChanged(checkpoint.writes)&&JSON.stringify(packet(true))===checkpoint.before;
+ try{
+  const previous=await RaicesLocal42.readPrevious();
+  if(!previous||!previous.data){status.textContent=lang3('Non hai árbore anterior dispoñible.','No hay árbol anterior disponible.','No previous tree is available.');return}
+  const data=previous.data,ops=data.changes.slice(),list=replay(data.changes,ops);
+  check(list.some(p=>p.id===data.home),'Invalid previous tree');photoSnapshot49(data,()=>list);familyLayout(list);
+  if(!unchanged())throw Error(lang3('A árbore cambiou. Volve intentalo.','El árbol cambió. Vuelve a intentarlo.','The tree changed. Try again.'));
+  if(!confirm(lang3('Recuperar a árbore anterior: ','¿Recuperar el árbol anterior: ','Restore the previous tree: ')+data.family+'? '+lang3('A árbore actual pasará a ser a copia anterior.','El árbol actual pasará a ser la copia anterior.','The current tree will become the previous copy.')))return;
+  await RaicesStorage18.replaceAtomic73(data,unchanged);
+  panel(lang3('Árbore anterior recuperada.','Árbol anterior recuperado.','Previous tree restored.'));
+ }catch(error){status.textContent=lang3('Non se puido recuperar. Os datos consérvanse. ','No se pudo recuperar. Los datos se conservan. ','Could not restore. Your data is preserved. ')+error.message}
+}
+$('restorePrevious78').onclick=restorePrevious78;
 function display17(){
+ $('previousTitle78').textContent=lang3('Árbore anterior á última importación','Árbol anterior a la última importación','Tree before the last import');
+ $('previousHelp78').textContent=lang3('Recupera a árbore anterior, incluídas as fotos. Só se conserva unha copia neste navegador.','Recupera el árbol anterior, incluidas las fotos. Solo se conserva una copia en este navegador.','Restore the previous tree, including photos. Only one copy is kept in this browser.');
+ $('restorePrevious78').textContent=lang3('Recuperar árbore anterior','Recuperar árbol anterior','Restore previous tree');
  let font=[15,18,22,26].includes(+prefs.font)?+prefs.font:18;
  document.body.style.fontSize=font+'px';
  document.querySelectorAll('[data-font17]').forEach(b=>{b.setAttribute('aria-pressed',String(+b.dataset.font17===font));b.onclick=()=>{prefs.font=+b.dataset.font17;updatePrefs()}});
@@ -3711,7 +3888,14 @@ function replaceData18(f,createdRoot75=null){
  if($('photo17').open)closePhoto49();
  if($('editPanel').open)$('editPanel').close();
  if($('pair17').open)$('pair17').close();
- family=f.family;treeId73=f.treeId;preferred=f.home;sourceRows18=f.sourceRows;photoState49=nextPhotos;storageError=false;window.replacing18=true;try{commit(ops,list,map)}finally{window.replacing18=false}stack=[];if($('startBox').open)$('startBox').close();$('dataPanel').close();if(createdRoot75?.id===preferred)startIdentity75(createdRoot75);resume52();return ops.some((op,i)=>op!==f.changes[i]);
+ if(family&&backupIdentity78(f)===backupKey78()){backupCompare78(people,list);backupPhotos78(photoState49,nextPhotos)}
+ family=f.family;treeId73=f.treeId;preferred=f.home;sourceRows18=f.sourceRows;photoState49=nextPhotos;storageError=false;window.replacing18=true;try{commit(ops,list,map)}finally{window.replacing18=false}stack=[];if($('startBox').open)$('startBox').close();$('dataPanel').close();if(createdRoot75?.id===preferred)startIdentity75(createdRoot75);resume52();backupRender78();return ops.some((op,i)=>op!==f.changes[i]);
+}
+function copyDetails78(meta){
+ const unknown=lang3('Non dispoñible','No disponible','Unavailable');
+ const sender=meta&&typeof meta.sender==='string'&&meta.sender.trim()?meta.sender:unknown;
+ const date=meta&&typeof meta.exportedAt==='string'&&Number.isFinite(Date.parse(meta.exportedAt))?new Intl.DateTimeFormat(prefs.lang==='en'?'en-GB':'es-ES',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(meta.exportedAt)):unknown;
+ return lang3('Remitente indicado: ','Remitente indicado: ','Declared sender: ')+sender+' · '+lang3('Data de exportación: ','Fecha de exportación: ','Export date: ')+date;
 }
 function receiveCheckpoint73(){return {sequence:++window.openSequence18,writes:RaicesStorage18.writeCheckpoint(),form:formState18(),log,before:JSON.stringify(packet(true)),origin:modalOrigin73()}}
 let receiveReplacing73=false,receiveOrigin73=null;
@@ -3732,13 +3916,10 @@ for(const id of ['openSource18','source']){
   const {photos,copyMetadata73,...rest}=received.manifest,incoming={...rest,format:key,version:10};
    const hasTree=!!family||!!log.length||!!people.length;
    $('receiveTitle73').textContent=lang3('Revisar ficheiro','Revisar archivo','Review file');
-   $('receiveInfo73').textContent=lang3('Familia: ','Familia: ','Family: ')+received.manifest.family+' · '+replay(received.manifest.changes).length+' '+lang3('persoas','personas','people')+' · '+photos.filter(photo=>!photo.deleted).length+' '+lang3('fotos activas','fotos activas','active photos');
-  if(copyMetadata73){
-   $('receiveInfo73').textContent+=' · '+lang3('Exportada: ','Exportada: ','Exported: ')+new Date(copyMetadata73.exportedAt).toLocaleString(prefs.lang);
-   if(copyMetadata73.sender)$('receiveInfo73').textContent+=' · '+lang3('Remitente declarado: ','Remitente declarado: ','Declared sender: ')+copyMetadata73.sender;
-  }
+   $('receiveInfo73').textContent=lang3('Familia: ','Familia: ','Family: ')+received.manifest.family+' · '+replay(received.manifest.changes).length+' '+(replay(received.manifest.changes).length===1?lang3('persoa','persona','person'):lang3('persoas','personas','people'))+' · '+photos.filter(photo=>!photo.deleted).length+' '+lang3('fotos activas','fotos activas','active photos');
+  $('receiveInfo73').textContent+=' · '+copyDetails78(copyMetadata73);
    $('receiveBlocked73').hidden=!hasTree;
-  $('receiveBlocked73').textContent=lang3('Abrir como árbore nova substituirá a actual. Consérvase neste navegador a anterior á última substitución; garda tamén unha copia externa.','Abrir como árbol nuevo sustituirá la actual. Se conserva en este navegador la anterior al último reemplazo; guarda también una copia externa.','Opening as a new tree replaces the current one. The tree before the last replacement is kept in this browser; also save an external copy.');
+  $('receiveBlocked73').textContent=lang3('Abrir como árbore nova substituirá a actual. Consérvase neste navegador a anterior á última importación; garda tamén unha copia externa.','Abrir como árbol nuevo sustituirá la actual. Se conserva en este navegador la anterior a la última importación; guarda también una copia externa.','Opening as a new tree replaces the current one. The tree before the last import is kept in this browser; also save an external copy.');
   $('receiveError73').textContent='';$('receiveStatus73').textContent='';
    $('receiveOpen73').textContent=lang3('Abrir como árbore nova','Abrir como árbol nuevo','Open as a new tree');
    $('receiveMerge73').textContent=lang3('Incorporar cambios','Incorporar cambios','Merge changes');
