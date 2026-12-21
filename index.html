@@ -132,7 +132,14 @@ dialog [hidden]{display:none}
 header{gap:7px}.brand{margin-right:auto}#size{min-width:48px;padding:0 6px}
 @media(min-width:500px){#size span{display:inline}}
 @media(max-width:350px){.brand svg{display:none}#files{padding:6px}}
-.node{overflow:hidden}.node>span:not(.avatar){display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.node{overflow:hidden}.node>span:not(.avatar){display:block;min-height:0;overflow:hidden}
+.node.compact65{gap:2px}.node.compact65 .avatar{width:24px;font-size:12px}.node.compact65 small{font-size:13px}
+.node .avatar:has(>img){width:56px}
+@media(min-width:1000px){
+#canvas:not(.overview) .node:has(>.avatar>img){gap:2px}
+#canvas:not(.overview) .node .avatar:has(>img){width:72px;flex-shrink:0}
+#canvas:not(.overview) .node.compact65 .avatar:has(>img){width:56px}
+}
 #view .info,#view h1{overflow-wrap:anywhere}
 </style>
 <style>
@@ -240,7 +247,7 @@ body[data-look=paper] :is(#startBox,#selection,header,nav,dialog .return){backgr
 #lab pre{white-space:pre-wrap;max-height:33vh;overflow:auto;font:16px system-ui}
 @media(max-width:520px){body nav button,body.big nav button{min-width:0;font-size:clamp(12px,3.8vw,16px);padding-inline:1px}}
 </style>
-<div id="appVersion">v63<span><span class="versionDash60"> - </span>20261220</span></div>
+<div id="appVersion">v73<span><span class="versionDash60"> - </span>20261221</span></div>
 <dialog id="lab"><div id="inside"></div></dialog>
 <dialog id="prefs"><h2>Axustes</h2><h3>Idioma</h3><div id="flags"><button type="button" data-lang="gl"><svg aria-hidden="true" viewBox="0 0 30 20" style="stroke:none;background:white;width:30px;height:20px"><path stroke="#52ace5" stroke-width="6" d="M-1 -1L31 21"/></svg>Galego</button><button type="button" data-lang="es"><svg aria-hidden="true" viewBox="0 0 30 20" style="stroke:none;background:white;width:30px;height:20px"><path fill="#ad1528" d="M0 0H30V20H0Z"/><path fill="#ffcc25" d="M0 5H30V15H0Z"/></svg>Castellano</button><button type="button" data-lang="en"><svg aria-hidden="true" viewBox="0 0 30 20" style="stroke:none;background:white;width:30px;height:20px"><path fill="#123572" d="M0 0H30V20H0Z"/><path stroke="white" stroke-width="4" d="M0 0L30 20M0 20L30 0"/><path stroke="#c82038" stroke-width="1.5" d="M0 0L30 20M0 20L30 0"/><path stroke="white" stroke-width="7" d="M15 0V20M0 10H30"/><path stroke="#c82038" stroke-width="4" d="M15 0V20M0 10H30"/></svg>English</button></div><h3>Deseño</h3><div id="looks"><button type="button" data-theme="forest" style="background:#173932;color:#ffe1aa;--trim:#ffe1aa"><i aria-hidden="true">❧</i>Bosque</button><button type="button" data-theme="paper" style="background:#fffdf6;color:#302519;--trim:#894322"><i aria-hidden="true">Aa</i>Papel</button><button type="button" data-theme="ocean" style="background:#112b49;color:#f2fbff;--trim:#81e7ff"><i aria-hidden="true">Aa</i>Océano</button><button type="button" data-theme="contrast" style="background:#080808;color:#ffffff;--trim:#ffec49"><i aria-hidden="true">Aa</i>Alto contraste</button><button type="button" data-theme="dune" style="background:#fffbf4;color:#43281d;--trim:#963e1f"><i aria-hidden="true">Aa</i>Duna</button><button type="button" data-theme="ice" style="background:#ffffff;color:#112d4e;--trim:#265994"><i aria-hidden="true">Aa</i>Alba</button><button type="button" data-theme="rose" style="background:#fffafc;color:#472538;--trim:#932c56"><i aria-hidden="true">Aa</i>Camelia</button><button type="button" data-theme="night" style="background:#26263f;color:#f6f2ff;--trim:#e4bbff"><i aria-hidden="true">Aa</i>Noite</button><button type="button" data-theme="slate" style="background:#29323c;color:#f1f7fa;--trim:#72e3de"><i aria-hidden="true">Aa</i>Lousa</button></div></dialog>
 <dialog id="links"><h2>Editar vínculos</h2><p id="who"></p>
@@ -294,6 +301,7 @@ dialog button:disabled{opacity:.55}
 #manualName{overflow-wrap:anywhere;color:#f7d299;font-size:.88em}
 #draft{display:block;color:#112620;background:#f2d198;padding:12px 8px;border-radius:13px;font-weight:bold;text-align:center;text-decoration:none}
 #shareBox #sendStatus{color:#ffdc99;font-weight:600;line-height:1.35}
+#shareBox #shareSize73{font-size:.85em;opacity:.8;margin:6px 0}
 #shareBox small{color:#d8eadd;display:block;margin:6px 0 16px}
 #wa{background:#185541}
 #shareBox button{min-height:54px}
@@ -325,25 +333,62 @@ dialog button:disabled{opacity:.55}
 #privacyLine #privateMode{display:inline-block;width:26px;height:26px;flex:none;accent-color:#287966;margin:0}
 #lab #combine{width:100%;margin:8px 0}
 #dataPanel #summary{margin:4px 0}
+#storageWarning66{flex-basis:100%;padding:4px;color:var(--gold);font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+@media(orientation:landscape) and (max-height:540px){body.mapping #storageWarning66{flex:none;width:100%;font-size:12px}}
 #dataPanel h2{margin-bottom:4px}
 #shareBox [hidden],#dataPanel [hidden],#lab [hidden]{display:none!important}
 </style>
 <dialog id="dataPanel">
-<h2>Datos da familia</h2><p id="summary"></p><p id="message" role="status"></p>
+<h2>Datos da familia</h2><p id="summary"></p><p id="storage" role="status"></p><p id="message" role="status"></p>
 <button id="backupProtectedDraftData" type="button" hidden>Descargar borrador anterior</button>
-<div id="actions17"></div><input hidden id="openSource18" type="file" accept=".zip,application/zip"><input hidden id="source" type="file" accept=".zip,application/zip">
+<div id="actions17"></div><input hidden id="openSource18" type="file"><input hidden id="source" type="file">
 <button onclick="identity()">Indicar quen son eu</button>
 <details id="toolsMore"><summary>Papeleira</summary><p>Recupera fichas eliminadas sen substituír a árbore actual.</p><div id="bin"></div></details>
 <details><summary>Historial de cambios</summary><button id="undo">Desfacer o último cambio</button><div id="history"></div></details>
-<details><summary>Árbore anterior á última substitución</summary><p>Se abrías outra árbore ou creabas unha familia nova, aquí podes descargar a árbore que estaba aberta xusto antes. Só se conserva a última substitución. Para volver abrila, usa Recuperar ZIP.</p><button id="downloadPreviousData" type="button">Descargar o ZIP anterior</button></details><p id="storage"></p>
+<details><summary>Árbore anterior á última substitución</summary><p>Se abrías outra árbore ou creabas unha familia nova, aquí podes descargar a árbore que estaba aberta xusto antes. Só se conserva a última substitución. Para volver abrila, usa Recuperar ZIP.</p><button id="downloadPreviousData" type="button">Descargar o ZIP anterior</button></details>
+</dialog>
+<dialog id="renameFamily66">
+<h2>Cambiar o nome da familia</h2>
+<form id="renameForm66">
+<label>Nome da familia<input id="renameInput66" required maxlength="70"></label>
+<p id="renameError66" role="alert"></p>
+<button class="primary">Gardar</button>
+<button type="button" onclick="$('renameFamily66').close()">Cancelar</button>
+</form>
+</dialog>
+<dialog id="shareBox">
+<h2 id="shareTitle73">Compartir coa familia</h2>
+<p id="sharePrivacy73">Vas compartir a árbore completa, incluídas as fotos, as notas e o historial de fichas eliminadas. Escolle alguén de confianza.</p>
+<p id="shareGuide73">Recoméndase correo electrónico ou Telegram. WhatsApp tamén pode funcionar; se non, podes compartir mediante Google Drive.</p>
+<p id="sendStatus" role="status"></p>
+<p id="shareSize73" hidden></p>
+<p id="shareLarge73" hidden></p>
+<p id="shareHelp66" hidden>Garda a copia, abre o correo ou Telegram e anexa o ficheiro desde Descargas. Tamén podes probar WhatsApp ou Google Drive.</p>
+<button id="sendNative66" type="button" class="primary" disabled>Compartir</button>
+<button id="sendDownload66" type="button" disabled>Gardar unha copia</button>
+<button id="shareCancel73" type="button" onclick="closeShare73()">Cancelar</button>
 </dialog>
 <dialog id="review"><h2>Revisar cambios</h2><p id="reviewInfo"></p><div id="reviewList"></div><button class="primary" id="accept">Incorporar cambios</button></dialog>
+<dialog id="receivePreview73" aria-labelledby="receiveTitle73">
+<h2 id="receiveTitle73">Revisar ficheiro</h2>
+<p id="receiveInfo73"></p>
+<p id="receiveBlocked73" hidden></p>
+<p id="receiveStatus73" role="status"></p>
+<p id="receiveError73" role="alert"></p>
+<button id="receiveMerge73" type="button" class="primary">Incorporar cambios</button>
+<button id="receiveOpen73" type="button">Abrir como árbore nova</button>
+<button id="receiveCancel73" type="button">Cancelar</button>
+</dialog>
 <dialog id="deleteDialog"><h2>Eliminar persoa?</h2><p id="deleteName"></p><p id="deleteFamily"></p><p>Os familiares conservarán as súas fichas. Podes recuperala en Datos → Papeleira.</p><button id="removeYes" class="danger">Mover á papeleira</button></dialog>
 <style>
 .brand{min-width:0;display:block;font-size:clamp(18px,5vw,25px);overflow-wrap:anywhere}
 #familyTitle{line-height:1.15;display:block}
 #startBox{padding:24px;background:linear-gradient(145deg,#193c34,#10211e)}
 #startBox h1{color:#ffdc99;margin:0 0 16px}
+#newTree52>summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:12px 14px;border:2px solid #c0a163;border-radius:8px;background:#f2d198;color:#102a23;font-weight:700;line-height:1.25;cursor:pointer;list-style:none}
+#newTree52>summary::-webkit-details-marker{display:none}
+#newTree52>summary::before{content:'+';font-size:1.2em;line-height:1;flex:none}
+#newTree52[open]>summary::before{content:'−'}
 #startBox label{margin-top:16px}
 #startBox input{background:#0d211d}
 #startBox .primary{margin-top:18px}
@@ -356,12 +401,12 @@ dialog button:disabled{opacity:.55}
 #joinPanel label{overflow-wrap:anywhere}
 #startBox::backdrop{background:#081916}
 #dataPanel .guide{font-size:.92em}
+.receiveHelp73{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.receiveHelp73 summary{display:flex;align-items:center;box-sizing:border-box;min-height:48px;cursor:pointer;overflow-wrap:anywhere}
+.receiveHelp73 ol{padding-left:1.5em}
 </style>
 <dialog id="startBox"><button type="button" id="startPrefs">Galego · Castellano · English</button>
 <h1><span>A túa árbore</span><span id="newTitle55" hidden>Crear unha familia nova</span></h1>
-<p id="startIntro55">Se un familiar che enviou un ZIP de Raíces, ábreo para comezar.</p>
-<button id="startFile" class="primary">Abrir o ZIP que me enviaron</button>
-<button id="startGedcom57" type="button">Importar árbore doutro programa</button>
 <details id="newTree52"><summary>Crear unha árbore nova</summary>
 <form id="startForm">
 <label>Nome da familia<input id="familyInput" required maxlength="70" placeholder="Como queres chamar á árbore?"></label>
@@ -369,8 +414,12 @@ dialog button:disabled{opacity:.55}
 <fieldset id="firstYear" class="dateParts60"><legend>Data de nacemento (opcional)</legend></fieldset>
 <button class="primary">Crear a miña rama</button></form>
 </details>
+<p id="startIntro55">Recibiches unha árbore da familia? Escolle o ficheiro que che enviaron</p>
+<button id="startFile" class="primary">Importar ficheiro</button>
+<div id="startHelp73"></div>
+<button id="startGedcom57" type="button">Importar árbore doutro programa</button>
 <button id="backupProtectedDraft" type="button" hidden>Descargar borrador anterior</button>
-<button id="downloadPreviousStart" type="button">Descargar o ZIP anterior á última substitución</button>
+<button id="downloadPreviousStart" type="button" hidden disabled>Descargar o ZIP anterior á última substitución</button>
 <button id="cancelNew55" type="button" hidden>Cancelar</button>
 <p id="startError" role="alert"></p>
 <small>Os datos quedan neste navegador. Garda unha copia en Datos antes de pechar.</small>
@@ -479,9 +528,10 @@ header #toolbar button:nth-child(-n+2){width:44px;font-size:1.3em}
  body.mapping #treeSplit54{display:block;cursor:col-resize;touch-action:none;background:var(--line);border:0;border-radius:4px}
  #treeSplit54:hover,#treeSplit54:focus-visible{background:var(--gold);outline:2px solid var(--gold);outline-offset:-2px}
 }
-header{flex-wrap:nowrap}
-header .brand{flex:1 1 0;min-width:0}
-#familyTitle{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header{flex-wrap:wrap}
+header .brand{flex:1 1 min-content;min-width:min(100%,12ch)}
+#headerActions65{display:flex;align-items:center;gap:inherit;flex:none;margin-inline-start:auto}
+#familyTitle{display:block;overflow:visible;overflow-wrap:anywhere;white-space:normal}
 @media(max-width:540px){header #appVersion{font-size:12px;text-align:center}header #appVersion>span{display:block}header .versionDash60{display:none}header :is(#prefsBtn,#size,#files){min-height:44px;min-width:44px;flex:none}}
 @media(min-width:960px) and (orientation:landscape){
  body.mapping header{position:relative}
@@ -515,8 +565,8 @@ header .brand{flex:1 1 0;min-width:0}
 #exitMap59{display:none}
 body nav button{align-self:stretch;min-height:48px}
 dialog .return{min-height:48px;align-items:center}
-.editorActions59{position:sticky;top:0;z-index:6;display:flex;align-items:stretch;justify-content:space-between;gap:8px;padding:4px 0;background:var(--card,#10241f)}
-#editPanel .editorActions59 button{position:static;width:auto;min-width:0;min-height:48px;margin:0;padding:6px 10px;box-shadow:none;font-size:.85em}
+.editorActions59{position:sticky;top:0;z-index:6;display:flex;flex-wrap:wrap;align-items:stretch;justify-content:space-between;gap:8px;padding:4px 0;background:var(--card,#10241f)}
+#editPanel .editorActions59 button{position:static;flex:0 0 auto;width:auto;min-width:48px;max-width:100%;min-height:48px;margin:0;padding:6px;box-shadow:none;font-size:.85em}
 #editDelete{display:block;margin-top:24px}
 #letters .font17{grid-template-columns:repeat(2,minmax(0,1fr))}
 body.mapping #view .adds{flex-wrap:wrap}
@@ -528,15 +578,18 @@ body.mapping #view .adds button{flex:1 1 8em;min-width:0;max-width:100%;white-sp
 #dataPanel summary{overflow-wrap:anywhere}
 .dateParts60{min-width:0;margin:12px 0;padding:8px;border:1px solid var(--line)}
 .dateParts60>div{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:6px}
+@media(max-width:390px){.dateParts60>div{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .dateParts60 label{min-width:0;margin-top:4px}
 .dateParts60 input:not([type=checkbox]){min-width:0;width:100%;padding-inline:5px}
 .dateParts60 details{margin-top:8px}
 @media(orientation:landscape) and (max-height:540px){
- body.mapping{display:grid;grid-template:minmax(0,1fr) / 70px minmax(0,1fr);padding-top:env(safe-area-inset-top,0px)}
+ body.mapping{display:grid;grid-template:minmax(0,1fr) / clamp(70px,5em,140px) minmax(0,1fr);padding-top:env(safe-area-inset-top,0px)}
  body.mapping header{display:flex;grid-area:1/1;flex-direction:column;justify-content:flex-start;gap:6px;padding:6px 4px;overflow:auto}
- body.mapping header .brand{flex:none;width:100%;font-size:14px;margin:0}
+ body.mapping #headerActions65{width:100%;flex-direction:column;gap:6px;margin:0}
+ body.mapping header .brand{position:fixed;top:env(safe-area-inset-top,0px);left:calc(clamp(70px,5em,140px) + 52px);right:calc(clamp(160px,30vw,300px) + 52px);z-index:3;flex:none;width:auto;min-width:0;margin:0;padding:4px;background:var(--card,#19342e);border-radius:4px;font-size:14px;pointer-events:none}
  body.mapping header #familyTitle{font-size:inherit;white-space:normal;overflow-wrap:anywhere;text-align:center}
- body.mapping header :is(#prefsBtn,#size,#files,#exitMap59){display:grid;place-items:center;flex:none;min-height:44px;width:100%;margin:0;padding:4px;font-size:14px}
+ body.mapping header :is(#prefsBtn,#size,#files,#exitMap59){display:grid;place-items:center;flex:none;min-height:44px;width:100%;margin:0;padding:4px;font-size:1em;white-space:normal;overflow-wrap:anywhere}
+ body.mapping header #size b{font-size:1em}
  body.mapping header :is(#prefsBtn span,#size span,.versionDash60){display:none}
  body.mapping header #appVersion{font-size:12px;text-align:center}
  body.mapping header #appVersion>span{display:block}
@@ -544,21 +597,35 @@ body.mapping #view .adds button{flex:1 1 8em;min-width:0;max-width:100%;white-sp
  body.mapping #treeSplit54,body.mapping #selection,body.mapping #hint{display:none}
  body.mapping #view{display:block;min-width:0;min-height:0;margin:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:8px 6px 12px;border-inline-start:1px solid var(--line)}
  body.mapping #view>article{margin-top:0;padding:8px}
+ body.mapping #view section h2{display:block;overflow-wrap:anywhere}
+ body.mapping #view section h2 svg{vertical-align:middle;margin-inline-end:9px}
+ body.mapping #view section h2:after{display:none}
  body.mapping #view article .profileInfo58{grid-row:1}
  body.mapping #view article h1{font-size:min(1.35em,26px)}
  body.mapping #view article .portrait58{width:100%;grid-template-columns:52px minmax(0,1fr);gap:6px}
  body.mapping #view article .portrait58>.avatar{grid-area:1/1}
  body.mapping #view article .profileTools52{grid-area:1/2;flex-direction:row;flex-wrap:wrap;justify-content:center}
- body.mapping #view .relation52{grid-template-columns:minmax(0,1fr);padding-inline-start:0}
- body.mapping #view .relation52>button:is(.row,.tile){grid-area:1/1}
- body.mapping #view .relationTools52{grid-area:1/1;justify-self:start;align-self:center;z-index:1;margin-inline-start:16px;transform:translateY(-12px);padding:0}
- body.mapping #view .relationTools52 .icon52 svg{width:32px;height:32px;padding:5px;border:1px solid var(--line);border-radius:50%;background:var(--card,#19342e)}
+ body.mapping #notice{display:none}
  body.mapping nav{display:none}
+}
+@media(orientation:landscape){
+ body.mapping #view .relation52{grid-template-columns:minmax(0,1fr);padding-inline-start:0}
+ body.mapping #view .relation52>button:is(.row,.tile){display:grid;grid-area:1/1;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:center;text-align:start;padding:6px;min-height:102px}
+ body.mapping #view .relation52>button:is(.row,.tile)>.avatar{align-self:start;width:44px;height:auto;aspect-ratio:1;margin:0}
+ body.mapping #view .relation52>button:is(.row,.tile)>.info{align-self:start}
+ body.mapping #view .relationTools52{grid-area:1/1;justify-self:start;align-self:start;z-index:1;margin:52px 0 0 6px;padding:0}
+ body.mapping #view .relationTools52 .icon52 svg{width:32px;height:32px;padding:5px;border:1px solid var(--line);border-radius:50%;background:var(--card,#19342e)}
 }
 body[data-look=lagoon]{--bg:#e3f1ed;--ink:#143731;--light:#143731;--gold:#006357;--accent:#006357;--line:#608d83;--card:#f7fffc;--focus:#c3e7df;color-scheme:light}
 body[data-look=clay]{--bg:#faf3ef;--ink:#3f2721;--light:#3f2721;--gold:#8a3a27;--accent:#8a3a27;--line:#a98172;--card:#fffaf7;--focus:#f2d8cb;color-scheme:light}
 body[data-look=ink]{--bg:#171b22;--ink:#f0f5fc;--light:#d1deed;--gold:#fac17d;--accent:#fac17d;--line:#68778a;--card:#262e3a;--focus:#41546a;color-scheme:dark}
-@media(max-width:520px){body nav button,body.big nav button{font-size:14px;white-space:nowrap;min-height:48px}}
+body:not(.mapping){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+body:not(.mapping) #layout{flex:1}
+body:not(.mapping) #view{padding-bottom:20px}
+body:not(.mapping) #view .adds{flex-wrap:wrap}
+body:not(.mapping) #view .adds button{flex:1 1 8em;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+body:not(.mapping) nav{position:sticky;bottom:0;flex:none;width:100%;margin:0 auto}
+body nav button,body.big nav button{font-size:1em;white-space:normal;overflow-wrap:anywhere;min-width:0;min-height:48px}
 @media(max-width:420px){
  body:not(.mapping) #view>article{grid-template-columns:1fr}
  body:not(.mapping) #view article .profileInfo58{grid-row:1}
@@ -794,6 +861,18 @@ function validateManifest(manifest, rebuild) {
   if (!manifest || !Array.isArray(manifest.photos) || manifest.photos.length > ENTRY_LIMIT - 1) {
     throw new Error('Lista de fotografías incorrecta.');
   }
+  if (!validTreeId73(manifest.treeId)) throw new Error('Identificador da árbore incorrecto.');
+  if (manifest.copyMetadata73 !== undefined) {
+    const meta = manifest.copyMetadata73;
+    if (!meta || typeof meta !== 'object' || Array.isArray(meta) ||
+        Object.keys(meta).some(key => !['exportedAt', 'originalName', 'sender'].includes(key)) ||
+        typeof meta.exportedAt !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(meta.exportedAt) ||
+        !Number.isFinite(Date.parse(meta.exportedAt)) || new Date(meta.exportedAt).toISOString() !== meta.exportedAt ||
+        typeof meta.originalName !== 'string' || !/^raices_\d{8}_\d{6}\.txt$/.test(meta.originalName) ||
+        (meta.sender !== undefined && (typeof meta.sender !== 'string' || !meta.sender.trim() || meta.sender.length > 200 || /[\u0000-\u001f\u007f]/.test(meta.sender)))) {
+      throw new Error('Metadatos da copia incorrectos.');
+    }
+  }
   window.RaicesZip46Manifest.validate({ ...manifest, photos: [] }, rebuild);
   const people = photoPeople50(rebuild(manifest.changes),manifest.changes);
   const slots = new Set();
@@ -927,7 +1006,8 @@ async function read(blob, rebuild) {
   }
 }
 
-async function write({ manifest, assets }, rebuild) {
+async function write({ manifest, assets }, rebuild, { jsonLevel = 0 } = {}) {
+  if (jsonLevel !== 0 && jsonLevel !== 6) throw new RangeError('Nivel de compresión JSON non admitido.');
   const text = JSON.stringify(manifest);
   if (text === undefined) throw new TypeError('O manifesto non se pode representar como JSON.');
   const json = new TextEncoder().encode(text);
@@ -946,7 +1026,7 @@ async function write({ manifest, assets }, rebuild) {
   }
   for (const bytes of snapshots.values()) await validateZipPhoto(bytes);
   const writer = new zip.ZipWriter(new zip.BlobWriter('application/zip'), { useWebWorkers: false });
-  await writer.add('raices.json', new zip.Uint8ArrayReader(json), { level: 0, zip64: false });
+  await writer.add('raices.json', new zip.Uint8ArrayReader(json), { level: jsonLevel, zip64: false, ...(jsonLevel === 6 ? { useCompressionStream: false } : {}) });
   for (const [file, bytes] of snapshots) {
     await writer.add(file, new zip.Uint8ArrayReader(bytes), { level: 0, zip64: false });
   }
@@ -956,6 +1036,125 @@ async function write({ manifest, assets }, rebuild) {
 }
 window.RaicesZip48 = Object.freeze({ read, write, merge, validateManifest, inspectWebP });
 })();
+</script><script id="raices-txt-codec-72">
+(function(){
+const ZIP_LIMIT=100*1024*1024, TEXT_LIMIT=140*1024*1024, HEADER_LIMIT=4096, BLOCK=49152;
+const instructions={
+ gl:'Copia de Raíces sen cifrar. Non modifiques o contido.',
+ es:'Copia de Raíces sin cifrar. No modifiques el contenido.',
+ en:'Unencrypted Raíces backup. Do not edit the contents.'
+};
+function fail(code){const error=new Error(code);error.code=code;throw error}
+function checkBlob(blob){if(!(blob instanceof Blob))fail('TXT72_FORMAT')}
+function subtle(){if(!globalThis.crypto?.subtle)fail('TXT72_CRYPTO');return globalThis.crypto.subtle}
+async function hash(bytes){
+ const digest=new Uint8Array(await subtle().digest('SHA-256',bytes));
+ return Array.from(digest,value=>value.toString(16).padStart(2,'0')).join('');
+}
+function base64(bytes){
+ let binary='';
+ for(let offset=0;offset<bytes.length;offset+=8192)binary+=String.fromCharCode(...bytes.subarray(offset,offset+8192));
+ return btoa(binary);
+}
+async function detect(blob){
+ checkBlob(blob);
+ const bytes=new Uint8Array(await blob.slice(0,16).arrayBuffer());
+ if(bytes[0]===0x50&&bytes[1]===0x4b&&((bytes[2]===3&&bytes[3]===4)||(bytes[2]===5&&bytes[3]===6)||(bytes[2]===7&&bytes[3]===8)))return 'zip';
+ let offset=bytes[0]===0xef&&bytes[1]===0xbb&&bytes[2]===0xbf?3:0;
+ const magic='RAICES-TXT/';
+ for(let index=0;index<magic.length;index++)if(bytes[offset+index]!==magic.charCodeAt(index))return 'unknown';
+ return 'raices-txt';
+}
+async function write(blob,language='gl'){
+ checkBlob(blob);
+ if(blob.size>ZIP_LIMIT)fail('TXT72_TOO_LARGE');
+ const bytes=new Uint8Array(await blob.arrayBuffer());
+ const digest=await hash(bytes);
+ const lines=[];
+ for(let offset=0;offset<bytes.length;offset+=BLOCK)lines.push(base64(bytes.subarray(offset,offset+BLOCK)));
+ const header='RAICES-TXT/1\n'+(instructions[language]||instructions.gl)+'\n---RAICES-DATA---\nbytes='+bytes.length+'\nsha256='+digest+'\n\n';
+ const result=new Blob([header,...lines,'\n---RAICES-END---\n'],{type:'text/plain;charset=utf-8'});
+ if(result.size>TEXT_LIMIT)fail('TXT72_TOO_LARGE');
+ return {blob:result,metadata:{format:'RAICES-TXT/1',zipBytes:bytes.length,textBytes:result.size}};
+}
+async function decode(blob){
+ checkBlob(blob);
+ if(blob.size>TEXT_LIMIT)fail('TXT72_TOO_LARGE');
+ const prefix=new Uint8Array(await blob.slice(0,HEADER_LIMIT+1).arrayBuffer());
+ let end=0;
+ for(let index=0;index<prefix.length;index++){
+  if(prefix[index]!==10)continue;
+  const length=prefix[index+1]===10?2:prefix[index+1]===13&&prefix[index+2]===10?3:0;
+  if(length){end=index+length;break}
+ }
+ if(!end||end>HEADER_LIMIT)fail('TXT72_HEADER');
+ let header;
+ try{
+  header=new TextDecoder('utf-8',{fatal:true}).decode(prefix.subarray(0,end)).replace(/\r\n/g,'\n');
+ }catch(error){fail('TXT72_FORMAT')}
+ if(header.includes('\r'))fail('TXT72_FORMAT');
+ const version=header.slice(0,header.indexOf('\n'));
+ if(/^RAICES-TXT\//.test(version)&&version!=='RAICES-TXT/1')fail('TXT72_VERSION');
+ const fields=/^RAICES-TXT\/1\n([^\n]+(?:\n[^\n]+)*)\n---RAICES-DATA---\nbytes=(0|[1-9][0-9]*)\nsha256=([0-9a-f]{64})\n\n$/.exec(header);
+ if(!fields||fields[1].split('\n').some(line=>/^(?:[A-Za-z][A-Za-z0-9_-]*[:=]|---RAICES-(?:DATA|END)---$)/.test(line)))fail('TXT72_FORMAT');
+ const size=Number(fields[2]);
+ if(!Number.isSafeInteger(size)||size>ZIP_LIMIT)fail('TXT72_TOO_LARGE');
+ const marker='---RAICES-END---';
+ const tailStart=Math.max(end,blob.size-marker.length-4);
+ const tail=new Uint8Array(await blob.slice(tailStart).arrayBuffer());
+ let tailOffset=tail.length;
+ if(tail[tailOffset-1]===10){tailOffset--;if(tail[tailOffset-1]===13)tailOffset--}
+ for(let index=marker.length-1;index>=0;index--)if(tail[--tailOffset]!==marker.charCodeAt(index))fail('TXT72_FORMAT');
+ if(tail[--tailOffset]!==10)fail('TXT72_FORMAT');
+ if(tail[tailOffset-1]===13)tailOffset--;
+ const dataEnd=tailStart+tailOffset, encodedLength=Math.ceil(size/3)*4, padding=(3-size%3)%3;
+ if(dataEnd-end<encodedLength)fail('TXT72_FORMAT');
+ const output=new Uint8Array(size);
+ let written=0, count=0, encoded='', lastQuartet='', pendingCR=false, lastNewline=false;
+ try{
+  for(let offset=end;offset<dataEnd;offset+=BLOCK/3*4){
+   const chunk=new Uint8Array(await blob.slice(offset,Math.min(offset+BLOCK/3*4,dataEnd)).arrayBuffer());
+   for(const byte of chunk){
+    let newline=false;
+    if(pendingCR){if(byte!==10)fail('TXT72_FORMAT');pendingCR=false;newline=true}
+    else if(byte===13){pendingCR=true;continue}
+    else if(byte===10)newline=true;
+    if(newline){if(!count)fail('TXT72_FORMAT');lastNewline=true;continue}
+    lastNewline=false;
+    const valid=(byte>=65&&byte<=90)||(byte>=97&&byte<=122)||(byte>=48&&byte<=57)||byte===43||byte===47;
+    if(count>=encodedLength||(count>=encodedLength-padding?byte!==61:!valid))fail('TXT72_FORMAT');
+    encoded+=String.fromCharCode(byte);count++;
+    if(encoded.length===BLOCK/3*4){
+     lastQuartet=encoded.slice(-4);
+     const binary=atob(encoded);
+     for(let index=0;index<binary.length;index++)output[written++]=binary.charCodeAt(index);
+     encoded='';
+    }
+   }
+  }
+  if(pendingCR||lastNewline||count!==encodedLength)fail('TXT72_FORMAT');
+  if(encoded){
+   lastQuartet=encoded.slice(-4);
+   const binary=atob(encoded);
+   for(let index=0;index<binary.length;index++)output[written++]=binary.charCodeAt(index);
+  }
+  if(lastQuartet&&btoa(atob(lastQuartet))!==lastQuartet)fail('TXT72_FORMAT');
+ }catch(error){fail('TXT72_FORMAT')}
+ if(written!==size)fail('TXT72_FORMAT');
+ if(await hash(output)!==fields[3])fail('TXT72_INTEGRITY');
+ return {blob:new Blob([output],{type:'application/zip'}),metadata:{format:'RAICES-TXT/1',zipBytes:size,textBytes:blob.size}};
+}
+async function read(blob,replay){
+ const kind=await detect(blob);
+ if(kind==='raices-txt'){
+  const decoded=await decode(blob);
+  return {...await window.RaicesZip48.read(decoded.blob,replay),metadata:decoded.metadata};
+ }
+ if(kind==='zip')return {...await window.RaicesZip48.read(blob,replay),metadata:{format:'ZIP',zipBytes:blob.size}};
+ fail('TXT72_FORMAT');
+}
+window.RaicesTxt72=Object.freeze({detect,write,decode,read});
+})();
 </script><script id="raices-photo-ui-49">
 (function(){
 /*
@@ -963,7 +1162,7 @@ window.RaicesZip48 = Object.freeze({ read, write, merge, validateManifest, inspe
  * Host supplies synchronous getPhotos(personId) and setPhotos(personId, photos).
  * Photo values are {data, year} or null; schema/versioning and persistence belong to host.
  */
-function createPhotoUI({ getPhotos, setPhotos, confirmRemove = message => window.confirm(message) } = {}) {
+function createPhotoUI({ getPhotos, setPhotos, getPersonName = () => '', confirmRemove = message => window.confirm(message) } = {}) {
   if (typeof getPhotos !== 'function' || typeof setPhotos !== 'function') {
     throw new TypeError('getPhotos e setPhotos son obrigatorios');
   }
@@ -973,21 +1172,29 @@ function createPhotoUI({ getPhotos, setPhotos, confirmRemove = message => window
     .raices-photo-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
     .raices-photo-slot{border:1px solid #888;border-radius:8px;padding:10px;min-width:0}
     .raices-photo-slot img{width:100%;max-width:180px;aspect-ratio:1;object-fit:cover;display:block;margin:8px auto;border-radius:8px;background:#ddd}
-    .raices-photo-slot button{min-height:44px;margin:4px;padding:8px}
+    .raices-photo-slot button{width:100%;min-height:44px;margin:4px 0;padding:8px;white-space:normal;overflow-wrap:anywhere}
     .raices-photo-slot input[type=file]{width:100%;font:inherit}
     .raices-photo-slot input[type=number]{display:block;max-width:100%;font:inherit}
+    .raices-photo-person{font-size:1.1rem;margin:0 0 10px;overflow-wrap:anywhere}
     .raices-photo-status{min-height:1.4em}
-    .raices-photo-crop{box-sizing:border-box;width:min(100%,520px);max-width:100vw;max-height:100dvh;border:0;padding:12px;overflow:auto;background:#fff!important;color:#222}
+    .raices-photo-crop{box-sizing:border-box;width:min(100%,520px);max-width:100vw;border:0;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));overflow:auto;background:#fff!important;color:#222}
+    .raices-photo-crop[open]{max-height:100dvh}
     .raices-photo-crop::backdrop{background:#000b}
     .raices-photo-crop h2{font-size:1.2rem;margin:0 0 8px}
-    .raices-photo-frame{position:relative;width:min(100%,calc(100dvh - 220px),440px);aspect-ratio:1;margin:auto;overflow:hidden;background:#222;touch-action:none}
+    .raices-photo-frame{position:relative;width:min(100%,max(180px,calc(100dvh - 220px)),440px);aspect-ratio:1;margin:auto;overflow:hidden;background:#222;touch-action:none}
     .raices-photo-frame canvas{display:block;width:100%;height:100%;touch-action:none}
     .raices-photo-frame::after{content:'';position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 500px #0008;pointer-events:none}
     .raices-photo-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:8px}
     .raices-photo-controls button{width:auto;min-width:44px;min-height:44px;margin:0;padding:8px;font:inherit;background:#1a352f!important;color:#fff!important;border-color:#1a352f!important}
     .raices-photo-controls button:focus-visible{outline:2px solid #005fcc;outline-offset:1px}
+    @media(orientation:landscape) and (max-height:520px) and (min-width:500px){
+      .raices-photo-crop[open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px;align-content:start}
+      .raices-photo-crop h2,.raices-photo-crop .raices-photo-person,.raices-photo-controls{grid-column:2;min-width:0}
+      .raices-photo-frame{grid-column:1;grid-row:1 / span 3;width:min(100%,max(180px,calc(100dvh - 24px)),440px);align-self:start}
+    }
     @media(max-width:360px){.raices-photo-slots{grid-template-columns:1fr}}
-  </style><div class="raices-photo-slots"></div><p class="raices-photo-status" role="status" aria-live="polite"></p>`;
+  </style><p class="raices-photo-person"><span>Persoa</span>: <strong></strong></p><div class="raices-photo-slots"></div><p class="raices-photo-status" role="status" aria-live="polite"></p>`;
+  const personLabel = root.querySelector('.raices-photo-person');
   const slots = root.querySelector('.raices-photo-slots');
   const status = root.querySelector('.raices-photo-status');
   let personId;
@@ -1000,7 +1207,10 @@ function createPhotoUI({ getPhotos, setPhotos, confirmRemove = message => window
       const dialog = document.createElement('dialog');
       dialog.className = 'raices-photo-crop';
       dialog.setAttribute('aria-label', 'Recortar fotografía');
-      dialog.innerHTML = `<h2 style="color:#222!important">Recortar fotografía</h2><div class="raices-photo-frame"><canvas width="512" height="512" aria-label="Vista previa do recorte"></canvas></div><div class="raices-photo-controls"><button type="button" data-action="out" aria-label="Reducir zoom">-</button><button type="button" data-action="in" aria-label="Aumentar zoom">+</button><button type="button" data-action="rotate">Xirar 90°</button><button type="button" data-action="reset">Restablecer</button><button type="button" data-action="cancel">Cancelar</button><button type="button" data-action="confirm">Confirmar</button></div>`;
+      dialog.innerHTML = `<h2 style="color:#222!important">Recortar fotografía</h2><p class="raices-photo-person"><span>Persoa</span>: <strong></strong></p><div class="raices-photo-frame"><canvas width="512" height="512" aria-label="Vista previa do recorte"></canvas></div><div class="raices-photo-controls"><button type="button" data-action="out" aria-label="Reducir zoom">-</button><button type="button" data-action="in" aria-label="Aumentar zoom">+</button><button type="button" data-action="rotate">Xirar 90°</button><button type="button" data-action="reset">Restablecer</button><button type="button" data-action="cancel">Cancelar</button><button type="button" data-action="confirm">Confirmar</button></div>`;
+      const cropPerson = dialog.querySelector('.raices-photo-person');
+      cropPerson.hidden = personLabel.hidden;
+      cropPerson.querySelector('strong').textContent = personLabel.querySelector('strong').textContent;
       const canvas = dialog.querySelector('canvas'), context = canvas.getContext('2d');
       if (!context) { resolve(null); return; }
       let angle = 0, zoom = 1, offsetX = 0, offsetY = 0;
@@ -1170,7 +1380,7 @@ function createPhotoUI({ getPhotos, setPhotos, confirmRemove = message => window
   }
   return {
     element: root,
-    open(id) { opening++; cropRequest++; if (cancelCrop) cancelCrop(); personId = id; status.textContent = ''; render(); return root; },
+    open(id) { opening++; cropRequest++; if (cancelCrop) cancelCrop(); personId = id; const name = id == null ? '' : getPersonName(id); personLabel.hidden = !name; personLabel.querySelector('strong').textContent = name || ''; status.textContent = ''; render(); return root; },
     refresh() { render(0); render(1); }
   };
 }
@@ -1298,11 +1508,13 @@ window.RaicesSession42=(function(){
 })();
 /* Almacenamento local v18. Non conserva permisos nin referencias entre sesións. */
 function serializeRaices24(data){let pretty=JSON.stringify(data,null,2);return new Blob([pretty]).size>=50000000?JSON.stringify(data):pretty}
-function nameRaices43(data,marker){
- let family=data&&typeof data.family==='string'?data.family.normalize('NFC').replace(/[^\p{L}\p{N}_-]+/gu,'_').replace(/^_+|_+$/g,''):'';
- family=Array.from(family).slice(0,40).join('').replace(/_+$/g,'')||'familia';
+function filenamePart66(value){
+ return Array.from(value.normalize('NFC').replace(/[^\p{L}\p{N}_-]+/gu,'_').replace(/^_+|_+$/g,'')).slice(0,40).join('').replace(/_+$/g,'');
+}
+function nameCopy66(data,marker,person){
+ const parts=[filenamePart66(data.family)||'familia',person&&filenamePart66(person.name),marker].filter(Boolean);
  let now=new Date(),pad=value=>String(value).padStart(2,'0');
- return 'raices_v44_'+family+(marker?'_'+marker:'')+'_'+now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate())+'_'+pad(now.getHours())+pad(now.getMinutes())+pad(now.getSeconds())+'.txt'
+ return 'raices_v72_'+parts.join('_')+'_'+now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate())+'_'+pad(now.getHours())+pad(now.getMinutes())+pad(now.getSeconds())+'.zip';
 }
 function photoSnapshot49(data, rebuild){
  const {photos=[],photoAssets={},...tree}=data;
@@ -1322,16 +1534,33 @@ function photoSnapshot49(data, rebuild){
 function photoFields49(photos,assets){
  return photos.length?{photos,photoAssets:Object.fromEntries([...assets].map(([file,bytes])=>[file,btoa(String.fromCharCode(...bytes))]))}:{};
 }
+async function productionCopy73(data){
+ const snapshot=structuredClone(data);
+ check(snapshot&&typeof snapshot==='object'&&!Array.isArray(snapshot)&&snapshot.format===key&&snapshot.version===10,'Datos de copia incompatibles.');
+ const date=new Date(),pad=value=>String(value).padStart(2,'0');
+ const name=`raices_${date.getFullYear()}${pad(date.getMonth()+1)}${pad(date.getDate())}_${pad(date.getHours())}${pad(date.getMinutes())}${pad(date.getSeconds())}.txt`;
+ const list=replay(snapshot.changes),id=personalId(list,snapshot.changes),sender=list.find(person=>person.id===id)?.name;
+ snapshot.copyMetadata73={exportedAt:date.toISOString(),originalName:name};
+ if(typeof sender==='string'&&sender.trim()&&sender.length<=200&&!/[\u0000-\u001f\u007f]/.test(sender))snapshot.copyMetadata73.sender=sender;
+ const zip=await window.RaicesZip48.write(photoSnapshot49(snapshot,replay),replay,{jsonLevel:6});
+ const {blob}=await window.RaicesTxt72.write(zip,prefs.lang);
+ return {blob:new File([blob],name,{type:'text/plain'}),name};
+}
+async function normalBackup73(){
+ if(receiveReplacing73)return;
+ try{downloadCopy66(await productionCopy73(packet(true)))}catch(error){alert(copyError73(error))}
+}
 async function zipBackup47(data,marker){
  check(data&&typeof data==='object'&&!Array.isArray(data)&&data.format===key&&data.version===10,'Datos de copia incompatibles.');
+ const name=nameCopy66(data,marker,find(personalId(people,log)));
  let blob=await RaicesZip48.write(photoSnapshot49(data,replay),replay);
- return {blob,name:nameRaices43(data,marker).replace(/^raices_v44_/,'raices_v63_').replace(/\.txt$/,'.zip')}
+ return {blob,name};
 }
 window.openSequence18=0;
 window.RaicesStorage18=(function(){
  var opts={},session=null,editRevision=0,localPending=0,replaceNext=false,pendingDraft=false,picker=null,dirty=false,readingDraft=true,draftLocked=false,memoryOnly=false,protectedDraft=null,protectedDraftAvailable=false;
  function status(s){if(opts.onStatus)opts.onStatus(memoryOnly?'Sen gardado local. Descarga unha copia antes de pechar.':s,size());}
- function markMemoryOnly(){memoryOnly=true;var notice=document.getElementById('memoryOnly42');if(!notice){notice=document.createElement('div');notice.id='memoryOnly42';notice.setAttribute('role','status');notice.style.cssText='position:sticky;top:0;z-index:10;background:#f2d198;color:#112620;padding:8px;text-align:center;font-weight:bold';notice.textContent='Sen gardado local. Descarga unha copia antes de pechar.';document.body.prepend(notice)}status('')}
+ function markMemoryOnly(){memoryOnly=true;setDraftOK(false);status('')}
  function text(){return serializeRaices24(opts.getData())}
  function size(){try{return new Blob([text()]).size}catch(e){return 0}}
  function error(e,writing,stoppedAuto,retry){
@@ -1355,8 +1584,8 @@ window.RaicesStorage18=(function(){
  function writeCheckpoint(){return {revision:0,editRevision:editRevision,pending:localPending>0||pendingDraft}}
  function writesChanged(checkpoint){return checkpoint.pending||checkpoint.revision!==0||checkpoint.editRevision!==editRevision}
  async function backup(){try{
-  var result=await zipBackup47(opts.getData());
-  var url=URL.createObjectURL(result.blob),a=document.createElement('a');a.href=url;a.download=result.name;document.body.appendChild(a);setTimeout(function(){a.remove();URL.revokeObjectURL(url)},5000);a.click();status('Descarga iniciada; o navegador non confirma se se gardou.'+(dirty?' Os cambios seguen pendentes.':' Comproba a copia.'))
+  var result=await zipBackup47(opts.getData());downloadCopy66(result);
+  $('message').textContent=T('Iniciouse a descarga. Busca o ficheiro en Descargas.');
  }catch(e){error(e)}}
  function changed(){draft();if(!draftLocked)status('Gardando neste dispositivo.')}
  function init(options){
@@ -1393,10 +1622,23 @@ window.RaicesStorage18=(function(){
   picker='replace';try{await session.flush();if(draftLocked||session.getState().status==='blocked')throw Error('O almacenamento local está bloqueado.')}catch(e){picker=null;throw e}
   return function(){picker=null}
  }
+ async function replaceAtomic73(data,unchanged){
+  var release,wasInert=document.documentElement.inert;
+  document.documentElement.inert=true;
+  try{
+   if(memoryOnly||draftLocked||readingDraft||!session||replaceNext)throw Error('O almacenamento local está bloqueado. Conserva e descarga a árbore actual.');
+   release=await prepareReplace();
+   if(release.memoryOnly||!unchanged()||localPending||pendingDraft||session.getState().status!=='saved')throw Error('A árbore ou o seu gardado cambiou. Volve seleccionar o ficheiro.');
+   var record=await window.RaicesLocal42.read();
+   if(!unchanged()||!record||JSON.stringify(record.data)!==JSON.stringify(opts.getData()))throw Error('A árbore actual non está gardada completamente. Conserva unha copia e volve intentalo.');
+   await session.change(data,true);
+   editRevision++;replaceNext=false;opts.setData(data);
+  }finally{if(release)release();document.documentElement.inert=wasInert}
+ }
  function isDirty(){return dirty||readingDraft||draftLocked||pendingDraft||!!(session&&session.getState().status!=='saved')}
- function storageFailed(){return draftLocked||!!(session&&session.getState().status==='blocked')}
+ function storageFailed(){return memoryOnly||draftLocked||!!(session&&session.getState().status==='blocked')}
  window.addEventListener('beforeunload',function(e){if(!dirty&&!readingDraft&&!draftLocked&&(!session||session.getState().status==='saved')&&!(opts.hasPendingForm&&opts.hasPendingForm()))return;e.preventDefault();e.returnValue=''});
- return {detach:detach,prepareReplace:prepareReplace,markMemoryOnly:markMemoryOnly,writeCheckpoint:writeCheckpoint,writesChanged:writesChanged,init:init,backup:backup,backupProtectedDraft:backupProtectedDraft,changed:changed,size:size,isDirty:isDirty,storageFailed:storageFailed};
+ return {detach:detach,prepareReplace:prepareReplace,replaceAtomic73:replaceAtomic73,markMemoryOnly:markMemoryOnly,writeCheckpoint:writeCheckpoint,writesChanged:writesChanged,init:init,backup:backup,backupProtectedDraft:backupProtectedDraft,changed:changed,size:size,isDirty:isDirty,storageFailed:storageFailed};
 })();
 
 if(!String.prototype.replaceAll)String.prototype.replaceAll=function(a,b){return this.split(a).join(b)};if(!Array.prototype.at)Array.prototype.at=function(i){return this[i<0?this.length+i:i]};if(!Object.hasOwn)Object.hasOwn=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)};
@@ -1445,8 +1687,8 @@ const renderGroups=groups=>Object.entries(groups).map(([k,label])=>{
  let buttons=types.map(t=>`<button onclick="openEntry(false,'${t}')"><b aria-hidden="true">+</b>${t}</button>`).join('');
  return '<section><h2>'+icon(k)+label+'</h2>'+(ids.length?'<div class="'+(pair?'pair':'')+'">'+ids.map(i=>relationCard52(k,find(i),pair)).join('')+'</div>':'')+(buttons?'<aside class="adds">'+buttons+'</aside>':'')+'</section>'
 }).join('');
-$('view').innerHTML=renderGroups({parents:'Pais'})+'<article>'+plant('')+plant('flip')+'<div class="portrait58"><div class="profileTools52">'+tool52('edit',lang3('Editar ficha','Editar ficha','Edit profile'),'openEntry(true)')+tool52('photo',photoLabel52(p),'openPhoto49()')+tool52('trash',lang3('Mover persoa á papeleira','Mover persona a la papelera','Move person to trash'),'askDelete()')+'</div>'+avatar(p)+'</div><div class="profileInfo58"><h1 tabindex="-1">'+labelFor(p)+'</h1><p>'+(years(p)||'Sen datas rexistradas')+age(p)+'</p></div></article>'+renderGroups({partners:'Parella',children:'Fillos',siblings:'Irmáns'})+origin(p)+'<footer>Raíces · '+people.length+' '+(people.length===1?'persoa':'persoas')+'</footer>';
-profile17(p);nav();if(mapState){orderPanel61();tree(mapState.z?mapState:null);$('view').scrollTop=y;if(mapState.focusTree)$('n'+id).focus({preventScroll:true});return}$('view').querySelector('h1').focus({preventScroll:true});window.scrollTo(0,y)}
+$('view').innerHTML=renderGroups({parents:'Pais'})+'<article>'+plant('')+plant('flip')+'<div class="portrait58"><div class="profileTools52">'+tool52('edit',lang3('Editar ficha','Editar ficha','Edit profile'),'openEntry(true)')+tool52('photo',photoLabel52(p),'openPhoto49()')+tool52('trash',lang3('Mover persoa á papeleira','Mover persona a la papelera','Move person to trash'),'askDelete()')+'</div>'+avatar(p)+'</div><div class="profileInfo58"><h1 tabindex="-1">'+labelFor(p)+'</h1><p>'+(years(p)||'Sen datas rexistradas')+age(p)+'</p></div></article>'+renderGroups({partners:'Parella',children:'Fillos',siblings:'Irmáns'})+origin(p)+'<footer>Raíces · <span>'+people.length+'</span> <span>'+(people.length===1?'persoa':'persoas')+'</span></footer>';
+profile17(p);nav();if(mapState){orderPanel61();tree(mapState.z?mapState:null);$('view').scrollTop=y;panelScroll71=$('view').clientHeight?$('view').scrollTop:y;panelSize71=[$('view').clientWidth,$('view').clientHeight];if(mapState.focusTree)$('n'+id).focus({preventScroll:true});return}$('view').querySelector('h1').focus({preventScroll:true});window.scrollTo(0,y)}
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function filter(){term=$('query').value;let year=$('searchBirth').value.trim(),state=$('searchState').value;let matches=people.filter(p=>(!year||String(dateYear56(p.birth))===year&&year!=='0')&&(state==='all'||(state==='dead'?!!(p.deceased||p.death):!(p.deceased||p.death)))&&norm(term).trim().split(/\s+/).every(t=>norm(p.name+' '+years(p)+' '+[p.place,p.village,p.parish,p.town,p.house].join(' ')).includes(t))).sort((a,b)=>a.name.localeCompare(b.name,'gl'));
 $('count').textContent=matches.length?matches.length+(matches.length===1?' ficha':' fichas'):'Non hai coincidencias. Proba cun apelido.';
@@ -1460,7 +1702,9 @@ function orderPanel61(){
  if(shortMap58()&&view.firstElementChild!==article){view.prepend(article);view.scrollTop=0}
  else if(!shortMap58()&&view.firstElementChild===article){article.nextElementSibling.after(article);view.scrollTop=0}
 }
-let scale=1,ox=0,oy=0;
+let scale=1,ox=0,oy=0,scroll71=[0,0],panelScroll71=0,panelSize71=[0,0];
+field.addEventListener('scroll',()=>{if(field.clientWidth===ox*2&&field.clientHeight===oy*2)scroll71=[field.scrollLeft,field.scrollTop]});
+$('view').addEventListener('scroll',()=>{const view=$('view');if(view.clientHeight&&view.clientWidth===panelSize71[0]&&view.clientHeight===panelSize71[1])panelScroll71=view.scrollTop});
 function draw(){
  let lines='',nodes='',paths=[];
  let {links,buses,ys}=familyLayout.routes;
@@ -1488,15 +1732,35 @@ function draw(){
  let dates=[p.birth,p.death].map(value=>formatDate56(value,true)).filter(Boolean).join(' – ');
  nodes+='<button id="n'+p.id+'" class="node"'+(p.id===current?' aria-current="true"':'')+' data-person="'+p.id+'" style="left:'+(x-101)+'px;top:'+(y-71)+'px">'+avatar(p)+'<span>'+labelFor(p)+'</span>'+(dates?'<small>'+(p.death&&!p.birth?'† ':'')+dates+'</small>':'')+'</button>';
  }
- canvas.style.width=W+'px';canvas.style.height=H+'px';canvas.innerHTML='<svg aria-hidden="true">'+lines+'</svg>'+nodes
+ canvas.style.width=W+'px';canvas.style.height=H+'px';canvas.innerHTML='<svg aria-hidden="true">'+lines+'</svg>'+nodes;
+ fitTreeNames65()
+}
+function fitTreeNames65(){
+ const labels=[...canvas.querySelectorAll('.node>span:not(.avatar)')];
+ for(const label of labels){label.style.removeProperty('font-size');label.parentElement.classList.remove('compact65')}
+ let clipped=labels.filter(label=>label.scrollHeight>label.clientHeight);
+ for(let size=18;size>=12&&clipped.length;size--){
+  for(const label of clipped)label.style.fontSize=size+'px';
+  clipped=clipped.filter(label=>label.scrollHeight>label.clientHeight)
+ }
+ if(clipped.length){
+  for(const label of clipped)label.parentElement.classList.add('compact65');
+  clipped=clipped.filter(label=>label.scrollHeight>label.clientHeight);
+  for(let size=11;size>=8&&clipped.length;size--){
+   for(const label of clipped)label.style.fontSize=size+'px';
+   clipped=clipped.filter(label=>label.scrollHeight>label.clientHeight)
+  }
+ }
 }
 function point(x=field.clientWidth/2,y=field.clientHeight/2){return [(field.scrollLeft+x-ox)/scale,(field.scrollTop+y-oy)/scale]}
 function fit(){return Math.min(field.clientWidth/W,field.clientHeight/H)}
 function place(z,at=point(),x=field.clientWidth/2,y=field.clientHeight/2){
- scale=Math.max(fit(),Math.min(2,z));canvas.classList.toggle('overview',scale<.32);ox=field.clientWidth/2;oy=field.clientHeight/2;
+ scale=Math.max(fit(),Math.min(2,z));const overview=scale<.32,overviewChanged=canvas.classList.contains('overview')!==overview;
+ canvas.classList.toggle('overview',overview);if(overviewChanged)fitTreeNames65();ox=field.clientWidth/2;oy=field.clientHeight/2;
  paper.style.width=(W*scale+ox*2)+'px';paper.style.height=(H*scale+oy*2)+'px';
  canvas.style.transform='translate('+ox+'px,'+oy+'px) scale('+scale+')';
  field.scrollLeft=at[0]*scale+ox-x;field.scrollTop=at[1]*scale+oy-y;
+ scroll71=[field.scrollLeft,field.scrollTop];
  $('hint').textContent=scale<.44?'Toca unha zona para ampliala · ' + people.length + ' persoas':'Arrastra para moverte · Toca un nome para ver a ficha'
 }
 const zoomDefault=()=>document.body.classList.contains('big')?1.18:field.clientWidth<500?.83:1;
@@ -1559,10 +1823,24 @@ function initSplit54(){
  };
 }
 function placeToolbar58(){
- const toolbar=$('toolbar'),target=wide()?$('prefsBtn').parentElement:$('map');
+ const toolbar=$('toolbar'),target=wide()?document.querySelector('header'):$('map');
  if(toolbar.parentElement!==target)target.prepend(toolbar);
 }
-window.addEventListener('resize',()=>{placeToolbar58();if(mode==='map'){orderPanel61();resizePanel54(panelWidth54);center()}});
+window.addEventListener('resize',()=>{
+ const focused=document.activeElement,view=$('view');
+ if(mode==='map'&&field.clientWidth===ox*2&&field.clientHeight===oy*2)scroll71=[field.scrollLeft,field.scrollTop];
+ if(mode==='map'&&view.clientHeight&&view.clientWidth===panelSize71[0]&&view.clientHeight===panelSize71[1])panelScroll71=view.scrollTop;
+ const at=scroll71.map(offset=>offset/scale);
+ placeToolbar58();
+ if(mode==='map'){
+  orderPanel61();resizePanel54(panelWidth54);
+  if(field.clientWidth&&field.clientHeight)place(scale,at);
+  if(view.clientHeight)view.scrollTop=panelScroll71;
+  panelSize71=[view.clientWidth,view.clientHeight];
+ }
+ if(focused!==document.activeElement&&focused.isConnected&&focused.getClientRects().length)focused.focus({preventScroll:true});
+});
+matchMedia('(min-width:1000px)').addEventListener('change',()=>{if(mode==='map')fitTreeNames65()});
 
 function save(){stack.push({current,term,mode,birth:mode==='search'?$('searchBirth').value:'',state:mode==='search'?$('searchState').value:'all',y:mode==='map'?$('view').scrollTop:scrollY,map:mode==='map'?{at:point(),z:scale}:null})}
 function choose(id,focusTree=false){save();show(id,0,mode==='map'&&(wide()||shortMap58())?{focusTree}:null)}
@@ -1637,8 +1915,7 @@ function change(...relations){
   let ops=log.concat(edits),list=replay(ops);
   if(!uiConfirm(edits.map(edit=>describe(edit)).join('\n\n')+'\n\nGardar este cambio? Non se borra ningunha ficha.'))return;
   commit(ops,list);$('links').close();show(current,0,mode==='map'?{}:null);
-  if(RaicesStorage18.storageFailed())panel('Cambio feito. Descarga as achegas antes de pechar.')
-  else {let n=$('notice');n.textContent='Vínculo actualizado · Desfacer en Datos';n.hidden=false;clearTimeout(window.noteTimer);window.noteTimer=setTimeout(()=>n.hidden=true,3200)}
+  if(!RaicesStorage18.storageFailed()&&mode!=='map'){let n=$('notice');n.textContent='Vínculo actualizado · Desfacer en Datos';n.hidden=false;clearTimeout(window.noteTimer);window.noteTimer=setTimeout(()=>n.hidden=true,3200)}
  }catch(err){uiAlert(err.message)}
 }
 const kin={Pai:['parent','P'],Nai:['parent','M'],Fillo:['child','P'],Filla:['child','M'],Irmán:['sibling','P'],Irmá:['sibling','M'],Parella:['partner',null]};
@@ -1922,7 +2199,7 @@ function validate(v){
  const birth=parseDate56(v.birth),death=parseDate56(v.death),now=new Date();
  const today=now.getFullYear()*10000+(now.getMonth()+1)*100+now.getDate();
  check((!v.birth||birth&&birth.first<=today)&&(!v.death||death&&death.first<=today),lang3('Revisa as datas: non poden ser futuras e o día ten que existir no mes indicado.','Revisa las fechas: no pueden ser futuras y el día debe existir en el mes indicado.','Check the dates: they cannot be in the future and the day must exist in the selected month.'));
- check(!death||(v.deceased&&(!birth||birth.approximate||death.approximate||birth.first<=death.last)),lang3('Revisa a data de falecemento.','Revisa la fecha de fallecimiento.','Check the date of death.'));
+ check(!death||v.deceased,lang3('Revisa a data de falecemento.','Revisa la fecha de fallecimiento.','Check the date of death.'));
 }
 function data(p){return Object.fromEntries(fields.map(k=>[k,p[k]??blank[k]]))}
 function legacyRole(name,child){
@@ -1973,10 +2250,20 @@ function replay(ops,normalized,resolvedRoles){
    check(!(a.role&&b.role&&a.role!==b.role),'Os papeis familiares son incompatibles.');
    check(![...a.parents,...a.children,...a.partners,...a.direct||[]].includes(b.id),'Revisa o vínculo directo antes de unir estas fichas.');
    if(op.before)for(let p of [a,b])for(let k of fields)check((p[k]??blank[k])===op.before[p.id]?.[k]||p[k]===op.v[k],'Unha das fichas cambiou. Revisa antes de unilas.');
+  let unions=[];for(let p of list)for(let [id,union] of Object.entries(p.unions||{}))unions.push([p.id,+id,union]);
    Object.assign(a,op.v);a.role=a.role||b.role;
    for(let k of ['parents','partners','direct'])a[k]=[...(a[k]||[]),...(b[k]||[])];
    alias.set(b.id,a.id);index.delete(b.id);list=list.filter(p=>p!==b);
    for(let p of list)for(let k of ['parents','partners','direct'])if(p[k])p[k]=[...new Set(p[k].map(resolve))].filter(i=>i!==p.id);
+  for(let p of list)delete p.unions;
+  for(let [owner,partner,union] of unions){
+   owner=resolve(owner);partner=resolve(partner);
+   check(owner!==partner,'Non se poden unir fichas cun historial de relación entre elas.');
+   let person=get(owner),existing=person.unions?.[partner];
+   check(!existing||existing.id===union.id,'Hai dúas versións da relación. Revisa antes de unir as fichas.');
+   if(!person.unions)person.unions={};
+   person.unions[partner]={...union,ref:resolve(union.ref),target:resolve(union.target)}
+  }
    for(let p of list)check(p.parents.length<=2&&new Set(p.parents.map(i=>get(i).role)).size===p.parents.length,'Primeiro une as fichas repetidas dos proxenitores ou corrixe os vínculos.');
    rebuild(list,index);continue
   }
@@ -2167,7 +2454,7 @@ function describeChange(o,list=people,ops=log){
  let name=id=>list.find(p=>p.id===id)?.name||removed(ops).get(id)?.label||'Ficha '+id;
  let head=localDate(o.time)+(o.author?' · '+o.author:'')+'\n';
  if(o.kind==='verified')return head+name(o.ref)+(o.done?' · Foto revisada':' · Pendente de revisión');if(o.kind==='union')return head+o.type+' · '+name(o.ref)+' / '+name(o.target)+' '+o.from+' – '+o.until; if(o.kind==='foundation')return 'Árbore inicial · '+o.people.length+' fichas';
- if(o.kind==='root')return head+'Inicio de rama · '+o.v.name;
+ if(o.kind==='root')return head+lang3('Inicio de rama','Inicio de rama','Branch started')+' · '+o.v.name;
  if(o.kind==='join')return head+'Unir fichas · '+o.label;
  if(o.kind==='delete'||o.kind==='restore')return head+(o.kind==='delete'?'Eliminar · ':o.onlyPerson?'Recuperar sen vínculos · ':'Recuperar · ')+o.label;
  if(o.kind==='relation')return head+describe(o,list.concat([...removed(ops).values()].map(x=>({id:x.ref,name:x.label}))));
@@ -2183,10 +2470,10 @@ function panel(msg=''){if(!people.length){$('startError').textContent=msg;return
   if(!$('welcome17').open){const notice=$('notice');notice.textContent=msg;notice.hidden=false;clearTimeout(window.noteTimer);window.noteTimer=setTimeout(()=>notice.hidden=true,3200)}
   return;
  }
- $('summary').textContent=family+' · '+people.length+' fichas';
+ $('summary').textContent=family+' · '+people.length+' '+T(people.length===1?'persoa':'persoas');
  updatePrivacy();
  $('message').textContent=msg;
- $('storage').textContent=localOK?'Gardado neste dispositivo. Garda unha copia de seguridade.':RaicesStorage18.storageFailed()?'Non se puido gardar neste dispositivo. Descarga unha copia.':'Gardando neste dispositivo.';
+ updateStorage66();
  let last=log.at(-1),gone=removed(log);
  
  $('undo').disabled=log.length<=seed17.length||!last||['restore','delete','foundation','root'].includes(last.kind);
@@ -2198,6 +2485,7 @@ function panel(msg=''){if(!people.length){$('startError').textContent=msg;return
 }
 let sourceRows18,photoState49={};
 const photoUI49=createPhotoUI({
+ getPersonName(id){return find(id)?.name||''},
  getPhotos(id){return [1,2].map(slot=>{const photo=(photoState49.photos||[]).find(item=>item.personId===id&&item.slot===slot);return photo&&!photo.deleted?{data:'data:image/webp;base64,'+photoState49.photoAssets[photo.file],year:photo.year??null}:null})},
  setPhotos(id,values){
   if(id!==current||!$('photo17').open||!find(id))return;
@@ -2226,10 +2514,15 @@ $('photo17').addEventListener('close',()=>{
   $('view').querySelector('article .avatar')?.replaceWith(document.createRange().createContextualFragment(avatar(p)));
   const button=$('view').querySelector('.profileTools52 button:nth-child(2)');
   if(button){button.title=photoLabel52(p);button.setAttribute('aria-label',button.title)}
-  if(mode==='map')$('n'+p.id)?.querySelector('.avatar')?.replaceWith(document.createRange().createContextualFragment(avatar(p)));
+  if(mode==='map'){
+   $('n'+p.id)?.querySelector('.avatar')?.replaceWith(document.createRange().createContextualFragment(avatar(p)));
+   fitTreeNames65();
+  }
  }
 });
-function packet(all){let p={format:key,version:10,family,home:people.length?homeId():0,changes:log,...photoState49};if(sourceRows18!==undefined)p.sourceRows=sourceRows18;return p}
+function validTreeId73(value){return value===undefined||typeof value==='string'&&value.length===36&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value)}
+function newTreeId73(){check(typeof globalThis.crypto?.randomUUID==='function','Este navegador non permite crear un identificador de árbore.');return globalThis.crypto.randomUUID()}
+function packet(all){let p={format:key,version:10,family,home:people.length?homeId():0,changes:log,...photoState49};if(treeId73!==undefined)p.treeId=treeId73;if(sourceRows18!==undefined)p.sourceRows=sourceRows18;return p}
 function checkPhotoCopy49(data,list){
  const candidate=photoSnapshot49(data,()=>list);
  const jsonSize=new Blob([JSON.stringify(candidate.manifest)]).size;
@@ -2237,10 +2530,91 @@ function checkPhotoCopy49(data,list){
  check(jsonSize<=50000000&&jsonSize+photoSize+512*(candidate.assets.size+1)<=100*1024*1024,'A árbore resultante sería demasiado grande para gardala e abrila.');
 }
 function isPrivate(){return false}function updatePrivacy(){}
-async function fullShareX(){
- if(!warn17())return;
- await RaicesStorage18.backup()
+function downloadCopy66(result){
+ const url=URL.createObjectURL(result.blob),anchor=document.createElement('a');
+ anchor.href=url;anchor.download=result.name;document.body.append(anchor);anchor.click();
+ setTimeout(()=>{anchor.remove();URL.revokeObjectURL(url)},5000);
 }
+let sharing66=null;
+function modalOrigin73(){
+ const active=document.activeElement,dialogs=[...document.querySelectorAll('dialog:modal')];
+ const source=dialogs.reverse().find(dialog=>['dataPanel','startBox','welcome17'].includes(dialog.id))||null;
+ const fallback=source===$('startBox')?$('startFile'):source===$('dataPanel')?$('actions17').querySelector('button[onclick*="openSource18"]'):null;
+ const focus=active instanceof HTMLElement&&active.matches('button')&&(!source||source.contains(active))?active:fallback;
+ return {source,focus};
+}
+function suspendModal73(origin){if(origin.source?.open)origin.source.close();else origin.source=null}
+function restoreModal73(origin){
+ if(!origin)return;
+ if(origin.source&&!origin.source.open)origin.source.showModal();
+ if(origin.focus?.isConnected&&!origin.focus.disabled)origin.focus.focus();
+}
+function cryptoError73(){
+ return lang3('Non se pode comprobar a integridade neste navegador ou enderezo; isto non significa que o ficheiro estea danado. Se tes unha árbore aberta, garda primeiro un ZIP de rescate en Datos → Outras opcións → Gardar ZIP de rescate. Proba un enderezo HTTPS compatible: os datos gardados poden non aparecer noutro enderezo.','No se puede comprobar la integridad en este navegador o dirección; esto no significa que el archivo esté dañado. Si tienes un árbol abierto, guarda primero un ZIP de rescate en Datos → Otras opciones → Guardar ZIP de rescate. Prueba una dirección HTTPS compatible: los datos guardados pueden no aparecer en otra dirección.','Integrity cannot be checked in this browser or address; this does not mean the file is corrupted. If you have an open tree, first save a rescue ZIP in Data → More options → Save rescue ZIP. Try a compatible HTTPS address: stored data may not appear at a different address.');
+}
+function copyError73(error){
+ return error?.code==='TXT72_CRYPTO'?cryptoError73():T('Non se puido preparar a copia. Volve intentalo.');
+}
+function shareFallback66(){
+ $('sendNative66').disabled=true;$('sendNative66').classList.remove('primary');
+ $('sendDownload66').classList.add('primary');$('shareHelp66').hidden=false;
+ $('sendStatus').textContent=T('Este navegador non permite compartir o ficheiro directamente.');
+}
+function shareCurrent73(request){
+ if(JSON.stringify(packet(true))===request.snapshot)return true;
+ $('sendNative66').disabled=$('sendDownload66').disabled=true;
+ $('sendStatus').textContent=T('A árbore cambiou. Cancela e prepara unha copia nova.');
+ return false;
+}
+async function fullShareX(){
+ if($('shareBox').open)return;
+ const snapshot=structuredClone(packet(true)),request={snapshot:JSON.stringify(snapshot),origin:modalOrigin73()};sharing66=request;
+ $('shareTitle73').textContent=T('Compartir coa familia');
+ $('sharePrivacy73').textContent=T('Vas compartir a árbore completa, incluídas as fotos, as notas e o historial de fichas eliminadas. Escolle alguén de confianza.');
+ $('shareGuide73').textContent=T('Recoméndase correo electrónico ou Telegram. WhatsApp tamén pode funcionar; se non, podes compartir mediante Google Drive.');
+ $('shareHelp66').textContent=T('Garda a copia, abre o correo ou Telegram e anexa o ficheiro desde Descargas. Tamén podes probar WhatsApp ou Google Drive.');
+ $('sendNative66').textContent=T('Compartir');$('sendDownload66').textContent=T('Gardar unha copia');$('shareCancel73').textContent=T('Cancelar');
+ $('sendNative66').classList.add('primary');$('sendDownload66').classList.remove('primary');
+ $('sendNative66').disabled=$('sendDownload66').disabled=true;
+ $('shareHelp66').hidden=$('shareSize73').hidden=$('shareLarge73').hidden=true;
+ $('sendStatus').textContent=T('Estamos preparando a copia…');suspendModal73(request.origin);$('shareBox').showModal();
+ try{
+  request.copy=await productionCopy73(snapshot);
+  if(sharing66!==request||!$('shareBox').open)return;
+  if(!shareCurrent73(request))return;
+  request.payload={files:[request.copy.blob]};
+  $('sendDownload66').disabled=false;
+  $('shareSize73').textContent=T('Tamaño final:')+' '+request.copy.blob.size+' bytes';$('shareSize73').hidden=false;
+  if(request.copy.blob.size>20000000){$('shareLarge73').textContent=T('É unha copia grande. O correo pode ter límites; proba Telegram ou outro medio.');$('shareLarge73').hidden=false}
+  if(typeof navigator.share!=='function'||typeof navigator.canShare!=='function'||!navigator.canShare(request.payload)){shareFallback66();return}
+  $('sendStatus').textContent='';$('sendNative66').disabled=false;
+ }catch(error){
+  if(sharing66===request&&$('shareBox').open){
+  if(request.payload)shareFallback66();else $('sendStatus').textContent=copyError73(error);
+  }
+ }
+}
+function closeShare73(){const origin=sharing66?.origin;sharing66=null;$('shareBox').close();restoreModal73(origin)}
+$('shareBox').oncancel=event=>{event.preventDefault();closeShare73()};
+$('shareBox').addEventListener('close',()=>{if(!$('shareBox').open)sharing66=null});
+$('sendNative66').onclick=async()=>{
+ const request=sharing66;if(!request?.payload||$('sendNative66').disabled)return;
+ if(!shareCurrent73(request))return;
+ $('sendNative66').disabled=true;
+ try{
+  await navigator.share(request.payload);
+  if(sharing66===request&&$('shareBox').open){closeShare73();$('message').textContent=T('A copia entregouse á opción de compartir.');}
+ }catch(error){
+  if(sharing66!==request||!$('shareBox').open)return;
+  if(error.name==='AbortError')closeShare73();else shareFallback66();
+ }
+};
+$('sendDownload66').onclick=()=>{
+ if(!sharing66?.copy||$('sendDownload66').disabled)return;
+ if(!shareCurrent73(sharing66))return;
+ $('sendDownload66').disabled=true;downloadCopy66(sharing66.copy);
+ $('sendStatus').textContent=T('Iniciouse a descarga. Busca o ficheiro en Descargas.');
+};
 $('files').onclick=()=>panel();
 $('deceased').onchange=()=>{$('deathBox').hidden=!$('deceased').checked};
 function entryDirty(){return fields.some(k=>k==='deceased'?$(k).checked!==find(current).deceased:$(k).value!==(find(current)[k]||''))}
@@ -2290,6 +2664,10 @@ $('entry').onsubmit=e=>{
  try{
  let a=find(current),v=Object.fromEntries(fields.map(k=>[k,k==='deceased'?$(k).checked:k==='birth'?readDate60(k):k==='death'?($('deceased').checked?readDate60(k):''):$(k).value.trim()]));
  if(!v.deceased)v.death='';validate(v);
+ if(!editing||v.birth!==(a.birth||'')||v.death!==(a.death||'')){
+  const birth=parseDate56(v.birth),death=parseDate56(v.death);
+  check(!birth||!death||birth.first<=death.last,lang3('Revisa a data de falecemento.','Revisa la fecha de fallecimiento.','Check the date of death.'));
+ }
  let [category,sex]=kin[$('kind').value];
  let op={id:uid(),ref:current,kind:editing?'edit':category,v,author:author52(),time:new Date().toISOString()};
  if(!editing&&sex)op.sex=sex;
@@ -2303,13 +2681,13 @@ $('entry').onsubmit=e=>{
  if(!editing&&people.some(p=>norm(p.name)===norm(v.name))&&!uiConfirm('Xa aparece ese nome. É outra persoa?'))return;
  let ops=log.concat(op),list=replay(ops);
  let y=mode==='map'?$('view').scrollTop:scrollY;commit(ops,list);$('editPanel').close();show(current,y,mode==='map'?{}:null);
- if(RaicesStorage18.storageFailed())panel('Cambio incorporado. Lembra descargar as achegas.');
- else{let n=$('notice');n.textContent='Cambio incorporado · '+v.name;n.hidden=false;clearTimeout(window.noteTimer);window.noteTimer=setTimeout(()=>n.hidden=true,2400)}
+ if(!RaicesStorage18.storageFailed()&&mode!=='map'){let n=$('notice');n.textContent='Cambio incorporado · '+v.name;n.hidden=false;clearTimeout(window.noteTimer);window.noteTimer=setTimeout(()=>n.hidden=true,2400)}
  }catch(err){uiAlert(err.message)}
 };
 function merge(file){
  check(!file||file.version!==11&&!Object.prototype.hasOwnProperty.call(file,'photos'),'Esta versión non admite fotografías. Conserva o TXT orixinal e usa unha versión compatible.');
  check(file.format===key&&file.version===10&&typeof file.family==='string'&&file.family.trim()&&file.family.length<=70&&Array.isArray(file.changes)&&file.changes.length<=50000,'Escolle un ficheiro ZIP compatible creado con Raíces.');
+ check(validTreeId73(file.treeId),'Identificador da árbore incorrecto.');
  check(file.sourceRows===undefined||Array.isArray(file.sourceRows),'As fontes teñen un formato incorrecto.');
  let seen=new Map(log.map(op=>[op.id,op])),ops=log.slice(),resolvedRoles;
  for(let op of file.changes){
@@ -2342,21 +2720,17 @@ function sourceRowKey(row){
  return JSON.stringify(row,(_,value)=>value&&typeof value==='object'&&!Array.isArray(value)
   ?Object.fromEntries(Object.keys(value).sort().map(key=>[key,value[key]])):value)
 }
-let importSequence47=0;
-$('source').onchange=async e=>{
- let f=e.target.files[0];if(!f)return;e.target.value='';
- let importing=++importSequence47,beforeLog=log,before=JSON.stringify(packet(true));
- try{
-  check(/\.zip$/i.test(f.name),lang3('Escolle un ficheiro ZIP creado con Raíces.','Elige un archivo ZIP creado con Raíces.','Choose a ZIP file created with Raíces.'));
-  check(f.size<=100*1024*1024,'Ficheiro demasiado grande.');
-  let received=await RaicesZip48.read(f,replay);let {photos,...rest}=received.manifest,raw=JSON.stringify({...rest,format:key,version:10});
-  if(importing!==importSequence47)return;
-  check(log===beforeLog&&JSON.stringify(packet(true))===before,'A árbore cambiou mentres se lía o ficheiro. Volve importalo.');
-  readChanges(raw,received)
- }catch(err){if(importing===importSequence47)panel('Non se puido ler o ficheiro. '+err.message)}
-};
-function readChanges(raw,received){
- try{check(new Blob([raw]).size<=50000000,'Ficheiro demasiado grande.');let incoming=JSON.parse(raw);let {ops,list,deferred,conflict}=merge(incoming),diff=ops.slice(log.length);
+function txtError72(error){
+ switch(error?.message){
+  case 'TXT72_HEADER':case 'TXT72_FORMAT':case 'TXT72_INTEGRITY':return lang3('O ficheiro está danado ou incompleto.','El archivo está dañado o incompleto.','The file is corrupted or incomplete.');
+  case 'TXT72_VERSION':return lang3('O ficheiro usa unha versión máis recente. Actualiza Raíces para abrilo.','El archivo usa una versión más reciente. Actualiza Raíces para abrirlo.','The file uses a newer version. Update Raíces to open it.');
+  case 'TXT72_TOO_LARGE':return lang3('O ficheiro é demasiado grande.','El archivo es demasiado grande.','The file is too large.');
+  case 'TXT72_CRYPTO':return cryptoError73();
+  default:return error.message;
+ }
+}
+function readChanges(raw,received,stillCurrent=()=>true){
+ try{if(typeof raw==='string')check(new Blob([raw]).size<=50000000,'Ficheiro demasiado grande.');let incoming=typeof raw==='string'?JSON.parse(raw):raw;let {ops,list,deferred,conflict}=merge(incoming),diff=ops.slice(log.length);
  if(!incoming.private&&log.length&&incoming.changes.length){
   const known=new Set(log.map(op=>op.id));
   if(!incoming.changes.some(op=>known.has(op.id))&&!uiConfirm(lang3('Este ficheiro non comparte cambios coa árbore aberta. Podería ser outra familia. Queres revisar a unión das dúas árbores?','Este archivo no comparte cambios con el árbol abierto. Podría ser otra familia. ¿Quieres revisar la unión de los dos árboles?','This file shares no changes with the open tree. It could be a different family. Review merging the two trees?')))return
@@ -2371,21 +2745,38 @@ function readChanges(raw,received){
   }
  }
  let combined=packet(true);combined.changes=ops;combined.home=homeIdFor(list,family?preferred:incoming.home,ops);
- if(!family)combined.family=incoming.family;
+ if(!family){combined.family=incoming.family;combined.treeId=incoming.treeId}
  if(!deferred.length&&(addedSources.length||(!family&&incoming.sourceRows!==undefined)))combined.sourceRows=(sourceRows18??[]).concat(addedSources);
  let nextPhotos=joinedPhotos50(photoState49,ops),addedPhotos=0;
  const movedPhotos=nextPhotos!==photoState49;
  check(!movedPhotos||!deferred.length,'Resolve o conflito da árbore antes de importar unha unión con fotografías. Non se aplicou ningún cambio.');
  if(received?.manifest.photos.length){
   check(!deferred.length,'Resolve o conflito da árbore antes de importar fotografías.');
-  const common=new Set();
+  const common=new Set(),eligible=photoPeople50(list,ops),localEligible=photoPeople50(people,log);
   for(const {personId} of received.manifest.photos){
-   const origin=identityOrigin(personId,log);
-   if(origin&&origin===identityOrigin(personId,incoming.changes)) common.add(personId);
+   if(!eligible.has(personId))continue;
+   const creates=op=>op.kind==='foundation'?op.people.some(person=>person.id===personId)
+    :op.id===personId&&['root','parent','child','partner','sibling'].includes(op.kind);
+   const localOrigins=log.filter(creates),accepted=ops.filter(creates),receivedOrigins=incoming.changes.filter(creates);
+   if(localOrigins.length>1||accepted.length!==1||receivedOrigins.length!==1)continue;
+   const aliased=history=>{
+    const aliases=new Map();
+    for(const op of history)if(op.kind==='join')recordJoin50(aliases,op);
+    return resolveAlias50(aliases,personId)!==personId
+   };
+   if(aliased(ops)||aliased(incoming.changes))continue;
+   let receivedCreation=receivedOrigins[0];
+   if(['parent','child'].includes(receivedCreation.kind)&&!receivedCreation.role&&accepted[0].role)
+    receivedCreation={...receivedCreation,role:accepted[0].role};
+   if(sourceRowKey(accepted[0])!==sourceRowKey(receivedCreation)||
+    identityOrigin(personId,ops)!==identityOrigin(personId,incoming.changes))continue;
+   if(localOrigins.length){
+    if(localEligible.has(personId)&&identityOrigin(personId,log)===identityOrigin(personId,incoming.changes))common.add(personId)
+   }else if(diff.some(creates))common.add(personId);
   }
   const local=photoSnapshot49({...combined,...nextPhotos},()=>list);
   const trash=removed(ops),labels=new Map(list.map(person=>[person.id,person.name]));
-  const result=RaicesZip48.merge(local,received,photoPeople50(list,ops),common,id=>labels.get(id)||trash.get(id)?.label||find(id)?.name||`#${id}`);
+  const result=RaicesZip48.merge(local,received,eligible,common,id=>labels.get(id)||trash.get(id)?.label||find(id)?.name||`#${id}`);
   addedPhotos=result.photos.length-local.manifest.photos.length;
   nextPhotos=photoFields49(result.photos,result.assets);
  }
@@ -2400,9 +2791,22 @@ function readChanges(raw,received){
   ' Fontes pendentes: '+addedSources.length+'.',
   ' Fuentes pendientes: '+addedSources.length+'.',
   ' Pending source rows: '+addedSources.length+'.'):'';
- if(!diff.length&&!addedPhotos&&(!addedSources.length||deferred.length))return panel(pending?pending+pendingSources+' '+conflict:'Xa tes todos os datos desta copia. Non se duplicou ningunha ficha.');
+ if(!diff.length&&!addedPhotos&&(!addedSources.length||deferred.length))return panel(pending?pending+pendingSources+' '+conflict:lang3(
+  'A túa árbore xa está ao día. Xa tes todos os datos desta copia. Non se duplicou ningunha ficha.',
+  'Tu árbol ya está al día. Ya tienes todos los datos de esta copia. No se ha duplicado ninguna ficha.',
+  'Your tree is already up to date. You already have all the data from this copy. No profiles were duplicated.'));
+ const previous=new Map(people.map(person=>[person.id,person])),next=new Map(list.map(person=>[person.id,person]));
+ const profileKey=person=>sourceRowKey({data:data(person),role:person.role||'',parents:person.parents||[],partners:person.partners||[],children:person.children||[],siblings:person.siblings||[],direct:person.direct||[],unions:person.unions||{},checked:!!person.checked17});
+ const added=list.filter(person=>!previous.has(person.id)).length;
+ const changed=list.filter(person=>previous.has(person.id)&&profileKey(person)!==profileKey(previous.get(person.id))).length;
+ const removedCount=people.filter(person=>!next.has(person.id)).length;
  let seenNames=new Set(people.map(p=>norm(p.name)));
- $('reviewInfo').textContent=incoming.family+' · '+diff.length+' cambios novos · '+list.length+' persoas ao rematar';
+ $('reviewInfo').textContent=lang3('Familia actual: ','Familia actual: ','Current family: ')+(family||lang3('sen familia','sin familia','no family'))+' · '+lang3('Familia recibida: ','Familia recibida: ','Incoming family: ')+incoming.family
+  +' · '+lang3('Fichas novas activas: ','Fichas nuevas activas: ','New active profiles: ')+added
+  +' · '+lang3('Fichas existentes modificadas: ','Fichas existentes modificadas: ','Existing profiles changed: ')+changed
+  +' · '+lang3('Fichas retiradas: ','Fichas retiradas: ','Profiles removed: ')+removedCount
+  +' · '+lang3('Conflitos pendentes: ','Conflictos pendientes: ','Pending conflicts: ')+(deferred.length?1:0)
+  +' · '+diff.length+lang3(' cambios novos · ',' cambios nuevos · ',' new changes · ')+list.length+lang3(' persoas ao rematar',' personas al terminar',' people after import');
  if(addedPhotos)$('reviewInfo').textContent+=' · '+lang3('Posicións de foto novas: ','Posiciones de foto nuevas: ','New photo slots: ')+addedPhotos;
  if(movedPhotos)$('reviewInfo').textContent+=' · '+lang3('Traslado de fotos ou baixas pola unión de fichas.','Traslado de fotos o bajas por la unión de fichas.','Photos or removals moved by profile merge.');
  if(addedSources.length&&!deferred.length)$('reviewInfo').textContent+=lang3(
@@ -2420,12 +2824,15 @@ function readChanges(raw,received){
  }).join('')+(conflict?'<p>'+esc(conflict)+'</p>':'');
  const before=log,beforePhotos=photoState49;
  $('accept').onclick=()=>{
-  if(log!==before||photoState49!==beforePhotos)return uiAlert('A árbore cambiou. Volve abrir o ficheiro.');
+  if(!stillCurrent()||log!==before||photoState49!==beforePhotos)return uiAlert('A árbore cambiou. Volve abrir o ficheiro.');
   const map=familyLayout(list);
-  if(!family){family=incoming.family;preferred=incoming.home;current=preferred}
+  const firstImport=!family;
+  if(!family){family=incoming.family;treeId73=incoming.treeId;preferred=incoming.home;current=preferred}
   sourceRows18=combined.sourceRows;
   photoState49=nextPhotos;
-  commit(ops,list,map);stack=[];$('review').close();$('startBox').close();show(find(current)?current:homeId());panel(pending?pending+pendingSources:'Datos engadidos. Para revisar duplicados, vai a Máis → Revisar a árbore.')
+  commit(ops,list,map);stack=[];$('review').close();$('startBox').close();
+  if(firstImport){$('dataPanel').close();resume52()}
+  else{show(find(current)?current:homeId());panel(pending?pending+pendingSources:'Datos engadidos. Para revisar duplicados, vai a Máis → Revisar a árbore.')}
  };
  $('review').showModal();$('reviewList').scrollTop=0
  }catch(err){panel('Non se importou nada. '+err.message)}
@@ -2440,10 +2847,23 @@ $('undo').onclick=()=>{
  }
  if(op&&uiConfirm(lang3('Desfacer este cambio só nesta copia? Pode volver aparecer ao importar outro ZIP que o conteña.','¿Deshacer este cambio solo en esta copia? Puede reaparecer al importar otro ZIP que lo contenga.','Undo this change only in this copy? It may return when importing another ZIP that contains it.')+'\n'+describeChange(op))){let ops=log.slice(0,-1);commit(ops,replay(ops));stack=[];show(find(current)?current:homeId());panel('Cambio desfeito nesta copia.')}
 };
-let family='',preferred=0;
+let family='',preferred=0,treeId73;
 function titleFamily(){
  document.title=family||'Árbore familiar';$('familyTitle').textContent=family||'Árbore familiar';
 }
+function editFamily66(){
+ $('renameInput66').value=family;$('renameError66').textContent='';$('renameFamily66').showModal();$('renameInput66').select();
+}
+$('renameForm66').onsubmit=event=>{
+ event.preventDefault();
+ const name=$('renameInput66').value.trim();
+ if(!name){$('renameError66').textContent=T('Escribe o nome da familia.');return}
+ $('renameFamily66').close();
+ if(name===family)return;
+ family=name;titleFamily();RaicesStorage18.changed();
+ $('summary').textContent=family+' · '+people.length+' '+T(people.length===1?'persoa':'persoas');
+ $('message').textContent=T('Nome da familia actualizado.');
+};
 function createRoot(name,birth){
  let id=uid(),v={...blank,name:name.trim(),birth:birth.trim()};validate(v);
  return {id,ref:id,v,time:new Date().toISOString(),kind:'root',author:''}
@@ -2453,7 +2873,7 @@ $('startFile').onclick=()=>$('openSource18').click();
 $('cancelNew55').onclick=()=>$('startBox').close();
 function newFamily55(){
  $('startForm').reset();$('startError').textContent='';
- for(const id of ['startFile','startIntro55','startPrefs','downloadPreviousStart','startGedcom57'])$(id).hidden=true;
+ for(const id of ['startFile','startIntro55','startHelp73','startPrefs','downloadPreviousStart','startGedcom57'])$(id).hidden=true;
  $('newTitle55').previousElementSibling.hidden=true;$('newTitle55').hidden=false;
  $('newTree52').open=true;$('cancelNew55').hidden=false;$('startBox').showModal();$('familyInput').focus();
 }
@@ -2468,14 +2888,25 @@ $('startForm').onsubmit=async e=>{
   release=await RaicesStorage18.prepareReplace();
   check(!release.memoryOnly,'Non se pode conservar a copia anterior neste navegador. Descarga antes o ZIP da familia actual.');
   if(!$('startBox').open)return;
-  replaceData18({format:key,version:10,family:f,home:root.id,changes:[root]});RaicesStorage18.detach();RaicesStorage18.changed();
+  replaceData18({format:key,version:10,family:f,treeId:newTreeId73(),home:root.id,changes:[root]});RaicesStorage18.detach();RaicesStorage18.changed();
  }else{
-  let list=replay([root]);family=f;preferred=root.id;commit([root],list);$('startBox').close();resume52();
+  let list=replay([root]),newTreeId=newTreeId73();family=f;treeId73=newTreeId;preferred=root.id;commit([root],list);$('startBox').close();resume52();
  }
- if(RaicesStorage18.storageFailed())panel('Neste navegador debes gardar unha copia antes de pechar.')
  }catch(err){$('startError').textContent=err.message}finally{release?.()}
 };
-function initFamily(){$('startBox').showModal()}
+async function checkPreviousStart71(){
+ try{
+  const previous=await RaicesLocal42.readPrevious();
+  if(previous===undefined)return;
+  if(!previous||!previous.data||typeof previous.data!=='object'||Array.isArray(previous.data))throw Error('Invalid previous data');
+  await zipBackup47(previous.data,'anterior');
+  if(!$('newTitle55').hidden)return;
+  $('downloadPreviousStart').disabled=false;$('downloadPreviousStart').hidden=false;
+ }catch(error){
+  if($('newTitle55').hidden)$('startError').textContent=T('Non se puido comprobar a copia local anterior. Os datos poden seguir neste navegador.');
+ }
+}
+function initFamily(){$('startBox').showModal();checkPreviousStart71()}
 function familyLayout(people){
  let by=new Map(people.map(p=>[p.id,p])),units=[],unit=new Map(),layers=new Map();
  for(let p of people){
@@ -2696,15 +3127,16 @@ function localize(root){
  }
  if(root.nodeType!==1||root.matches('script,style,textarea#plainCopy,svg'))return;
  let attrs=originalAttrs.get(root)||{};
- for(let k of ['aria-label','placeholder','title'])if(root.hasAttribute(k)){if(attrs[k]==null)attrs[k]=root.getAttribute(k);let target=T(attrs[k]);if(root.getAttribute(k)!==target)root.setAttribute(k,target)}
+ for(let k of ['aria-label','placeholder','title','alt'])if(root.hasAttribute(k)){if(attrs[k]==null)attrs[k]=root.getAttribute(k);let target=T(attrs[k]);if(root.getAttribute(k)!==target)root.setAttribute(k,target)}
  originalAttrs.set(root,attrs);
  for(let n of root.childNodes)localize(n)
 }
 function updatePrefs(){display17();
+ const lookChanged=document.body.dataset.look!==prefs.look;
  document.documentElement.lang=prefs.lang;document.body.dataset.look=prefs.look;for(let b of document.querySelectorAll('[data-lang]'))b.setAttribute('aria-pressed',String(b.dataset.lang===prefs.lang));
  for(let b of document.querySelectorAll('[data-theme]'))b.setAttribute('aria-pressed',String(b.dataset.theme===prefs.look));
  try{localStorage.setItem('family-display-v1',JSON.stringify(prefs))}catch{}
- localize(document.body);nameDialogs51()
+ localize(document.body);nameDialogs51();if(lookChanged&&mode==='map')fitTreeNames65()
 }
 function nameDialogs51(){
  for(const [id,gl,es,en] of [['photo17','Fotografías','Fotografías','Photos'],['welcome17','Cal é a túa ficha?','¿Cuál es tu ficha?','Which profile is yours?'],['pair17','Proxenitores','Progenitores','Parents']])$(id).setAttribute('aria-label',lang3(gl,es,en));
@@ -2724,7 +3156,15 @@ function initControls(){
   }else d.prepend(b)
  }
  $('prefsBtn').onclick=$('startPrefs').onclick=()=>$('prefs').showModal();
- $('flags').onclick=e=>{let b=e.target.closest('[data-lang]');if(b){prefs.lang=b.dataset.lang;updatePrefs();updatePrivacy()}};
+ $('flags').onclick=e=>{
+  let b=e.target.closest('[data-lang]');if(!b)return;
+  const changed=prefs.lang!==b.dataset.lang,mapState=changed&&mode==='map'?{at:point(),z:scale,scroll:$('view').scrollTop}:null;
+  prefs.lang=b.dataset.lang;updatePrefs();updatePrivacy();
+  if(!changed||!people.length||!find(current))return;
+  if(mode==='search')search($('query').value,scrollY,$('searchBirth').value,$('searchState').value);
+  else if(mode==='map')show(current,mapState.scroll,mapState);
+  else if(mode==='profile')show(current,scrollY)
+ };
  $('looks').onclick=e=>{let b=e.target.closest('[data-theme]');if(b){prefs.look=b.dataset.theme;updatePrefs()}};
  updatePrefs();
  new MutationObserver(records=>{for(let rec of records)for(let node of rec.addedNodes)localize(node)}).observe(document.body,{subtree:true,childList:true});
@@ -2855,13 +3295,21 @@ function timeX(out){
  const byYear=new Map(people.map(p=>[p.id,[dateYear56(p.birth),dateYear56(p.death)]]));
  let dates=[...byYear.values()].flat().filter(y=>y&&y<=nowY);
  let lo=Math.min(nowY,...dates),zoom=1;
+ const unknownUnions=[],estimatedUnions=[];
+ for(const person of people)for(const partnerId of person.partners)if(partnerId>person.id&&!person.unions?.[partnerId]?.from){
+  const partner=find(partnerId),since=unionX(person,partner),until=person.unions?.[partnerId]?.until;
+  const names=labelFor(person)+' · '+labelFor(partner);
+  const separation=until?' · '+lang3('Separación','Separación','Separation')+': '+esc(until):'';
+  if(since===null)unknownUnions.push('<li>'+names+' · '+lang3('Data de inicio descoñecida','Fecha de inicio desconocida','Unknown start date')+separation+'</li>');
+  else estimatedUnions.push('<li>'+names+' · '+lang3('Inicio estimado','Inicio estimado','Estimated start')+': '+since+' ('+lang3('un ano antes do primeiro fillo común','un año antes del primer hijo común','one year before the earliest common child')+')'+separation+'</li>');
+ }
  const portraits=new Map();
  for(const photo of photoState49.photos||[])if(!photo.deleted){
   if(!portraits.has(photo.personId))portraits.set(photo.personId,[]);
   portraits.get(photo.personId)[photo.slot-1]=photo;
  }
  out.innerHTML='<div class="xbar zbar"><span id="countX"></span><button aria-label="'+T('Reducir')+'" id="smX">−</button><button aria-label="'+T('Ampliar')+'" id="bigX">+</button><button id="fitX">'+T('Ver todo')+'</button><button id="helpX" aria-label="'+lang3('Axuda','Ayuda','Help')+'">?</button></div><div class="window" id="timeWindow"></div><div class="xbar playbar"><button id="playX" aria-label="'+lang3('Reproducir ou pausar','Reproducir o pausar','Play or pause')+'">▶</button><button id="prevX">−1</button><strong id="yr"></strong><button id="nextX">+1</button><input id="scrub" aria-label="'+namesX()[1]+'" type="range" min="'+lo+'" max="'+nowY+'" value="'+nowY+'"><select id="speedX" aria-label="'+lang3('Velocidade','Velocidad','Speed')+'"><option value="840">'+lang3('Lento','Lento','Slow')+'</option><option value="420" selected>'+lang3('Normal','Normal','Normal')+'</option><option value="210">'+lang3('Rápido','Rápido','Fast')+'</option></select></div><aside id="clockInfo" hidden><b>'+namesX()[1]+'</b><p>'+lang3('Arrastra a barra para cambiar de ano. Toca ▶ para ver como medra a árbore.','Arrastra la barra para cambiar de año. Pulsa ▶ para ver crecer el árbol.','Drag the slider to change years. Tap ▶ to watch the tree grow.')+'</p>'+
-lang3('† Falecemento coñecido · ? Sen ano de nacemento, visible como referencia. Liña descontinua: unión estimada un ano antes do primeiro fillo común. Sen data, a parella só aparece no ano actual.','† Fallecimiento conocido · ? Sin año de nacimiento, visible como referencia. Línea discontinua: unión estimada un año antes del primer hijo común. Sin fecha, la pareja solo aparece en el año actual.','† Known death · ? Unknown birth year, shown for context. Dashed line: estimated union one year before first recorded shared birth. Undated couples appear only in the current year.')+'</aside>';
+lang3('† Falecemento coñecido · ? Sen ano de nacemento, visible como referencia. Liña descontinua: unión estimada un ano antes do primeiro fillo común. As unións de inicio descoñecido aparecen separadas da cronoloxía.','† Fallecimiento conocido · ? Sin año de nacimiento, visible como referencia. Línea discontinua: unión estimada un año antes del primer hijo común. Las uniones de inicio desconocido aparecen separadas de la cronología.','† Known death · ? Unknown birth year, shown for context. Dashed line: estimated union one year before first recorded shared birth. Unions with unknown starts are shown separately from the timeline.')+'</aside>'+(unknownUnions.length?'<section id="unknownUnions71"><h3>'+lang3('Unións con inicio descoñecido','Uniones con inicio desconocido','Unions with unknown starts')+'</h3><ul>'+unknownUnions.join('')+'</ul></section>':'')+(estimatedUnions.length?'<section id="estimatedUnions71"><h3>'+lang3('Unións con inicio estimado','Uniones con inicio estimado','Unions with estimated starts')+'</h3><ul>'+estimatedUnions.join('')+'</ul></section>':'');
  $('helpX').onclick=()=>{$('clockInfo').hidden=!$('clockInfo').hidden};
  let bar=$('scrub'),win=$('timeWindow');
  out.querySelector('.playbar').after(win);
@@ -2875,7 +3323,7 @@ lang3('† Falecemento coñecido · ? Sen ano de nacemento, visible como referen
  let v=pos[ps[0]][1],line=v+157+b.track*34;
  const parents=ps.map(id=>find(id)),since=ps.length===2?unionX(...parents):null;
  const until=ps.length===2?parents[0].unions?.[ps[1]]?.until:null;
- const joined=b.joined&&ps.length===2&&y>=(since||nowY)&&(!until||y<+until);
+ const joined=b.joined&&ps.length===2&&since!==null&&y>=since&&(!until||y<+until);
  const stems=joined?[b.x]:ps.map(id=>pos[id][0]),xx=[...stems,...ks.map(id=>pos[id][0])];
  let d=stems.map(x=>'M'+x+' '+v+'V'+line).join('')+'M'+Math.min(...xx)+' '+line+'H'+Math.max(...xx);
  for(let k of ks)d+='M'+pos[k][0]+' '+line+'V'+pos[k][1];
@@ -2884,14 +3332,14 @@ lang3('† Falecemento coñecido · ? Sen ano de nacemento, visible como referen
  for(let p of people)if(visible(p)){
  const [birth,death]=byYear.get(p.id);
  let [x,v]=pos[p.id],dead=death?death<=y:p.deceased&&y===nowY;if(birth)n++;
- for(let k of p.partners)if(k>p.id&&visible(find(k))){let since=unionX(p,find(k));if(y>=(since||nowY)&&(!p.unions?.[k]?.until||y<+p.unions[k].until))s+='<path fill="none" stroke="var(--gold)" stroke-width="8" '+(since&&!p.unions?.[k]?.from?'stroke-dasharray="14 8"':'')+' d="M'+x+' '+v+'L'+pos[k].join(' ')+'"/>'}
+ for(let k of p.partners)if(k>p.id&&visible(find(k))){let since=unionX(p,find(k));if(since!==null&&y>=since&&(!p.unions?.[k]?.until||y<+p.unions[k].until))s+='<path fill="none" stroke="var(--gold)" stroke-width="8" '+(!p.unions?.[k]?.from?'stroke-dasharray="14 8"':'')+' d="M'+x+' '+v+'L'+pos[k].join(' ')+'"/>'}
  let words=p.name.trim().split(/\s+/),mid=Math.ceil(words.length/2);
  let ageYear=dead&&death?death:y,age=birth&&!(dead&&!death)&&ageYear>=birth?'≈ '+(ageYear-birth)+' '+(dead&&death?lang3('anos ao falecer','años al fallecer','years at death'):lang3('anos','años','years')):'';
- const [first,second]=portraits.get(p.id)||[];
- const distance=photo=>photo?.year==null?Infinity:Math.abs(photo.year-y);
- const portrait=distance(second)<distance(first)?second:first||second;
- const image=portrait?'<image aria-hidden="true" x="-112" y="-28" width="56" height="56" href="data:image/webp;base64,'+photoState49.photoAssets[portrait.file]+'"/>':'';
- cards+='<g role="button" tabindex="0" data-id="'+p.id+'" transform="translate('+x+' '+v+')"><title>'+labelFor(p)+'</title><rect x="-126" y="-75" width="252" height="150" rx="18" fill="'+(dead?'#424652':p.birth?'#155c51':'#685437')+'" stroke="currentColor" stroke-width="3"/>'+image+[words.slice(0,mid).join(' '),words.slice(mid).join(' '),(p.birth||'?')+(dead?' † '+(p.death||''):''),...(age?[age]:[])].map((w,j)=>'<text x="'+(portrait?30:0)+'" text-anchor="middle" fill="white" style="font-size:'+Math.min(j===3?16:23,(portrait?255:355)/Math.max(1,w.length))+'px" y="'+(j===3?64:j*36-29)+'">'+esc(w)+'</text>').join('')+'</g>'
+ const eligible=(portraits.get(p.id)||[]).filter(photo=>photo?.year!=null&&photo.year<=y);
+ const portrait=eligible.reduce((latest,photo)=>!latest||photo.year>latest.year?photo:latest,null);
+ const initials=p.name.startsWith('Nome des')?'?':words.slice(0,2).map(word=>Array.from(word)[0]).join('').toLocaleUpperCase();
+ const image=portrait?'<image aria-hidden="true" x="-112" y="-28" width="56" height="56" href="data:image/webp;base64,'+photoState49.photoAssets[portrait.file]+'"/>':'<circle cx="-84" cy="0" r="28" fill="white" opacity=".15"/><text class="timeInitials71" aria-hidden="true" x="-84" y="8" text-anchor="middle" fill="white" style="font-size:20px">'+esc(initials)+'</text>';
+ cards+='<g role="button" tabindex="0" data-id="'+p.id+'" transform="translate('+x+' '+v+')"><title>'+labelFor(p)+'</title><rect x="-126" y="-75" width="252" height="150" rx="18" fill="'+(dead?'#424652':p.birth?'#155c51':'#685437')+'" stroke="currentColor" stroke-width="3"/>'+image+[words.slice(0,mid).join(' '),words.slice(mid).join(' '),(p.birth||'?')+(dead?' † '+(p.death||''):''),...(age?[age]:[])].map((w,j)=>'<text x="30" text-anchor="middle" fill="white" style="font-size:'+Math.min(j===3?16:23,255/Math.max(1,w.length))+'px" y="'+(j===3?64:j*36-29)+'">'+esc(w)+'</text>').join('')+'</g>'
  }
  $('countX').textContent=n+' '+lang3('nacementos','nacimientos','births');
  win.innerHTML='<svg style="width:'+Math.max(1,Math.floor(W*zoom))+'px" viewBox="0 0 '+W+' '+H+'">'+s+cards+'</svg>';for(let text of win.querySelectorAll('g[data-id] text')){const limit=text.getAttribute('x')==='30'?164:228;if(text.getComputedTextLength()>limit){text.setAttribute('textLength',limit);text.setAttribute('lengthAdjust','spacingAndGlyphs')}}win.scrollLeft=leftX;win.scrollTop=topX
@@ -2910,11 +3358,6 @@ function redactedX(){
  return people.map(p=>ids.get(p.id)+' · '+(p.death||p.deceased?p.name+' '+(p.birth||'')+' † '+(p.death||''):lang3('Persoa privada','Persona privada','Private person'))+'\n'+['parents','partners','children','siblings'].map((k,i)=>p[k].length?T(['Pais','Parella','Fillos','Irmáns'][i])+' '+p[k].map(j=>ids.get(j)).join(', '):'').filter(Boolean).join(' · ')).join('\n\n')
 }
 function uiAlert(m){return alert(T(m))} function uiConfirm(m){return confirm(T(m))}
-function warn17(){
- if(prefs.warned17)return true;
- if(!uiConfirm('A copia inclúe toda a árbore, notas e historial, tamén datos anteriores ás correccións. Compártea só con persoas de confianza. Continuar?'))return false;
- prefs.warned17=true;updatePrefs();return true
-}
 function resume52(){show(homeId());if(personalId(people,log)===null)identity()}
 function identity(){
  const personal=personalId(people,log);
@@ -2927,7 +3370,7 @@ function setMe17(){
  prefs.identity31={id:p.id,origin};updatePrefs();$('welcome17').close();$('dataPanel').close();stack=[];show(homeId())
 }
 function record17(o){
- try{let ops=log.concat({...o,id:uid(),time:new Date().toISOString(),author:author52()});commit(ops,replay(ops));show(current,scrollY);if(RaicesStorage18.storageFailed())uiAlert('Garda unha copia ZIP antes de pechar.');return true}catch(e){uiAlert(e.message);return false}
+ try{let ops=log.concat({...o,id:uid(),time:new Date().toISOString(),author:author52()});commit(ops,replay(ops));show(current,scrollY);return true}catch(e){uiAlert(e.message);return false}
 }
 function profile17(p){
  if(people.length&&p){prefs.last17=p.id;try{localStorage.setItem('family-display-v1',JSON.stringify(prefs))}catch{}}
@@ -2947,6 +3390,82 @@ function pairEdit17(id){
 Object.assign(vocab,{'Resumido':['Resumido','Summary'],'Detallado':['Detallado','Detailed'],'Compartir árbore':['Compartir árbol','Share tree'],'Compartir app Raíces':['Compartir app Raíces','Share Raíces app'],'Importar árbore':['Importar árbol','Import tree'],'Quen son?':['¿Quién soy?','Who am I?'],'Benvido a Raíces':['Bienvenido a Raíces','Welcome to Raíces'],'Agora non':['Ahora no','Not now'],'Revisar ficha da foto':['Revisar ficha de la foto','Check photo record']})
 Object.assign(vocab,{'Quen es na árbore? A túa ficha será o inicio. Podes cambiala en Datos.':['¿Quién eres en el árbol? Tu ficha será el inicio. Puedes cambiarla en Datos.','Who are you in the tree? Your profile will be the starting point. You can change it in Data.'],'Escoller persoa…':['Elegir persona…','Choose a person…'],'Continuar':['Continuar','Continue'],'Se xa usabas Raíces, importa o TXT da versión anterior.':['Si ya usabas Raíces, importa el TXT de la versión anterior.','If you already used Raíces, import the TXT from the previous version.'],'Abrir ficheiro (nativo)':['Abrir archivo (nativo)','Open file (native)'],'Gardar como':['Guardar como','Save as'],'Gardar':['Guardar','Save'],'Gardado automático':['Guardado automático','Automatic saving']});
 Object.assign(vocab,{
+ 'Compartir coa familia':['Compartir con la familia','Share with family'],
+ 'Vas compartir a árbore completa, incluídas as fotos, as notas e o historial de fichas eliminadas. Escolle alguén de confianza.':['Vas a compartir el árbol completo, incluidas las fotos, las notas y el historial de fichas eliminadas. Elige a alguien de confianza.','You are sharing the full tree, including photos, notes and the history of deleted profiles. Choose someone you trust.'],
+ 'Recoméndase correo electrónico ou Telegram. WhatsApp tamén pode funcionar; se non, podes compartir mediante Google Drive.':['Se recomienda correo electrónico o Telegram. WhatsApp también puede funcionar; si no, puedes compartir mediante Google Drive.','Email or Telegram is recommended. WhatsApp may also work; otherwise you can share using Google Drive.'],
+ 'Garda a copia, abre o correo ou Telegram e anexa o ficheiro desde Descargas. Tamén podes probar WhatsApp ou Google Drive.':['Guarda la copia, abre el correo o Telegram y adjunta el archivo desde Descargas. También puedes probar WhatsApp o Google Drive.','Save the copy, open email or Telegram and attach the file from Downloads. You can also try WhatsApp or Google Drive.'],
+ 'Tamaño final:':['Tamaño final:','Final size:'],
+ 'É unha copia grande. O correo pode ter límites; proba Telegram ou outro medio.':['Es una copia grande. El correo puede tener límites; prueba Telegram u otro medio.','This is a large copy. Email may have limits; try Telegram or another method.'],
+ 'A árbore cambiou. Cancela e prepara unha copia nova.':['El árbol cambió. Cancela y prepara una copia nueva.','The tree changed. Cancel and prepare a new copy.'],
+ 'Escoller destinatario':['Elegir destinatario','Choose recipient'],
+ 'Gardar para enviar':['Guardar para enviar','Save to send'],
+ 'Abre WhatsApp ou o correo, escolle anexar un documento e busca a copia en Descargas.':['Abre WhatsApp o el correo, elige adjuntar un documento y busca la copia en Descargas.','Open WhatsApp or email, choose to attach a document, and find the copy in Downloads.'],
+ 'Estamos preparando a copia…':['Estamos preparando la copia…','Preparing the copy…'],
+ 'Este navegador non permite compartir o ficheiro directamente.':['Este navegador no permite compartir el archivo directamente.','This browser cannot share the file directly.'],
+ 'Non se puido preparar a copia. Volve intentalo.':['No se pudo preparar la copia. Inténtalo de nuevo.','Could not prepare the copy. Try again.'],
+ 'Iniciouse a descarga. Busca o ficheiro en Descargas.':['Se inició la descarga. Busca el archivo en Descargas.','The download started. Find the file in Downloads.'],
+ 'A copia entregouse á opción de compartir.':['La copia se entregó a la opción de compartir.','The copy was handed off to the share menu.'],
+ 'Sen gardado local. Garda unha copia en Datos.':['Sin guardado local. Guarda una copia en Datos.','Not saved locally. Save a copy in Data.'],
+ 'Escolle a quen enviar unha copia completa.':['Elige a quién enviar una copia completa.','Choose who to send a complete copy to.'],
+ 'Gardar unha copia':['Guardar una copia','Save a copy'],
+ 'Descarga un ficheiro coa árbore completa.':['Descarga un archivo con el árbol completo.','Download a file with the complete tree.'],
+ 'Cambiar o nome da familia':['Cambiar el nombre de la familia','Rename the family'],
+ 'Nome da familia actualizado.':['Nombre de la familia actualizado.','Family name updated.'],
+ 'Escribe o nome da familia.':['Escribe el nombre de la familia.','Enter the family name.'],
+ 'Persoa':['Persona','Person'],
+ 'persoa':['persona','person'],
+ 'persoas':['personas','people'],
+ 'Foto 1':['Foto 1','Photo 1'],
+ 'Foto 2':['Foto 2','Photo 2'],
+ 'Sen foto':['Sin foto','No photo'],
+ 'Escoller foto 1':['Elegir foto 1','Choose photo 1'],
+ 'Escoller foto 2':['Elegir foto 2','Choose photo 2'],
+ 'Quitar foto':['Quitar foto','Remove photo'],
+ 'Ano actualizado.':['Año actualizado.','Year updated.'],
+ 'Foto actualizada.':['Foto actualizada.','Photo updated.'],
+ 'Foto eliminada.':['Foto eliminada.','Photo removed.'],
+ 'Escolle un ficheiro de imaxe.':['Elige un archivo de imagen.','Choose an image file.'],
+ 'Tamaño da letra':['Tamaño de letra','Text size'],
+ 'Escolle o tamaño máis cómodo para ler.':['Elige el tamaño más cómodo para leer.','Choose a comfortable text size.'],
+ 'Pequena':['Pequeña','Small'],
+ 'Grande':['Grande','Large'],
+ 'Moi grande':['Muy grande','Extra large'],
+ 'Copias de seguridade':['Copias de seguridad','Backups'],
+ 'Os datos de traballo gárdanse neste navegador e dispositivo. Ao compartir, envías unha copia ao destino que escollas. Fai copias de seguridade: o navegador pode borrar os datos.':['Los datos de trabajo se guardan en este navegador y dispositivo. Al compartir, envías una copia al destino que elijas. Haz copias de seguridad: el navegador puede borrar los datos.','Working data is saved in this browser on this device. Sharing sends a copy to the destination you choose. Make backups: the browser can erase its data.'],
+ 'Descarga o ZIP para enviar a outro familiar.':['Descarga el ZIP para enviarlo a otro familiar.','Download the ZIP to send to another family member.'],
+ 'Crear unha árbore nova':['Crear un árbol nuevo','Create a new tree'],
+ 'Comeza unha árbore en branco.':['Empieza un árbol en blanco.','Start an empty tree.'],
+ 'Papeleira':['Papelera','Trash'],
+ 'Recupera fichas eliminadas sen substituír a árbore actual.':['Recupera fichas eliminadas sin sustituir el árbol actual.','Restore deleted profiles without replacing the current tree.'],
+ 'Historial de cambios':['Historial de cambios','Change history'],
+ 'Descargar o ZIP anterior':['Descargar el ZIP anterior','Download previous ZIP'],
+ 'Gardado neste dispositivo. Garda unha copia de seguridade.':['Guardado en este dispositivo. Guarda una copia de seguridad.','Saved on this device. Save a backup copy.'],
+ 'Non se puido gardar neste dispositivo. Descarga unha copia.':['No se pudo guardar en este dispositivo. Descarga una copia.','Could not save on this device. Download a copy.'],
+ 'Gardando neste dispositivo.':['Guardando en este dispositivo.','Saving on this device.'],
+ 'Esta ficha non ten vínculos.':['Esta ficha no tiene vínculos.','This profile has no relationships.'],
+ 'Os familiares conservarán as súas fichas. Podes recuperala en Datos → Papeleira.':['Los familiares conservarán sus fichas. Puedes recuperarla en Datos → Papelera.','Relatives will keep their profiles. You can restore it in Data → Trash.'],
+ 'Lagoa':['Laguna','Lagoon'],
+ 'Arxila':['Arcilla','Clay'],
+ 'Tinta':['Tinta','Ink'],
+ 'Recortar fotografía':['Recortar fotografía','Crop photo'],
+ 'Vista previa do recorte':['Vista previa del recorte','Crop preview'],
+ 'Reducir zoom':['Reducir zoom','Zoom out'],
+ 'Aumentar zoom':['Aumentar zoom','Zoom in'],
+ 'Xirar 90°':['Girar 90°','Rotate 90°'],
+ 'Restablecer':['Restablecer','Reset'],
+ 'Cancelar':['Cancelar','Cancel'],
+ 'Confirmar':['Confirmar','Confirm'],
+ 'Ano da foto (opcional)':['Año de la foto (opcional)','Photo year (optional)'],
+ 'Ano da foto 1':['Año de la foto 1','Photo 1 year'],
+ 'Ano da foto 2':['Año de la foto 2','Photo 2 year'],
+ 'Vista previa da foto 1':['Vista previa de la foto 1','Photo 1 preview'],
+ 'Vista previa da foto 2':['Vista previa de la foto 2','Photo 2 preview'],
+ 'Quitar esta fotografía?':['¿Quitar esta fotografía?','Remove this photo?'],
+ 'Indica un ano entre 1 e 9999 ou déixao baleiro.':['Indica un año entre 1 y 9999 o déjalo vacío.','Enter a year between 1 and 9999 or leave it blank.'],
+ 'O ano cambiou noutra edición. Revisa antes de gardalo.':['El año cambió en otra edición. Revísalo antes de guardarlo.','The year changed in another edit. Check it before saving.'],
+ 'O ano cambiou noutra edición. Revisa e volve introducilo.':['El año cambió en otra edición. Revísalo y vuelve a introducirlo.','The year changed in another edit. Check and enter it again.'],
+ 'Non se puido abrir a imaxe. Proba outro formato.':['No se pudo abrir la imagen. Prueba otro formato.','Could not open the image. Try another format.'],
+ 'Non se puido ler a foto comprimida.':['No se pudo leer la foto comprimida.','Could not read the compressed photo.'],
  'Engade os cambios dun ZIP da mesma familia.':['Añade los cambios de un ZIP de la misma familia.','Add changes from a ZIP of the same family.'],
  'Abre o ZIP no lugar da árbore actual.':['Abre el ZIP en lugar del árbol actual.','Open the ZIP in place of the current tree.'],
  'Cambios entre familiares':['Cambios entre familiares','Changes from family'],
@@ -2985,6 +3504,8 @@ Object.assign(vocab,{
  'Recuperar copia (.zip)':['Recuperar copia (.zip)','Open copy (.zip)'],
  'Descarga unha copia nova; non sobrescribe.':['Descarga una copia nueva; no sobrescribe.','Downloads a new copy; does not overwrite.'],
  'Xa tes unha copia ZIP de Raíces? Ábrea aquí para comezar.':['¿Ya tienes una copia ZIP de Raíces? Ábrela aquí para comenzar.','Already have a Raíces ZIP copy? Open it here to begin.'],
+ 'Abrir unha árbore':['Abrir un árbol','Open a tree'],
+ 'Non se puido comprobar a copia local anterior. Os datos poden seguir neste navegador.':['No se pudo comprobar la copia local anterior. Los datos pueden seguir en este navegador.','Could not check the previous local copy. The data may still be in this browser.'],
  'Abrir ficheiro ZIP':['Abrir archivo ZIP','Open ZIP file'],
  'Se tes outra copia de Raíces, importa o ZIP.':['Si tienes otra copia de Raíces, importa el ZIP.','If you have another Raíces copy, import the ZIP.'],
  'Identifica as túas modificacións. Podes cambialo en Datos.':['Identifica tus modificaciones. Puedes cambiarlo en Datos.','Identifies your changes. You can change it in Data.'],
@@ -2995,24 +3516,39 @@ Object.assign(vocab,{
  'Pode permitir gardar no mesmo ficheiro.':['Puede permitir guardar en el mismo archivo.','May allow saving to the same file.'],
  'Abre todas as opcións de ficheiro.':['Abre todas las opciones de archivo.','Open all file options.']
 });
+Object.assign(vocab,{
+ 'Recibiches unha árbore da familia? Escolle o ficheiro que che enviaron':['¿Has recibido un árbol de la familia? Elige el archivo que te enviaron','Received a family tree? Choose the file you were sent']
+});
+function receiveHelp73(){
+ return `<details class="receiveHelp73"><summary>${lang3('Axuda para atopar un ficheiro de WhatsApp ou doutra aplicación','Ayuda para encontrar un archivo de WhatsApp u otra aplicación','Help finding a file from WhatsApp or another app')}</summary><ol>
+ <li><strong>WhatsApp (Android):</strong> ${lang3('Mantén premido o ficheiro, toca os tres puntos se aparecen e escolle Compartir → Google Drive → Subir. Logo escolle o ficheiro en Google Drive no selector.','Mantén pulsado el archivo, toca los tres puntos si aparecen y elige Compartir → Google Drive → Subir. Después elige el archivo en Google Drive en el selector.','Long-press the file, tap the three dots if shown, and choose Share → Google Drive → Upload. Then choose the file from Google Drive in the file picker.')}</li>
+ <li><strong>WhatsApp (iPhone/iPad):</strong> ${lang3('Se aparece, escolle Compartir → Gardar en Ficheiros e logo busca o ficheiro en Ficheiros.','Si aparece, elige Compartir → Guardar en Archivos y después busca el archivo en Archivos.','If available, choose Share → Save to Files, then find the file in Files.')}</li>
+ <li><strong>PC:</strong> ${lang3('Descarga o ficheiro e búscao en Descargas.','Descarga el archivo y búscalo en Descargas.','Download the file and find it in Downloads.')}</li>
+ <li><strong>Telegram (Android) / ${lang3('correo','correo','email')}:</strong> ${lang3('En Telegram descarga o ficheiro e búscao en Descargas; no correo, garda o adxunto e escólleo no selector.','En Telegram descarga el archivo y búscalo en Descargas; en el correo, guarda el adjunto y elígelo en el selector.','In Telegram, download the file and find it in Downloads; in email, save the attachment and choose it in the file picker.')}</li>
+ </ol><p>${lang3('Non cambies o nome nin descomprimas o ficheiro.','No cambies el nombre ni descomprimas el archivo.','Do not rename or unzip the file.')}</p></details>`
+}
 function fileActions40(){
- const action=(label,help,handler,wide=false)=>`<div class="fileAction40${wide?' fileWide40':''}"><button type="button" onclick="${handler}">${label}</button><small>${help}</small></div>`;
- const backup=action(lang3('Gardar ZIP','Guardar ZIP','Save ZIP'),'Descarga unha copia nova; non sobrescribe.','RaicesStorage18.backup()');
- const open=action(lang3('Recuperar ZIP','Recuperar ZIP','Restore ZIP'),'Abre o ZIP no lugar da árbore actual.',"$('openSource18').click()");
+ const action=(label,help,handler,wide=false,extra='')=>`<div class="fileAction40${wide?' fileWide40':''}"><button type="button" onclick="${handler}">${label}</button><small>${help}</small>${extra}</div>`;
+ const backup=action('Gardar unha copia','Descarga un ficheiro coa árbore completa.','normalBackup73()');
+ const receive=action(lang3('Importar ficheiro','Importar archivo','Import file'),lang3('Revisa o ficheiro antes de incorporalo.','Revisa el archivo antes de incorporarlo.','Review the file before importing.'),"$('openSource18').click()",false,receiveHelp73());
  const note='<p>Os datos de traballo gárdanse neste navegador e dispositivo. Ao compartir, envías unha copia ao destino que escollas. Fai copias de seguridade: o navegador pode borrar os datos.</p>';
  const diagnostic='<small class="storageStatus18" role="status" aria-live="polite"></small><small class="storageDebug39" hidden></small>';
- return `<section class="fileSection40"><h3>Copias de seguridade</h3><div class="fileGrid40">${backup}${open}</div>${note}${diagnostic}</section>
- <section class="fileSection40"><h3>Cambios entre familiares</h3><div class="fileGrid40">${action(lang3('Importar ZIP','Importar ZIP','Import ZIP'),'Engade os cambios dun ZIP da mesma familia.',"$('source').click()")}${action(lang3('Compartir árbore en ZIP','Compartir árbol en ZIP','Share tree as ZIP'),'Descarga o ZIP para enviar a outro familiar.','fullShareX()')}</div></section>
- <details class="fileOptions40"><summary>Outras opcións</summary><div class="fileGrid40">${action(lang3('Crear unha familia nova','Crear una familia nueva','Create a new family'),'Comeza unha árbore en branco.','newFamily55()',true)}${action('Importar árbore doutro programa','Prepara unha copia para abrir en Raíces.','showGedcom57()',true)}</div></details>`
+ return `<section class="fileSection40"><h3>Copias de seguridade</h3><div class="fileGrid40">${backup}${receive}</div>${note}${diagnostic}</section>
+ <section class="fileSection40"><h3>Cambios entre familiares</h3><div class="fileGrid40">${action('Compartir coa familia','Escolle a quen enviar unha copia completa.','fullShareX()')}</div></section>
+ <details class="fileOptions40"><summary>Outras opcións</summary><div class="fileGrid40">${action(lang3('Gardar ZIP de rescate','Guardar ZIP de rescate','Save rescue ZIP'),'Descarga unha copia ZIP.','RaicesStorage18.backup()',true)}${action('Cambiar o nome da familia','','editFamily66()',true)}${action(lang3('Crear unha familia nova','Crear una familia nueva','Create a new family'),'Comeza unha árbore en branco.','newFamily55()',true)}${action('Importar árbore doutro programa','Prepara unha copia para abrir en Raíces.','showGedcom57()',true)}</div></details>`
 }
 function display17(){
  let font=[15,18,22,26].includes(+prefs.font)?+prefs.font:18;
  document.body.style.fontSize=font+'px';
  document.querySelectorAll('[data-font17]').forEach(b=>{b.setAttribute('aria-pressed',String(+b.dataset.font17===font));b.onclick=()=>{prefs.font=+b.dataset.font17;updatePrefs()}});
+ if($('startHelp73').dataset.lang!==prefs.lang){$('startHelp73').innerHTML=receiveHelp73();$('startHelp73').dataset.lang=prefs.lang}
  if($('actions17').dataset.lang!==prefs.lang){$('actions17').innerHTML=fileActions40();$('actions17').dataset.lang=prefs.lang}
 }
 
-initDates60();document.querySelector('header').append($('appVersion'));
+initDates60();
+const headerActions65=document.createElement('div');headerActions65.id='headerActions65';$('prefsBtn').before(headerActions65);
+for(const id of ['prefsBtn','files','size','quickShare','appVersion'])headerActions65.append($(id));
+headerActions65.after(Object.assign(document.createElement('div'),{id:'storageWarning66',role:'status',hidden:true}));
 document.querySelector('.top17').remove();$('parentMenu').remove();
 initSplit54();
 $('looks').insertAdjacentHTML('beforeend',
@@ -3023,6 +3559,7 @@ initControls();updatePrivacy();
 
 function replaceData18(f){
  check(f&&f.format===key&&f.version===10&&typeof f.family==='string'&&f.family.trim()&&f.family.length<=70&&Array.isArray(f.changes)&&f.changes.length<=50000,'Ficheiro incorrecto.');
+ check(validTreeId73(f.treeId),'Identificador da árbore incorrecto.');
  check(f.sourceRows===undefined||Array.isArray(f.sourceRows),'As fontes teñen un formato incorrecto.');
  let ops=f.changes.slice(),list=replay(f.changes,ops);check(list.some(p=>p.id===f.home),'A persoa de inicio non existe.');
  const photos=photoSnapshot49(f,()=>list),nextPhotos=photoFields49(photos.manifest.photos,photos.assets);
@@ -3030,12 +3567,81 @@ function replaceData18(f){
  if($('photo17').open)closePhoto49();
  if($('editPanel').open)$('editPanel').close();
  if($('pair17').open)$('pair17').close();
- family=f.family;preferred=f.home;sourceRows18=f.sourceRows;photoState49=nextPhotos;storageError=false;window.replacing18=true;try{commit(ops,list,map)}finally{window.replacing18=false}stack=[];if($('startBox').open)$('startBox').close();$('dataPanel').close();resume52();return ops.some((op,i)=>op!==f.changes[i]);
+ family=f.family;treeId73=f.treeId;preferred=f.home;sourceRows18=f.sourceRows;photoState49=nextPhotos;storageError=false;window.replacing18=true;try{commit(ops,list,map)}finally{window.replacing18=false}stack=[];if($('startBox').open)$('startBox').close();$('dataPanel').close();resume52();return ops.some((op,i)=>op!==f.changes[i]);
 }
-let openSourceCheckpoint18=null;
-$('openSource18').onclick=()=>{openSourceCheckpoint18=RaicesStorage18.writeCheckpoint()};
-$('openSource18').oncancel=()=>{openSourceCheckpoint18=null};
-$('openSource18').onchange=async e=>{let writesBefore=openSourceCheckpoint18||RaicesStorage18.writeCheckpoint();openSourceCheckpoint18=null;let f=e.target.files[0];e.target.value='';if(!f)return;if((people.length||RaicesStorage18.isDirty()||pendingForm27())&&!uiConfirm('Abrir outra árbore substituirá a que tes aberta. Garda antes unha copia se fixeches cambios. Continuar?'))return;let opening=++window.openSequence18,formBefore=formState18(),before=JSON.stringify(packet(true)),release=null;try{check(/\.zip$/i.test(f.name),'Escolle un ficheiro ZIP creado con Raíces.');check(f.size<=100*1024*1024,'Ficheiro demasiado grande.');let {manifest,assets}=await RaicesZip48.read(f,replay);let {photos,...rest}=manifest,data={...rest,format:key,version:10,...photoFields49(photos,assets)};check(opening===window.openSequence18&&formState18()===formBefore&&JSON.stringify(packet(true))===before,'A árbore cambiou mentres se abría o ficheiro. Volve abrilo.');release=await RaicesStorage18.prepareReplace();check(!RaicesStorage18.writesChanged(writesBefore),'Houbo unha escritura durante a selección. Volve seleccionar o ficheiro.');check(opening===window.openSequence18&&formState18()===formBefore&&JSON.stringify(packet(true))===before,'A árbore cambiou mentres se abría o ficheiro. Volve abrilo.');replaceData18(data);if(release.memoryOnly)RaicesStorage18.markMemoryOnly();RaicesStorage18.detach(f.name);RaicesStorage18.changed();panel('Árbore aberta.')}catch(err){panel('Non se abriu o ficheiro. '+err.message)}finally{if(release)release()}};
+function receiveCheckpoint73(){return {sequence:++window.openSequence18,writes:RaicesStorage18.writeCheckpoint(),form:formState18(),log,before:JSON.stringify(packet(true)),origin:modalOrigin73()}}
+let receiveReplacing73=false,receiveOrigin73=null;
+for(const id of ['openSource18','source']){
+ let checkpoint=null;
+ const input=$(id);
+ input.onclick=()=>{checkpoint=receiveCheckpoint73()};
+ input.oncancel=()=>{checkpoint=null;window.openSequence18++};
+ input.onchange=async e=>{
+  const state=checkpoint||receiveCheckpoint73();checkpoint=null;
+  const file=e.target.files[0];e.target.value='';if(!file)return;
+  const current=()=>state.sequence===window.openSequence18&&!pendingForm27()&&formState18()===state.form&&log===state.log&&!RaicesStorage18.writesChanged(state.writes)&&JSON.stringify(packet(true))===state.before;
+  try{
+   check(current(),'A árbore ou unha edición pendente cambiou. Volve seleccionar o ficheiro.');
+   const received=await RaicesTxt72.read(file,replay);
+   if(state.sequence!==window.openSequence18)return;
+   check(current(),'A árbore ou unha edición pendente cambiou. Volve seleccionar o ficheiro.');
+  const {photos,copyMetadata73,...rest}=received.manifest,incoming={...rest,format:key,version:10};
+   const hasTree=!!family||!!log.length||!!people.length;
+   $('receiveTitle73').textContent=lang3('Revisar ficheiro','Revisar archivo','Review file');
+   $('receiveInfo73').textContent=lang3('Familia: ','Familia: ','Family: ')+received.manifest.family+' · '+replay(received.manifest.changes).length+' '+lang3('persoas','personas','people')+' · '+photos.filter(photo=>!photo.deleted).length+' '+lang3('fotos activas','fotos activas','active photos');
+  if(copyMetadata73){
+   $('receiveInfo73').textContent+=' · '+lang3('Exportada: ','Exportada: ','Exported: ')+new Date(copyMetadata73.exportedAt).toLocaleString(prefs.lang);
+   if(copyMetadata73.sender)$('receiveInfo73').textContent+=' · '+lang3('Remitente declarado: ','Remitente declarado: ','Declared sender: ')+copyMetadata73.sender;
+  }
+   $('receiveBlocked73').hidden=!hasTree;
+  $('receiveBlocked73').textContent=lang3('Abrir como árbore nova substituirá a actual. Consérvase neste navegador a anterior á última substitución; garda tamén unha copia externa.','Abrir como árbol nuevo sustituirá la actual. Se conserva en este navegador la anterior al último reemplazo; guarda también una copia externa.','Opening as a new tree replaces the current one. The tree before the last replacement is kept in this browser; also save an external copy.');
+  $('receiveError73').textContent='';$('receiveStatus73').textContent='';
+   $('receiveOpen73').textContent=lang3('Abrir como árbore nova','Abrir como árbol nuevo','Open as a new tree');
+   $('receiveMerge73').textContent=lang3('Incorporar cambios','Incorporar cambios','Merge changes');
+   $('receiveCancel73').textContent=lang3('Cancelar','Cancelar','Cancel');
+  $('receiveOpen73').disabled=false;$('receiveMerge73').disabled=!hasTree;
+   const proceed=()=>{
+    if(receiveReplacing73)return;
+    if(!current()){$('receiveError73').textContent=lang3('A árbore ou unha edición pendente cambiou. Volve seleccionar o ficheiro.','El árbol o una edición pendiente cambió. Vuelve a seleccionar el archivo.','The tree or an unsaved edit changed. Select the file again.');return}
+    const origin=receiveOrigin73;receiveOrigin73=null;
+    $('receivePreview73').close();readChanges(incoming,received,current);
+    if($('review').open){
+     let cancelled=false;const review=$('review'),onCancel=()=>{cancelled=true};
+     review.addEventListener('cancel',onCancel,{once:true});
+     review.addEventListener('close',()=>{review.removeEventListener('cancel',onCancel);if(cancelled)restoreModal73(origin)},{once:true});
+    }else restoreModal73(origin)
+   };
+  $('receiveOpen73').onclick=hasTree?async()=>{
+    if(receiveReplacing73)return;
+    receiveReplacing73=true;
+    const title=$('receiveTitle73').textContent,buttons=['receiveOpen73','receiveMerge73','receiveCancel73'].map(id=>[$(id),$(id).disabled]);
+    buttons.forEach(([button])=>{button.disabled=true});
+    $('receivePreview73').setAttribute('aria-busy','true');
+    $('receiveTitle73').textContent=lang3('Substituíndo a árbore','Sustituyendo el árbol','Replacing the tree');
+    $('receiveStatus73').textContent=lang3('Gardando neste dispositivo. Agarda a que remate.','Guardando en este dispositivo. Espera a que termine.','Saving on this device. Please wait.');
+    $('receiveError73').textContent='';
+   try{
+    check(current(),'A árbore ou unha edición pendente cambiou. Volve seleccionar o ficheiro.');
+    const candidate={...incoming,...photoFields49(photos,received.assets)},ops=candidate.changes.slice(),list=replay(candidate.changes,ops);
+    check(list.some(person=>person.id===candidate.home),'A persoa de inicio non existe.');
+    candidate.changes=ops;photoSnapshot49(candidate,()=>list);familyLayout(list);
+    await RaicesStorage18.replaceAtomic73(candidate,current);
+    receiveOrigin73=null;$('receivePreview73').close();
+  }catch(error){$('receiveError73').textContent=error.message}
+  finally{
+   receiveReplacing73=false;buttons.forEach(([button,disabled])=>{button.disabled=disabled});
+   $('receiveTitle73').textContent=title;$('receiveStatus73').textContent='';$('receivePreview73').removeAttribute('aria-busy');
+  }
+  }:proceed;
+  $('receiveMerge73').onclick=proceed;
+  if(!$('receivePreview73').open){receiveOrigin73=state.origin;suspendModal73(receiveOrigin73);$('receivePreview73').showModal()}
+  }catch(err){if(state.sequence===window.openSequence18)panel('Non se puido ler o ficheiro. '+txtError72(err))}
+ };
+}
+function cancelReceive73(){if(receiveReplacing73)return;window.openSequence18++;const origin=receiveOrigin73;receiveOrigin73=null;$('receivePreview73').close();restoreModal73(origin)}
+$('receiveCancel73').onclick=cancelReceive73;
+$('receivePreview73').oncancel=event=>{event.preventDefault();cancelReceive73()};
+$('receivePreview73').addEventListener('click',event=>{if(receiveReplacing73&&event.target===event.currentTarget)event.preventDefault()});
 $('backupProtectedDraft').onclick=$('backupProtectedDraftData').onclick=()=>RaicesStorage18.backupProtectedDraft();
 async function downloadPrevious42(){
  let message=$('startBox').open?$('startError'):$('message'),url=null,anchor=null;
@@ -3052,5 +3658,10 @@ async function downloadPrevious42(){
 $('downloadPreviousStart').onclick=$('downloadPreviousData').onclick=downloadPrevious42;
 
 
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))backBtn.click()});initFamily();RaicesStorage18.init({getData:()=>packet(true),setData:replaceData18,hasPendingForm:pendingForm27,formState:formState18,canReplace:()=>!(people.length||RaicesStorage18.isDirty()||pendingForm27())||uiConfirm('Abrir outra árbore substituirá a que tes aberta. Garda antes unha copia se fixeches cambios. Continuar?'),onDraftState:(ok)=>{localOK=!!ok;if($('dataPanel').open)$('storage').textContent=localOK?'Gardado neste dispositivo. Garda unha copia de seguridade.':RaicesStorage18.storageFailed()?'Non se puido gardar neste dispositivo. Descarga unha copia.':'Gardando neste dispositivo.';},onDraftBlocked:(message,canDownload)=>{$('startError').textContent=message;$('backupProtectedDraft').hidden=!canDownload;$('backupProtectedDraftData').hidden=!canDownload;if(!$('startBox').open&&people.length)panel(message)},onStatus:(t,n)=>{document.querySelectorAll('.storageStatus18').forEach(el=>el.textContent=t+' · '+n+' bytes')},onDiagnostic:t=>{document.querySelectorAll('.storageDebug39').forEach(el=>{el.textContent=t;el.hidden=false})}});window.storageReady18=true
+function updateStorage66(){
+ const failed=RaicesStorage18.storageFailed(),warning=$('storageWarning66');
+ warning.hidden=!failed;warning.textContent=failed?T('Sen gardado local. Garda unha copia en Datos.') :'';
+ $('storage').textContent=T(failed?'Non se puido gardar neste dispositivo. Descarga unha copia.':localOK?'Gardado neste dispositivo. Garda unha copia de seguridade.':'Gardando neste dispositivo.');
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))backBtn.click()});initFamily();RaicesStorage18.init({getData:()=>packet(true),setData:replaceData18,hasPendingForm:pendingForm27,formState:formState18,canReplace:()=>!(people.length||RaicesStorage18.isDirty()||pendingForm27())||uiConfirm('Abrir outra árbore substituirá a que tes aberta. Garda antes unha copia se fixeches cambios. Continuar?'),onDraftState:(ok)=>{localOK=!!ok;updateStorage66()},onDraftBlocked:(message,canDownload)=>{$('startError').textContent=message;$('message').textContent=message;$('backupProtectedDraft').hidden=!canDownload;$('backupProtectedDraftData').hidden=!canDownload;updateStorage66()},onStatus:(t,n)=>{document.querySelectorAll('.storageStatus18').forEach(el=>el.textContent=t+' · '+n+' bytes')},onDiagnostic:t=>{document.querySelectorAll('.storageDebug39').forEach(el=>{el.textContent=t;el.hidden=false})}});window.storageReady18=true
 </script></html>
