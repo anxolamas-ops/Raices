@@ -247,7 +247,7 @@ body[data-look=paper] :is(#startBox,#selection,header,nav,dialog .return){backgr
 #lab pre{white-space:pre-wrap;max-height:33vh;overflow:auto;font:16px system-ui}
 @media(max-width:520px){body nav button,body.big nav button{min-width:0;font-size:clamp(12px,3.8vw,16px);padding-inline:1px}}
 </style>
-<div id="appVersion">v73<span><span class="versionDash60"> - </span>20261221</span></div>
+<div id="appVersion">v74<span><span class="versionDash60"> - </span>20261221</span></div>
 <dialog id="lab"><div id="inside"></div></dialog>
 <dialog id="prefs"><h2>Axustes</h2><h3>Idioma</h3><div id="flags"><button type="button" data-lang="gl"><svg aria-hidden="true" viewBox="0 0 30 20" style="stroke:none;background:white;width:30px;height:20px"><path stroke="#52ace5" stroke-width="6" d="M-1 -1L31 21"/></svg>Galego</button><button type="button" data-lang="es"><svg aria-hidden="true" viewBox="0 0 30 20" style="stroke:none;background:white;width:30px;height:20px"><path fill="#ad1528" d="M0 0H30V20H0Z"/><path fill="#ffcc25" d="M0 5H30V15H0Z"/></svg>Castellano</button><button type="button" data-lang="en"><svg aria-hidden="true" viewBox="0 0 30 20" style="stroke:none;background:white;width:30px;height:20px"><path fill="#123572" d="M0 0H30V20H0Z"/><path stroke="white" stroke-width="4" d="M0 0L30 20M0 20L30 0"/><path stroke="#c82038" stroke-width="1.5" d="M0 0L30 20M0 20L30 0"/><path stroke="white" stroke-width="7" d="M15 0V20M0 10H30"/><path stroke="#c82038" stroke-width="4" d="M15 0V20M0 10H30"/></svg>English</button></div><h3>Deseño</h3><div id="looks"><button type="button" data-theme="forest" style="background:#173932;color:#ffe1aa;--trim:#ffe1aa"><i aria-hidden="true">❧</i>Bosque</button><button type="button" data-theme="paper" style="background:#fffdf6;color:#302519;--trim:#894322"><i aria-hidden="true">Aa</i>Papel</button><button type="button" data-theme="ocean" style="background:#112b49;color:#f2fbff;--trim:#81e7ff"><i aria-hidden="true">Aa</i>Océano</button><button type="button" data-theme="contrast" style="background:#080808;color:#ffffff;--trim:#ffec49"><i aria-hidden="true">Aa</i>Alto contraste</button><button type="button" data-theme="dune" style="background:#fffbf4;color:#43281d;--trim:#963e1f"><i aria-hidden="true">Aa</i>Duna</button><button type="button" data-theme="ice" style="background:#ffffff;color:#112d4e;--trim:#265994"><i aria-hidden="true">Aa</i>Alba</button><button type="button" data-theme="rose" style="background:#fffafc;color:#472538;--trim:#932c56"><i aria-hidden="true">Aa</i>Camelia</button><button type="button" data-theme="night" style="background:#26263f;color:#f6f2ff;--trim:#e4bbff"><i aria-hidden="true">Aa</i>Noite</button><button type="button" data-theme="slate" style="background:#29323c;color:#f1f7fa;--trim:#72e3de"><i aria-hidden="true">Aa</i>Lousa</button></div></dialog>
 <dialog id="links"><h2>Editar vínculos</h2><p id="who"></p>
@@ -291,6 +291,8 @@ header{flex-wrap:nowrap}
 #dataPanel details{border-top:1px solid #34574c;margin-top:16px;padding:12px 0}
 #dataPanel summary{cursor:pointer;padding:8px 0;font-weight:600}
 #dataPanel #history p{border-bottom:1px solid #35544c;padding-bottom:10px;white-space:pre-line}
+#match74{padding:12px;border:2px solid currentColor;border-radius:12px;overflow-wrap:anywhere}
+#match74 button{height:auto;min-height:48px;white-space:normal;overflow-wrap:anywhere}
 #reviewList{max-height:46dvh;overflow:auto}
 #reviewList p{white-space:pre-line;border-bottom:1px solid #415d53;padding:8px 0}
 #reviewList b{color:#ffd492}
@@ -368,7 +370,7 @@ dialog button:disabled{opacity:.55}
 <button id="sendDownload66" type="button" disabled>Gardar unha copia</button>
 <button id="shareCancel73" type="button" onclick="closeShare73()">Cancelar</button>
 </dialog>
-<dialog id="review"><h2>Revisar cambios</h2><p id="reviewInfo"></p><div id="reviewList"></div><button class="primary" id="accept">Incorporar cambios</button></dialog>
+<dialog id="review"><h2>Revisar cambios</h2><section id="match74" hidden></section><p id="reviewInfo"></p><div id="reviewList"></div><button class="primary" id="accept">Incorporar cambios</button></dialog>
 <dialog id="receivePreview73" aria-labelledby="receiveTitle73">
 <h2 id="receiveTitle73">Revisar ficheiro</h2>
 <p id="receiveInfo73"></p>
@@ -2731,10 +2733,8 @@ function txtError72(error){
 }
 function readChanges(raw,received,stillCurrent=()=>true){
  try{if(typeof raw==='string')check(new Blob([raw]).size<=50000000,'Ficheiro demasiado grande.');let incoming=typeof raw==='string'?JSON.parse(raw):raw;let {ops,list,deferred,conflict}=merge(incoming),diff=ops.slice(log.length);
- if(!incoming.private&&log.length&&incoming.changes.length){
-  const known=new Set(log.map(op=>op.id));
-  if(!incoming.changes.some(op=>known.has(op.id))&&!uiConfirm(lang3('Este ficheiro non comparte cambios coa árbore aberta. Podería ser outra familia. Queres revisar a unión das dúas árbores?','Este archivo no comparte cambios con el árbol abierto. Podría ser otra familia. ¿Quieres revisar la unión de los dos árboles?','This file shares no changes with the open tree. It could be a different family. Review merging the two trees?')))return
- }
+ const known74=new Set(log.map(op=>op.id));
+ const independent74=!incoming.private&&log.length&&incoming.changes.length&&!incoming.changes.some(op=>known74.has(op.id));
  const addedSources=[];
  if(incoming.sourceRows?.length){
   const existing=new Map(),received=new Map();
@@ -2823,18 +2823,65 @@ function readChanges(raw,received,stillCurrent=()=>true){
  return '<p>'+warning+esc(describeChange(o,list,ops))+'</p>'
  }).join('')+(conflict?'<p>'+esc(conflict)+'</p>':'');
  const before=log,beforePhotos=photoState49;
- $('accept').onclick=()=>{
-  if(!stillCurrent()||log!==before||photoState49!==beforePhotos)return uiAlert('A árbore cambiou. Volve abrir o ficheiro.');
-  const map=familyLayout(list);
-  const firstImport=!family;
-  if(!family){family=incoming.family;treeId73=incoming.treeId;preferred=incoming.home;current=preferred}
-  sourceRows18=combined.sourceRows;
-  photoState49=nextPhotos;
-  commit(ops,list,map);stack=[];$('review').close();$('startBox').close();
-  if(firstImport){$('dataPanel').close();resume52()}
-  else{show(find(current)?current:homeId());panel(pending?pending+pendingSources:'Datos engadidos. Para revisar duplicados, vai a Máis → Revisar a árbore.')}
+ const matches=deferred.length?[]:matches74(list).filter(pair=>pair.some(p=>!previous.has(p.id)));
+ const box=$('match74'),accept=$('accept');
+ box.replaceChildren();box.hidden=!independent74&&!matches.length;
+ function line74(value){const p=document.createElement('p');p.textContent=value;box.append(p)}
+ if(independent74)line74(lang3('Non atopamos un historial común. Comproba que as dúas árbores son da mesma familia antes de continuar.','No encontramos un historial común. Comprueba que ambos árboles son de la misma familia antes de continuar.','No shared history found. Check that both trees belong to the same family before continuing.'));
+ accept.textContent=matches.length?lang3('Incorporar sen unir fichas','Incorporar sin unir fichas','Import without merging profiles'):lang3('Incorporar cambios','Incorporar cambios','Import changes');
+ if(matches.length){
+  $('reviewInfo').textContent=lang3('Se mantés as fichas separadas · ','Si mantienes las fichas separadas · ','If you keep the profiles separate · ')+$('reviewInfo').textContent;
+  line74(lang3('Posibles duplicados coa mesma data de nacemento','Posibles duplicados con la misma fecha de nacimiento','Possible duplicates with the same date of birth'));
+  for(const [a,b] of matches.slice(0,5))line74(a.name+' / '+b.name+' · '+a.birth.split('-').reverse().join('/'));
+  if(matches.length===1){
+   const [a,b]=matches[0];
+   const v=data(a);
+   let compatible=true;
+   for(const k of fields){
+    if(k==='name'){v.name=a.name.length>=b.name.length?a.name:b.name;continue}
+    if(a[k]&&b[k]&&a[k]!==b[k])compatible=false;
+    if(!v[k])v[k]=b[k]||blank[k];
+   }
+   if(compatible&&!removed(ops).size&&ops.length<50000){
+    const button=document.createElement('button');button.type='button';
+    line74(lang3('Son a mesma persoa?','¿Son la misma persona?','Are these the same person?'));
+    button.textContent=lang3('Si, revisar a unión','Sí, revisar la unión','Yes, review the merge');
+    button.onclick=()=>{
+     if(!stillCurrent()||log!==before||photoState49!==beforePhotos)return uiAlert('A árbore cambiou. Volve abrir o ficheiro.');
+     try{
+      const op={id:uid(),kind:'join',ref:Math.min(a.id,b.id),target:Math.max(a.id,b.id),v,author:find(personalId(people,log))?.name.slice(0,80)||'Raíces',time:new Date().toISOString(),label:a.name+' / '+b.name,before:{[a.id]:data(a),[b.id]:data(b)}};
+      const events=ops.concat(op),result=replay(events),photos=joinedPhotos50(nextPhotos,events);
+      const home=homeIdFor(result,combined.home===op.target?op.ref:combined.home,events);
+      checkPhotoCopy49({...tree,...photos,changes:events,home},result);
+      familyLayout(result);
+      const question=lang3('Incorporar os cambios e unir as dúas fichas?','¿Incorporar los cambios y unir las dos fichas?','Import changes and merge the two profiles?');
+      if(!confirm(question+'\n'+a.name+' + '+b.name+' → '+v.name+'\n'+lang3('Persoas ao rematar','Personas al terminar','People after import')+': '+result.length))return;
+      apply74(events,result,photos,home,op);
+     }catch(error){alert(lang3('Non se puideron unir as fichas. ','No se pudieron unir las fichas. ','Could not merge the profiles. ')+error.message)}
+    };
+    box.append(button);
+   }else manual74();
+  }else manual74();
+ }
+ function manual74(){line74(lang3('Revisa as fichas por separado despois de importar en Máis → Revisar a árbore.','Revisa las fichas por separado después de importar en Más → Revisar el árbol.','Review each pair after importing under More → Review tree.'))}
+ accept.onclick=()=>{
+  if(independent74&&!confirm(lang3('Queres incorporar os datos das dúas árbores sen unir fichas?','¿Quieres incorporar los datos de ambos árboles sin unir fichas?','Import both trees without merging profiles?')))return;
+  apply74(ops,list,nextPhotos,incoming.home,null)
  };
- $('review').showModal();$('reviewList').scrollTop=0
+ function apply74(events,result,photos,home,join){
+  if(!stillCurrent()||log!==before||photoState49!==beforePhotos)return uiAlert('A árbore cambiou. Volve abrir o ficheiro.');
+  const map=familyLayout(result);
+  const firstImport=!family;
+  if(!family){family=incoming.family;treeId73=incoming.treeId;preferred=home;current=preferred}
+  if(join&&preferred===join.target)preferred=join.ref;
+  if(join&&current===join.target)current=join.ref;
+  sourceRows18=combined.sourceRows;
+  photoState49=photos;
+  commit(events,result,map);stack=[];$('review').close();$('startBox').close();
+  if(firstImport){$('dataPanel').close();resume52()}
+  else{show(find(current)?current:homeId());panel(join?lang3('Datos incorporados e fichas unidas.','Datos incorporados y fichas unidas.','Changes imported and profiles merged.'):pending?pending+pendingSources:'Datos engadidos. Para revisar duplicados, vai a Máis → Revisar a árbore.')}
+ };
+ $('review').showModal();$('review').scrollTop=0;$('reviewList').scrollTop=0
  }catch(err){panel('Non se importou nada. '+err.message)}
 };
 $('undo').onclick=()=>{
@@ -3052,7 +3099,28 @@ function familyLayout(people){
  return {pos,W,H,routes:{links,buses,ys}}
 }
 const titles={name:'Nome',birth:'Nacemento',death:'Falecemento',deceased:'Falecido/a',...geo};
+function matches74(list){
+ const buckets=new Map(),pairs=[];
+ for(const p of list){
+  const date=parseDate56(p.birth);
+  if(!date?.day||date.approximate)continue;
+  const name=norm(p.name.trim()).replace(/\s+/g,' ');
+  if(!name||/^(nome des|descoñec|desconoc|unknown)/.test(name))continue;
+  const key=p.birth+'|'+name.split(' ')[0];
+  if(!buckets.has(key))buckets.set(key,[]);
+  const group=buckets.get(key);
+  for(const [n,q] of group){
+   if(name!==n&&!name.startsWith(n+' ')&&!n.startsWith(name+' '))continue;
+   if(['parents','children','partners','siblings','direct'].some(k=>p[k]?.includes(q.id)||q[k]?.includes(p.id)))continue;
+   pairs.push([q,p]);if(pairs.length>=101)return pairs
+  }
+  group.push([name,p])
+ }
+ return pairs
+}
 function suggest(){
+ const match=matches74(people)[0];
+ if(match)return match.map(p=>p.id);
  let seen=new Map();
  for(let p of people){
  let k=norm(p.name.trim());if(seen.has(k))return [seen.get(k),p.id];seen.set(k,p.id)
@@ -3244,7 +3312,8 @@ function checksX(p,bad){
  return a
 }
 function duplicates59(){
- const groups=new Map(),pairs=[];
+ const groups=new Map(),pairs=matches74(people).filter(([a,b])=>norm(a.name.trim()).replace(/\s+/g,' ')!==norm(b.name.trim()).replace(/\s+/g,' '));
+ if(pairs.length>=101)return pairs;
  for(const person of people){
   if(person.name.startsWith('Nome des'))continue;
   const name=norm(person.name.trim()).replace(/\s+/g,' '),year=dateYear56(person.birth);
