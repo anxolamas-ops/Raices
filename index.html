@@ -248,8 +248,13 @@ body[data-look=paper] :is(#startBox,#selection,header,nav,dialog .return){backgr
 @media(max-width:520px){body nav button,body.big nav button{min-width:0;font-size:clamp(12px,3.8vw,16px);padding-inline:1px}}
 </style>
 
-<dialog id="lab"><div id="inside"></div></dialog>
-<dialog id="prefs"><h2>Axustes</h2><div id="appVersion">Raíces v87<span><span class="versionDash60"> · </span>20261222</span></div><button type="button" id="news83" aria-expanded="false" aria-controls="versions83" style="width:100%;margin-bottom:12px">Novidades por versión</button><ol id="versions83" hidden translate="no" style="list-style:none;padding:0;line-height:1.45;overflow-wrap:anywhere"></ol><button type="button" id="data77">Datos</button><section id="backupInfo78" aria-live="polite" style="margin:1em 0;font-size:.9em"><p id="backupDate78"></p><p id="backupChanges78"></p><p id="backupReminder78" hidden></p></section><section id="letters"><h3>Tamaño da letra</h3><div class="font17"><button type="button" data-font17="15">Pequena · 15</button><button type="button" data-font17="18">Normal · 18</button><button type="button" data-font17="22">Grande · 22</button><button type="button" data-font17="26">Moi grande · 26</button></div></section><h3>Idioma</h3><div id="flags"><button type="button" data-lang="gl"><svg aria-hidden="true" viewBox="0 0 30 20" style="stroke:none;background:white;width:30px;height:20px"><path stroke="#52ace5" stroke-width="6" d="M-1 -1L31 21"/></svg>Galego</button><button type="button" data-lang="es"><svg aria-hidden="true" viewBox="0 0 30 20" style="stroke:none;background:white;width:30px;height:20px"><path fill="#ad1528" d="M0 0H30V20H0Z"/><path fill="#ffcc25" d="M0 5H30V15H0Z"/></svg>Castellano</button><button type="button" data-lang="en"><svg aria-hidden="true" viewBox="0 0 30 20" style="stroke:none;background:white;width:30px;height:20px"><path fill="#123572" d="M0 0H30V20H0Z"/><path stroke="white" stroke-width="4" d="M0 0L30 20M0 20L30 0"/><path stroke="#c82038" stroke-width="1.5" d="M0 0L30 20M0 20L30 0"/><path stroke="white" stroke-width="7" d="M15 0V20M0 10H30"/><path stroke="#c82038" stroke-width="4" d="M15 0V20M0 10H30"/></svg>English</button></div><details id="home75"><summary>Engadir Raíces á pantalla de inicio</summary><p>Android · No menú do navegador, busca a opción de engadir á pantalla de inicio.</p><p>iPhone ou iPad · En Safari, pulsa Compartir e logo Engadir á pantalla de inicio.</p><p>Ordenador · Garda esta páxina nos favoritos do navegador.</p></details><h3>Deseño</h3><div id="looks"><button type="button" data-theme="forest" style="background:#173932;color:#ffe1aa;--trim:#ffe1aa"><i aria-hidden="true">❧</i>Bosque</button><button type="button" data-theme="paper" style="background:#fffdf6;color:#302519;--trim:#894322"><i aria-hidden="true">Aa</i>Papel</button><button type="button" data-theme="ocean" style="background:#112b49;color:#f2fbff;--trim:#81e7ff"><i aria-hidden="true">Aa</i>Océano</button><button type="button" data-theme="contrast" style="background:#080808;color:#ffffff;--trim:#ffec49"><i aria-hidden="true">Aa</i>Alto contraste</button><button type="button" data-theme="dune" style="background:#fffbf4;color:#43281d;--trim:#963e1f"><i aria-hidden="true">Aa</i>Duna</button><button type="button" data-theme="ice" style="background:#ffffff;color:#112d4e;--trim:#265994"><i aria-hidden="true">Aa</i>Alba</button><button type="button" data-theme="rose" style="background:#fffafc;color:#472538;--trim:#932c56"><i aria-hidden="true">Aa</i>Camelia</button><button type="button" data-theme="night" style="background:#26263f;color:#f6f2ff;--trim:#e4bbff"><i aria-hidden="true">Aa</i>Noite</button><button type="button" data-theme="slate" style="background:#29323c;color:#f1f7fa;--trim:#72e3de"><i aria-hidden="true">Aa</i>Lousa</button></div></dialog>
+<style>
+header #quickImport88{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 10px;font-weight:bold;color:#ffdc99;background:#1a352f;border:1px solid #618277;border-radius:15px;white-space:nowrap}#quickImport88 svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;flex:none}body[data-look]:not([data-look=forest]) #quickImport88{background:var(--card);color:var(--ink);border-color:var(--line)}
+@media(max-width:680px){header #quickImport88 span{display:none}header #quickImport88{width:44px;min-width:44px;height:44px;min-height:44px;padding:0}body:not(.mapping) header .brand{flex-basis:auto;min-width:0}body:not(.mapping) #headerActions65{margin:0}header #headerActions65{flex-wrap:nowrap}}
+@media(max-height:540px) and (orientation:landscape){header #quickImport88 span{display:none}header #quickImport88{width:44px;min-width:44px;height:44px;min-height:44px;padding:0}body.mapping header #quickImport88{width:52px}}
+.importStatus88{font-size:.9em;padding:4px;line-height:1.2}header .importStatus88{position:fixed;top:50px;right:4px;z-index:20;background:var(--card);color:var(--ink);border-radius:6px}.importStatus88:empty{display:none}dialog .importStatus88:not(:empty){position:sticky;top:0;z-index:10;background:var(--card);color:var(--ink)}
+</style><dialog id="lab"><div id="inside"></div></dialog>
+<dialog id="prefs"><h2>Axustes</h2><div id="appVersion">Raíces v88<span><span class="versionDash60"> · </span>20261222</span></div><button type="button" id="news83" aria-expanded="false" aria-controls="versions83" style="width:100%;margin-bottom:12px">Novidades por versión</button><ol id="versions83" hidden translate="no" style="list-style:none;padding:0;line-height:1.45;overflow-wrap:anywhere"></ol><button type="button" id="data77">Datos</button><section id="backupInfo78" aria-live="polite" style="margin:1em 0;font-size:.9em"><p id="backupDate78"></p><p id="backupChanges78"></p><p id="backupReminder78" hidden></p></section><section id="letters"><h3>Tamaño da letra</h3><div class="font17"><button type="button" data-font17="15">Pequena · 15</button><button type="button" data-font17="18">Normal · 18</button><button type="button" data-font17="22">Grande · 22</button><button type="button" data-font17="26">Moi grande · 26</button></div></section><h3>Idioma</h3><div id="flags"><button type="button" data-lang="gl"><svg aria-hidden="true" viewBox="0 0 30 20" style="stroke:none;background:white;width:30px;height:20px"><path stroke="#52ace5" stroke-width="6" d="M-1 -1L31 21"/></svg>Galego</button><button type="button" data-lang="es"><svg aria-hidden="true" viewBox="0 0 30 20" style="stroke:none;background:white;width:30px;height:20px"><path fill="#ad1528" d="M0 0H30V20H0Z"/><path fill="#ffcc25" d="M0 5H30V15H0Z"/></svg>Castellano</button><button type="button" data-lang="en"><svg aria-hidden="true" viewBox="0 0 30 20" style="stroke:none;background:white;width:30px;height:20px"><path fill="#123572" d="M0 0H30V20H0Z"/><path stroke="white" stroke-width="4" d="M0 0L30 20M0 20L30 0"/><path stroke="#c82038" stroke-width="1.5" d="M0 0L30 20M0 20L30 0"/><path stroke="white" stroke-width="7" d="M15 0V20M0 10H30"/><path stroke="#c82038" stroke-width="4" d="M15 0V20M0 10H30"/></svg>English</button></div><details id="home75"><summary>Engadir Raíces á pantalla de inicio</summary><p>Android · No menú do navegador, busca a opción de engadir á pantalla de inicio.</p><p>iPhone ou iPad · En Safari, pulsa Compartir e logo Engadir á pantalla de inicio.</p><p>Ordenador · Garda esta páxina nos favoritos do navegador.</p></details><h3>Deseño</h3><div id="looks"><button type="button" data-theme="forest" style="background:#173932;color:#ffe1aa;--trim:#ffe1aa"><i aria-hidden="true">❧</i>Bosque</button><button type="button" data-theme="paper" style="background:#fffdf6;color:#302519;--trim:#894322"><i aria-hidden="true">Aa</i>Papel</button><button type="button" data-theme="ocean" style="background:#112b49;color:#f2fbff;--trim:#81e7ff"><i aria-hidden="true">Aa</i>Océano</button><button type="button" data-theme="contrast" style="background:#080808;color:#ffffff;--trim:#ffec49"><i aria-hidden="true">Aa</i>Alto contraste</button><button type="button" data-theme="dune" style="background:#fffbf4;color:#43281d;--trim:#963e1f"><i aria-hidden="true">Aa</i>Duna</button><button type="button" data-theme="ice" style="background:#ffffff;color:#112d4e;--trim:#265994"><i aria-hidden="true">Aa</i>Alba</button><button type="button" data-theme="rose" style="background:#fffafc;color:#472538;--trim:#932c56"><i aria-hidden="true">Aa</i>Camelia</button><button type="button" data-theme="night" style="background:#26263f;color:#f6f2ff;--trim:#e4bbff"><i aria-hidden="true">Aa</i>Noite</button><button type="button" data-theme="slate" style="background:#29323c;color:#f1f7fa;--trim:#72e3de"><i aria-hidden="true">Aa</i>Lousa</button></div></dialog>
 <dialog id="links"><h2>Editar vínculos</h2><p id="who"></p>
 <h3>Vincular unha ficha existente</h3>
 <label>Relación con esta persoa<select id="action"><option value="Pai">Pai</option><option value="Nai">Nai</option><option value="Fillo">Fillo</option><option value="Filla">Filla</option><option value="Irmán">Irmán</option><option value="Irmá">Irmá</option><option value="Parella">Parella</option></select></label>
@@ -457,7 +462,7 @@ header #headerActions65{max-width:100%;flex-wrap:wrap}
 #onTree82{width:100%;margin:0 0 12px}
 #map:has(#bar82:not([hidden])) #hint{display:none}
 </style><dialog id="startBox">
-<div class="startHead75"><h1><span>Raíces <small>v87</small></span><span id="newTitle55" hidden>Crear unha familia nova</span></h1>
+<div class="startHead75"><h1><span>Raíces <small>v88</small></span><span id="newTitle55" hidden>Crear unha familia nova</span></h1>
 <button type="button" id="startPrefs" aria-label="Axustes">⚙ <span>Axustes</span></button></div>
 <form id="startForm">
 <label><span id="firstLabel75">O teu nome e apelidos</span><input id="firstName" required maxlength="110" autocomplete="name" placeholder="Nome e apelidos"></label>
@@ -1139,7 +1144,25 @@ async function write({ manifest, assets }, rebuild, { jsonLevel = 0 } = {}) {
   if (blob.size > ZIP_LIMIT) throw new Error('Ficheiro ZIP demasiado grande.');
   return blob;
 }
-window.RaicesZip48 = Object.freeze({ read, write, merge, validateManifest, inspectWebP });
+async function unwrap88(blob){
+ if(blob.size>8*1024*1024)throw new Error('TXT72_FORMAT');
+ const reader=new zip.ZipReader(new zip.BlobReader(blob),{useWebWorkers:false});
+ try{
+  const entries=await reader.getEntries();
+  if(!entries.length||entries.length>ENTRY_LIMIT)throw new Error('TXT72_FORMAT');
+  const names=new Set();let total=0;
+  for(const entry of entries){if(names.has(entry.filename))throw new Error('TXT72_FORMAT');names.add(entry.filename);if(!entry.directory){checkEntry(entry,8*1024*1024);total+=entry.uncompressedSize;if(total>8*1024*1024)throw new Error('TXT72_FORMAT')}}
+  const docs=entries.filter(e=>!e.directory&&e.filename==='word/document.xml');
+  const files=entries.filter(e=>!e.directory);const txt=docs.length?files.filter(e=>/\.txt$/i.test(e.filename)):files;
+  if(docs.length+txt.length!==1||names.has('raices.json')||(!docs.length&&entries.filter(e=>!e.directory).length!==1))throw new Error('TXT72_FORMAT');
+  const content=new TextDecoder('utf-8',{fatal:true}).decode(await extract((docs[0]||txt[0]),8*1024*1024));
+  if(!docs.length)return content;
+  if(/<!DOCTYPE|<!ENTITY/i.test(content))throw new Error('TXT72_FORMAT');
+  const xml=new DOMParser().parseFromString(content,'application/xml');if(xml.querySelector('parsererror'))throw new Error('TXT72_FORMAT');
+  return [...xml.getElementsByTagNameNS('http://schemas.openxmlformats.org/wordprocessingml/2006/main','p')].map(p=>p.textContent).join('\n');
+ }finally{await reader.close()}
+}
+window.RaicesZip48 = Object.freeze({ read, write, merge, validateManifest, inspectWebP, unwrap88 });
 })();
 </script><script id="raices-txt-codec-72">
 (function(){
@@ -1255,8 +1278,16 @@ async function read(blob,replay){
   const decoded=await decode(blob);
   return {...await window.RaicesZip48.read(decoded.blob,replay),metadata:decoded.metadata};
  }
- if(kind==='zip')return {...await window.RaicesZip48.read(blob,replay),metadata:{format:'ZIP',zipBytes:blob.size}};
- fail('TXT72_FORMAT');
+ if(kind==='zip'){
+  try{return {...await window.RaicesZip48.read(blob,replay),metadata:{format:'ZIP',zipBytes:blob.size}}}catch(error){if(blob.size>8*1024*1024)throw error}
+ }
+ if(blob.size>8*1024*1024)fail('TXT72_FORMAT');
+ let text=kind==='zip'?await window.RaicesZip48.unwrap88(blob):await blob.text();
+ const starts=[...text.matchAll(/RAICES-TXT\/1/g)];const ends=[...text.matchAll(/---RAICES-END---/g)];
+ if(starts.length!==1||ends.length!==1||ends[0].index<starts[0].index)fail('TXT72_FORMAT');
+ const candidate=text.slice(starts[0].index,ends[0].index+'---RAICES-END---'.length)+'\n';
+ const decoded=await decode(new Blob([candidate]));
+ return {...await window.RaicesZip48.read(decoded.blob,replay),metadata:decoded.metadata};
 }
 window.RaicesTxt72=Object.freeze({detect,write,decode,read});
 })();
@@ -1970,7 +2001,7 @@ function resizePanel54(width){
 function initSplit54(){
  const toolbar=$('toolbar');
  const exit=document.createElement('button');exit.id='exitMap59';exit.type='button';exit.innerHTML=icon('back')+'<span>Ficha</span>';exit.setAttribute('aria-label','Volver á ficha');exit.title='Volver á ficha';
- exit.onclick=()=>{save();show(current)};$('prefsBtn').before(exit);
+ exit.onclick=()=>{save();show(current)};($('quickImport88')||$('prefsBtn')).before(exit);
  for(const [id,paths] of [['center','<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>'],['all','<path d="M8 3H3v5m13-5h5v5m0 8v5h-5m-8 0H3v-5"/>']]){
   const button=$(id),label=button.textContent;
   button.setAttribute('aria-label',label);button.title=label;
@@ -3925,6 +3956,11 @@ function display17(){
 initDates60();
 const headerActions65=document.createElement('div');headerActions65.id='headerActions65';$('prefsBtn').before(headerActions65);
 for(const id of ['prefsBtn','files','quickShare'])headerActions65.append($(id));
+const quickImport88=document.createElement('button');quickImport88.id='quickImport88';quickImport88.type='button';quickImport88.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4h16v-4"/></svg><span></span>';$('prefsBtn').before(quickImport88);
+quickImport88.onclick=()=>$('openSource18').click();
+function labelImport88(){const label=lang3('Importar ficheiro','Importar archivo','Import file');quickImport88.title=label;quickImport88.setAttribute('aria-label',label);quickImport88.querySelector('span').textContent=lang3('Importar','Importar','Import')}
+labelImport88();new MutationObserver(labelImport88).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+
 $('identity751').textContent=$('appVersion').firstChild.data;
 {
  const btn=$('news83'),list=$('versions83');
@@ -3934,6 +3970,7 @@ $('identity751').textContent=$('appVersion').firstChild.data;
   if(list.hidden)return;
   list.replaceChildren();
   for(const [v,...texts] of [
+   ['88','Importa desde a cabeceira e consulta o progreso da lectura.','Importa desde la cabecera y consulta el progreso de lectura.','Import from the header and follow reading progress.'],
    ['87','Comparte ou descarga a árbore editable, unha imaxe PNG ou un PDF desde o mesmo menú.','Comparte o descarga el árbol editable, una imagen PNG o un PDF desde el mismo menú.','Share or download the editable tree, a PNG image or a PDF from the same menu.'],
    ['86','En Datos podes gardar ou importar unha copia directamente. A familia, o historial e as opcións avanzadas teñen cadanseu apartado.','En Datos puedes guardar o importar una copia directamente. La familia, el historial y las opciones avanzadas tienen apartados propios.','Save or import a copy directly from Data and backups. Family, history and advanced options each have their own section.'],
    ['85','Axustes organiza as opcións en apartados máis claros.','Ajustes organiza las opciones en apartados más claros.','Settings groups options into clearer sections.'],
@@ -3992,19 +4029,27 @@ function copyDetails78(meta){
  return lang3('Remitente indicado: ','Remitente indicado: ','Declared sender: ')+sender+' · '+lang3('Data de exportación: ','Fecha de exportación: ','Export date: ')+date;
 }
 function receiveCheckpoint73(){return {sequence:++window.openSequence18,writes:RaicesStorage18.writeCheckpoint(),form:formState18(),log,before:JSON.stringify(packet(true)),origin:modalOrigin73()}}
-let receiveReplacing73=false,receiveOrigin73=null;
+let receiveReplacing73=false,receiveOrigin73=null,importBusy88=false;
+const progress88=[];
+for(const target of [document.querySelector('header'),$('startBox'),$('dataPanel')]){const status=document.createElement('div');status.className='importStatus88';status.setAttribute('role','status');status.setAttribute('aria-live','polite');target.prepend(status);progress88.push(status)}
+function setImport88(stage){const text=stage==='reading'?lang3('Lendo o ficheiro…','Leyendo el archivo…','Reading file…'):stage==='checking'?lang3('Comprobando o ficheiro…','Comprobando el archivo…','Checking file…'):'';progress88.forEach(el=>el.textContent=text);quickImport88.disabled=importBusy88;$('startFile').disabled=importBusy88;document.querySelectorAll('#actions17 button').forEach(button=>{if(button.getAttribute('onclick')?.includes('openSource18'))button.disabled=importBusy88})}
+
 for(const id of ['openSource18','source']){
  let checkpoint=null;
  const input=$(id);
- input.onclick=()=>{checkpoint=receiveCheckpoint73()};
+ input.onclick=e=>{if(importBusy88){e.preventDefault();return}checkpoint=receiveCheckpoint73()};
  input.oncancel=()=>{checkpoint=null;window.openSequence18++};
  input.onchange=async e=>{
   const state=checkpoint||receiveCheckpoint73();checkpoint=null;
   const file=e.target.files[0];e.target.value='';if(!file)return;
+  if(importBusy88)return;importBusy88=true;setImport88('reading');
   const current=()=>state.sequence===window.openSequence18&&!pendingForm27()&&formState18()===state.form&&log===state.log&&!RaicesStorage18.writesChanged(state.writes)&&JSON.stringify(packet(true))===state.before;
   try{
    check(current(),'A árbore ou unha edición pendente cambiou. Volve seleccionar o ficheiro.');
-   const received=await RaicesTxt72.read(file,replay);
+   await new Promise(resolve=>setTimeout(resolve,0));
+   const source88=file.size<=8*1024*1024?new Blob([await file.arrayBuffer()]):file;
+   setImport88('checking');await new Promise(resolve=>setTimeout(resolve,0));
+   const received=await RaicesTxt72.read(source88,replay);
    if(state.sequence!==window.openSequence18)return;
    check(current(),'A árbore ou unha edición pendente cambiou. Volve seleccionar o ficheiro.');
   const {photos,copyMetadata73,...rest}=received.manifest,incoming={...rest,format:key,version:10};
@@ -4055,6 +4100,7 @@ for(const id of ['openSource18','source']){
   $('receiveMerge73').onclick=proceed;
   if(!$('receivePreview73').open){receiveOrigin73=state.origin;suspendModal73(receiveOrigin73);$('receivePreview73').showModal()}
   }catch(err){if(state.sequence===window.openSequence18)panel('Non se puido ler o ficheiro. '+txtError72(err))}
+  finally{importBusy88=false;setImport88('')}
  };
 }
 function cancelReceive73(){if(receiveReplacing73)return;window.openSequence18++;const origin=receiveOrigin73;receiveOrigin73=null;$('receivePreview73').close();restoreModal73(origin)}
@@ -4454,28 +4500,4 @@ const dataRows86=document.createElement('div');dataRows86.id='dataRows86';
 for(const id of Object.keys(dataNames86)){let b=document.createElement('button');b.type='button';b.dataset.dataPage86=id;b.innerHTML='<span></span><span aria-hidden="true">›</span>';b.onclick=()=>dataPage86(id,b);dataRows86.append(b)}
 dataDlg86.append(dataRoot86);dataRoot86.append($('summary'),$('actions17'),dataRows86,$('storage'));
 const identity86=dataDlg86.querySelector('button[onclick="identity()"]');dataPages86.family.append(identity86);
-const historyDetails86=[...dataDlg86.querySelectorAll(':scope > details')];dataPages86.history.append(...historyDetails86);
-const info86=document.createElement('details');info86.id='dataInfo86';info86.innerHTML='<summary></summary>';dataRoot86.append(info86);info86.append($('backupInfo78'));
-function dataText86(){dataTitle86.textContent=dataCurrent86?lang3(...dataNames86[dataCurrent86]):lang3('Datos e copias de seguridade','Datos y copias de seguridad','Data and backups');for(const id of Object.keys(dataNames86))dataRows86.querySelector('[data-data-page86="'+id+'"] span').textContent=lang3(...dataNames86[id]);info86.querySelector('summary').textContent=lang3('Información e axuda','Información y ayuda','Information and help')}
-function arrangeActions86(){
- const actions=$('actions17'),section=actions.querySelector('.fileSection40'), options=actions.querySelector('.fileOptions40');if(!section||!options)return;
- const grid=section.querySelector('.fileGrid40'),more=options.querySelector('.fileGrid40');
- const items=[...more.children];if(items.length===4){dataPages86.family.querySelectorAll('.fileAction40').forEach(n=>n.remove());dataPages86.advanced.replaceChildren(items[0],items[3]);dataPages86.family.append(items[1],items[2])}
- dataDlg86.querySelectorAll('.moved86').forEach(n=>n.remove());const note=section.querySelector(':scope > p');if(note){note.classList.add('moved86');info86.append(note)}for(const node of section.querySelectorAll('.storageStatus18')){node.classList.add('moved86');info86.append(node)}for(const node of section.querySelectorAll('.storageDebug39')){node.classList.add('moved86');dataDlg86.insertBefore(node,dataRoot86)}
- // The help belongs beside the information, while import remains a primary action.
- const help=grid.querySelector('.receiveHelp73');if(help){help.classList.add('moved86');info86.append(help)}
- section.querySelector('h3')?.remove();options.remove();
-}
-const oldDisplay86=display17;display17=function(){oldDisplay86();arrangeActions86();dataText86()};arrangeActions86();dataText86();
-function dataPage86(id,origin){if(!dataCurrent86){dataScroll86=dataDlg86.scrollTop;dataOrigin86=origin||dataRows86.querySelector('[data-data-page86="'+id+'"]')}dataCurrent86=id;dataRoot86.hidden=true;for(const [key,node] of Object.entries(dataPages86))node.hidden=key!==id;dataText86();dataDlg86.scrollTop=0;dataBackBtn86.focus({preventScroll:true})}
-function dataBack86(){if(!dataCurrent86){dataDlg86.close();return}dataCurrent86=null;dataRoot86.hidden=false;for(const node of Object.values(dataPages86))node.hidden=true;dataText86();dataDlg86.scrollTop=dataScroll86;dataOrigin86?.focus({preventScroll:true})}
-dataBackBtn86.onclick=dataBack86;
-dataDlg86.addEventListener('cancel',e=>{if(dataCurrent86){e.preventDefault();dataBack86()}});
-dataDlg86.addEventListener('close',()=>{dataCurrent86=null;dataRoot86.hidden=false;for(const node of Object.values(dataPages86))node.hidden=true;dataText86()});
-new MutationObserver(dataText86).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-
-</script><style>
-#prefs [hidden],#dataPanel [hidden]{display:none!important} #prefs {width:min(94vw,600px);max-height:90dvh;overflow:auto} #prefs .backStrip85,#dataPanel .backStrip85{position:sticky;top:-1px;z-index:10;display:block;width:100%;padding:0 0 12px;background:var(--card,#10241f)} #prefs .backStrip85 .return,#dataPanel .backStrip85 .return{position:static;float:none;box-shadow:none;margin:0}  #prefs h2,#dataPanel h2{clear:both;margin:0 0 14px} #settings85{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0} #settings85 *{min-width:0} #settings85 .name85,#settings85 .value85{overflow-wrap:anywhere} #settings85 button{width:100%;min-height:60px;margin:0;padding:10px 14px;text-align:left;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px} #settings85 .name85{flex:1;font-weight:700} #settings85 .value85{font-size:.88em;text-align:right} #settings85 .chevron85{font-size:1.6em;line-height:1} #settingsSection85{padding-bottom:8px} #about85 #appVersion{text-align:left;margin:12px 0} #privacy85{margin-top:16px} #backupInfo78{margin:1em 0} #prefs #data77{display:none!important} @media(max-width:480px){#settings85 button{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:2px 8px}#settings85 .name85{grid-column:1;grid-row:1;overflow-wrap:normal;word-break:normal}#settings85 .value85{grid-column:1;grid-row:2;text-align:left;overflow-wrap:normal;word-break:normal}#settings85 .value85:empty{display:none}#settings85 .chevron85{grid-column:2;grid-row:1 / span 2;align-self:center}}
-
-#dataPanel details summary{min-height:44px;box-sizing:border-box;padding:12px 0}#dataRows86{display:grid;gap:8px;margin-top:12px}#dataRows86 button{width:100%;min-height:60px;margin:0;padding:10px 14px;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:12px;font-weight:700}#dataRows86 button span:last-child{font-size:1.6em}#dataInfo86{margin-top:16px}#dataPanel .fileSection40{margin:0}#dataPanel .fileGrid40{display:grid;grid-template-columns:1fr;gap:4px}#dataPanel .fileAction40 button{width:100%}#dataPanel .storageDebug39:not([hidden]){display:block} 
-</style></html>
+const historyDetails86=[...dataDlg86.querySelectorAll(':scope > details')];dataPages86.hi
