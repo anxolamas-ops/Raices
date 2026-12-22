@@ -4500,4 +4500,28 @@ const dataRows86=document.createElement('div');dataRows86.id='dataRows86';
 for(const id of Object.keys(dataNames86)){let b=document.createElement('button');b.type='button';b.dataset.dataPage86=id;b.innerHTML='<span></span><span aria-hidden="true">›</span>';b.onclick=()=>dataPage86(id,b);dataRows86.append(b)}
 dataDlg86.append(dataRoot86);dataRoot86.append($('summary'),$('actions17'),dataRows86,$('storage'));
 const identity86=dataDlg86.querySelector('button[onclick="identity()"]');dataPages86.family.append(identity86);
-const historyDetails86=[...dataDlg86.querySelectorAll(':scope > details')];dataPages86.hi
+const historyDetails86=[...dataDlg86.querySelectorAll(':scope > details')];dataPages86.history.append(...historyDetails86);
+const info86=document.createElement('details');info86.id='dataInfo86';info86.innerHTML='<summary></summary>';dataRoot86.append(info86);info86.append($('backupInfo78'));
+function dataText86(){dataTitle86.textContent=dataCurrent86?lang3(...dataNames86[dataCurrent86]):lang3('Datos e copias de seguridade','Datos y copias de seguridad','Data and backups');for(const id of Object.keys(dataNames86))dataRows86.querySelector('[data-data-page86="'+id+'"] span').textContent=lang3(...dataNames86[id]);info86.querySelector('summary').textContent=lang3('Información e axuda','Información y ayuda','Information and help')}
+function arrangeActions86(){
+ const actions=$('actions17'),section=actions.querySelector('.fileSection40'), options=actions.querySelector('.fileOptions40');if(!section||!options)return;
+ const grid=section.querySelector('.fileGrid40'),more=options.querySelector('.fileGrid40');
+ const items=[...more.children];if(items.length===4){dataPages86.family.querySelectorAll('.fileAction40').forEach(n=>n.remove());dataPages86.advanced.replaceChildren(items[0],items[3]);dataPages86.family.append(items[1],items[2])}
+ dataDlg86.querySelectorAll('.moved86').forEach(n=>n.remove());const note=section.querySelector(':scope > p');if(note){note.classList.add('moved86');info86.append(note)}for(const node of section.querySelectorAll('.storageStatus18')){node.classList.add('moved86');info86.append(node)}for(const node of section.querySelectorAll('.storageDebug39')){node.classList.add('moved86');dataDlg86.insertBefore(node,dataRoot86)}
+ // The help belongs beside the information, while import remains a primary action.
+ const help=grid.querySelector('.receiveHelp73');if(help){help.classList.add('moved86');info86.append(help)}
+ section.querySelector('h3')?.remove();options.remove();
+}
+const oldDisplay86=display17;display17=function(){oldDisplay86();arrangeActions86();dataText86()};arrangeActions86();dataText86();
+function dataPage86(id,origin){if(!dataCurrent86){dataScroll86=dataDlg86.scrollTop;dataOrigin86=origin||dataRows86.querySelector('[data-data-page86="'+id+'"]')}dataCurrent86=id;dataRoot86.hidden=true;for(const [key,node] of Object.entries(dataPages86))node.hidden=key!==id;dataText86();dataDlg86.scrollTop=0;dataBackBtn86.focus({preventScroll:true})}
+function dataBack86(){if(!dataCurrent86){dataDlg86.close();return}dataCurrent86=null;dataRoot86.hidden=false;for(const node of Object.values(dataPages86))node.hidden=true;dataText86();dataDlg86.scrollTop=dataScroll86;dataOrigin86?.focus({preventScroll:true})}
+dataBackBtn86.onclick=dataBack86;
+dataDlg86.addEventListener('cancel',e=>{if(dataCurrent86){e.preventDefault();dataBack86()}});
+dataDlg86.addEventListener('close',()=>{dataCurrent86=null;dataRoot86.hidden=false;for(const node of Object.values(dataPages86))node.hidden=true;dataText86()});
+new MutationObserver(dataText86).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+
+</script><style>
+#prefs [hidden],#dataPanel [hidden]{display:none!important} #prefs {width:min(94vw,600px);max-height:90dvh;overflow:auto} #prefs .backStrip85,#dataPanel .backStrip85{position:sticky;top:-1px;z-index:10;display:block;width:100%;padding:0 0 12px;background:var(--card,#10241f)} #prefs .backStrip85 .return,#dataPanel .backStrip85 .return{position:static;float:none;box-shadow:none;margin:0}  #prefs h2,#dataPanel h2{clear:both;margin:0 0 14px} #settings85{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0} #settings85 *{min-width:0} #settings85 .name85,#settings85 .value85{overflow-wrap:anywhere} #settings85 button{width:100%;min-height:60px;margin:0;padding:10px 14px;text-align:left;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px} #settings85 .name85{flex:1;font-weight:700} #settings85 .value85{font-size:.88em;text-align:right} #settings85 .chevron85{font-size:1.6em;line-height:1} #settingsSection85{padding-bottom:8px} #about85 #appVersion{text-align:left;margin:12px 0} #privacy85{margin-top:16px} #backupInfo78{margin:1em 0} #prefs #data77{display:none!important} @media(max-width:480px){#settings85 button{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:2px 8px}#settings85 .name85{grid-column:1;grid-row:1;overflow-wrap:normal;word-break:normal}#settings85 .value85{grid-column:1;grid-row:2;text-align:left;overflow-wrap:normal;word-break:normal}#settings85 .value85:empty{display:none}#settings85 .chevron85{grid-column:2;grid-row:1 / span 2;align-self:center}}
+
+#dataPanel details summary{min-height:44px;box-sizing:border-box;padding:12px 0}#dataRows86{display:grid;gap:8px;margin-top:12px}#dataRows86 button{width:100%;min-height:60px;margin:0;padding:10px 14px;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:12px;font-weight:700}#dataRows86 button span:last-child{font-size:1.6em}#dataInfo86{margin-top:16px}#dataPanel .fileSection40{margin:0}#dataPanel .fileGrid40{display:grid;grid-template-columns:1fr;gap:4px}#dataPanel .fileAction40 button{width:100%}#dataPanel .storageDebug39:not([hidden]){display:block} 
+</style></html>
