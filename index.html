@@ -3957,10 +3957,58 @@ lang3('† Falecemento coñecido · ? Sen ano de nacemento, visible como referen
  cards+='<g role="button" tabindex="0" data-id="'+p.id+'" transform="translate('+x+' '+v+')"><title>'+labelFor(p)+'</title><rect x="-126" y="-75" width="252" height="150" rx="18" fill="'+(dead?'#424652':p.birth?'#155c51':'#685437')+'" stroke="currentColor" stroke-width="3"/>'+image+[words.slice(0,mid).join(' '),words.slice(mid).join(' '),(p.birth||'?')+(dead?' † '+(p.death||''):''),...(age?[age]:[])].map((w,j)=>'<text x="30" text-anchor="middle" fill="white" style="font-size:'+Math.min(j===3?16:23,255/Math.max(1,w.length))+'px" y="'+(j===3?64:j*36-29)+'">'+esc(w)+'</text>').join('')+'</g>'
  }
  $('countX').textContent=n+' '+lang3('nacementos','nacimientos','births');
- win.innerHTML='<svg style="width:'+Math.max(1,Math.floor(W*zoom))+'px" viewBox="0 0 '+W+' '+H+'">'+s+cards+'</svg>';for(let text of win.querySelectorAll('g[data-id] text')){const limit=text.getAttribute('x')==='30'?164:228;if(text.getComputedTextLength()>limit){text.setAttribute('textLength',limit);text.setAttribute('lengthAdjust','spacingAndGlyphs')}}win.scrollLeft=leftX;win.scrollTop=topX
+ win.innerHTML='<svg style="width:'+W*zoom+'px;height:'+H*zoom+'px" viewBox="0 0 '+W+' '+H+'">'+s+cards+'</svg>';for(let text of win.querySelectorAll('g[data-id] text')){const limit=text.getAttribute('x')==='30'?164:228;if(text.getComputedTextLength()>limit){text.setAttribute('textLength',limit);text.setAttribute('lengthAdjust','spacingAndGlyphs')}}win.scrollLeft=leftX;win.scrollTop=topX
  }
- function resizeX(z){let x=W*zoom<=win.clientWidth?W/2:(win.scrollLeft+win.clientWidth/2)/zoom,y=H*zoom<=win.clientHeight?H/2:(win.scrollTop+win.clientHeight/2)/zoom;zoom=z;paint();win.scrollLeft=x*z-win.clientWidth/2;win.scrollTop=y*z-win.clientHeight/2}
- $('smX').onclick=()=>resizeX(Math.max(.02,zoom/1.5));$('bigX').onclick=()=>resizeX(Math.min(2,zoom*1.5));$('fitX').onclick=()=>resizeX(Math.min((win.clientWidth-2)/W,(win.clientHeight-2)/H));
+ // Keep the same point under the fingers without rebuilding the SVG.
+ const touches=new Map();
+ let anchor,dragged=false;
+ Object.assign(win.style,{touchAction:'none',userSelect:'none',cursor:'grab',overflow:'hidden'});
+ function fitScale(){return Math.min(3,(win.clientWidth-2)/W,(win.clientHeight-2)/H)}
+ function point(x,y){
+  const r=win.firstElementChild.getBoundingClientRect(),b=win.getBoundingClientRect();
+  return [(x+b.left-r.left)/zoom,(y+b.top-r.top)/zoom]
+ }
+ function resizeX(z,x=win.clientWidth/2,y=win.clientHeight/2,at=point(x,y)){
+  zoom=Math.max(.0001,Math.min(3,Math.max(fitScale(),z)));
+  const svg=win.firstElementChild;
+  svg.style.width=W*zoom+'px';svg.style.height=H*zoom+'px';
+  win.scrollLeft=at[0]*zoom-x;win.scrollTop=at[1]*zoom-y
+ }
+ function gesture(){
+  const [a,b=a]=touches.values(),r=win.getBoundingClientRect();
+  return {x:(a.x+b.x)/2-r.left,y:(a.y+b.y)/2-r.top,d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))}
+ }
+ function reset(){
+  const g=gesture();anchor={...g,z:zoom,at:point(g.x,g.y)}
+ }
+ win.onpointerdown=e=>{
+  if(e.button!==0||touches.size>=2)return;
+  if(timerX)pause();
+  dragged=touches.size>0;
+  touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  // Capture on the original target so short taps still open the card.
+  e.target.setPointerCapture(e.pointerId);reset()
+ };
+ win.onpointermove=e=>{
+  if(!touches.has(e.pointerId))return;
+  touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  const g=gesture();
+  if(!dragged&&Math.hypot(g.x-anchor.x,g.y-anchor.y)<5)return;
+  dragged=true;win.style.cursor='grabbing';
+  resizeX(anchor.z*g.d/anchor.d,g.x,g.y,anchor.at)
+ };
+ win.onpointerup=win.onpointercancel=win.onlostpointercapture=e=>{
+  if(!touches.delete(e.pointerId))return;
+  if(touches.size)reset();else win.style.cursor='grab'
+ };
+ win.addEventListener('click',e=>{if(dragged&&e.detail){e.preventDefault();e.stopPropagation()}},true);
+ win.onwheel=e=>{
+  e.preventDefault();
+  const r=win.getBoundingClientRect();
+  resizeX(zoom*Math.exp(-Math.sign(e.deltaY)*.18),e.clientX-r.left,e.clientY-r.top)
+ };
+ $('smX').onclick=()=>resizeX(zoom/1.5);$('bigX').onclick=()=>resizeX(zoom*1.5);
+ $('fitX').onclick=()=>resizeX(fitScale(),win.clientWidth/2,win.clientHeight/2,[W/2,H/2]);
  function pause(){stopX();$('playX').textContent='▶'}
  bar.oninput=()=>{pause();paint()};$('prevX').onclick=()=>{bar.value=+bar.value-1;bar.oninput()};$('nextX').onclick=()=>{bar.value=+bar.value+1;bar.oninput()};
  function play(){stopX();timerX=setInterval(()=>{bar.value=+bar.value+1;paint();if(+bar.value>=nowY)pause()},+$('speedX').value)}
@@ -4236,7 +4284,7 @@ $('identity751').textContent=$('appVersion').firstChild.data;
   if(list.hidden)return;
   list.replaceChildren();
   for(const [v,...texts] of [
-   ['100','As mensaxes de envío inclúen a familia, o remitente se se coñece e a data e hora. Inclúen os totais de persoas e fotos.','Los mensajes de envío incluyen la familia, el remitente si se conoce y la fecha y hora. Incluyen los totales de personas y fotos.','Sharing messages include the family, the sender when known, and the date and time. They include totals for people and photos.'],
+   ['100','As mensaxes de envío inclúen a familia, o remitente se se coñece e a data e hora. Inclúen os totais de persoas e fotos. Na viaxe no tempo podes arrastrar e ampliar con dous dedos ou coa roda do rato.','Los mensajes de envío incluyen la familia, el remitente si se conoce y la fecha y hora. Incluyen los totales de personas y fotos. En el viaje en el tiempo puedes arrastrar y ampliar con dos dedos o la rueda del ratón.','Sharing messages include the family, the sender when known, and the date and time. They include totals for people and photos. In time travel, drag to move and pinch or scroll to zoom.'],
    ['99','Ao compartir en PNG ou PDF podes escoller a rama visible ou a árbore completa. A copia TXT sempre inclúe a árbore completa.','Al compartir en PNG o PDF puedes elegir la rama visible o el árbol completo. La copia TXT siempre incluye el árbol completo.','When sharing as PNG or PDF, choose the visible branch or the full tree. TXT copies always include the full tree.'],
    ['97','Os pais e os fillos quedan máis centrados. Ao cambiar de rama axústanse a separación e o zoom para facilitar a lectura. Ver todo recupera a vista xeral.','Los padres y los hijos quedan más centrados. Al cambiar de rama se ajustan la separación y el zoom para facilitar la lectura. Ver todo recupera la vista general.','Parents and children are more centered. Switching branches adjusts spacing and zoom for easier reading. View all restores the overview.'],
    ['96','Axústase a distribución das ramas para aproveitar mellor o espazo e achegar as conexións entre xeracións. Algúns cruces poden permanecer.','Se ajusta la distribución de las ramas para aprovechar mejor el espacio y acercar las conexiones entre generaciones. Algunos cruces pueden permanecer.','Branch spacing is adjusted to use space more efficiently and bring connections between generations closer together. Some crossings may remain.'],
