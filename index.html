@@ -4718,9 +4718,50 @@ const RAICES_OFFICIAL_URL_84='https://anxolamas-ops.github.io/Raices/';
  while(box.firstChild)old.append(box.firstChild);
  box.append(old);
  const ui=document.createElement('div');
- ui.innerHTML=`<div class="shareHead84"><button type="button" id="shareClose84"></button><h2 id="shareHeading84"></h2></div><p id="shareFamily84"></p><p id="sharePrivacy84"></p><div id="shareActions84"><div id="shareRows87"></div><div class="shareAppGroup84"><button type="button" id="shareApp84"></button><small id="shareAppHelp84"></small></div></div><p id="shareStatus84" role="status" aria-live="polite"></p><p id="shareLink84" hidden></p>`;
- box.append(ui);
- const style=document.createElement('style');style.textContent='#shareActions84,#shareRows87{display:grid;gap:8px}#shareRows87 .shareRow87{border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:6px;min-width:0}#shareRows87 .shareLabel87{font-weight:700;overflow-wrap:anywhere}#shareRows87 .shareSize84{font-weight:normal;font-size:.88em}#shareRows87 .shareControls87{display:flex;flex-wrap:wrap;gap:8px}#shareRows87 button{flex:1 1 125px;min-height:44px;margin:0}#shareBox #sharePrivacy84{font-size:.9em}#shareBox #shareFamily84{font-weight:bold}#shareLink84{overflow-wrap:anywhere;user-select:all}.shareHead84{display:flex;align-items:center;gap:12px}.shareHead84 button{flex:none;width:auto;min-height:44px;white-space:nowrap}.shareHead84 h2{min-width:0;overflow-wrap:normal;word-break:normal}@media(max-width:360px){.shareHead84{flex-wrap:wrap}}.shareAppGroup84{border-top:1px solid currentColor;padding-top:8px;margin-top:3px}.shareAppGroup84 button{width:100%;min-height:44px;text-align:left}.shareAppGroup84 small{display:block;margin:2px 0 0!important}';document.head.append(style);
+ ui.innerHTML=`<div class="shareHead84"><button type="button" id="shareClose84"></button><h2 id="shareHeading84"></h2></div><div class="shareAppGroup84"><button type="button" id="shareApp84"></button><small id="shareAppHelp84"></small></div><p id="shareLink84" hidden></p><p id="shareFamily84"></p><p id="sharePrivacy84"></p><div id="shareActions84"><div id="shareRows87"></div></div><p id="shareStatus84" role="status" aria-live="polite"></p>`;
+ ui.className='shareLayout101';box.append(ui);
+ const style=document.createElement('style');style.textContent='#shareActions84,#shareRows87{display:grid;gap:8px}#shareRows87 .shareRow87{border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:6px;min-width:0}#shareRows87 .shareLabel87{font-weight:700;overflow-wrap:anywhere}#shareRows87 .shareSize84{font-weight:normal;font-size:.88em}#shareRows87 .shareControls87{display:flex;flex-wrap:wrap;gap:8px}#shareRows87 button{flex:1 1 125px;min-height:44px;margin:0}#shareBox #sharePrivacy84{font-size:.9em}#shareBox #shareFamily84{font-weight:bold}#shareLink84{overflow-wrap:anywhere;user-select:all}.shareHead84{display:flex;align-items:center;gap:12px}.shareHead84 button{flex:none;width:auto;min-height:44px;white-space:nowrap}.shareHead84 h2{min-width:0;overflow-wrap:normal;word-break:normal}@media(max-width:360px){.shareHead84{flex-wrap:wrap}}.shareAppGroup84{border-top:1px solid currentColor;padding-top:8px;margin-top:3px}.shareAppGroup84 button{width:100%;min-height:44px;text-align:left}.shareAppGroup84 small{display:block;margin:2px 0 0!important}';style.textContent+=`
+#shareBox{width:min(96vw,540px);max-width:96vw;max-height:96vh;max-height:96dvh;padding:10px 12px;box-sizing:border-box;overflow:auto;line-height:1.22}
+#shareBox .shareHead84{gap:10px;flex-wrap:nowrap}
+#shareBox #shareHeading84{font-size:1.2em;line-height:1.12;min-height:0;margin:0}
+#shareBox button{font-size:max(16px,.96em);line-height:1.12;padding:5px 8px;min-height:44px;margin:0}
+#shareBox .shareAppGroup84{border:0;margin:5px 0 7px;padding:0}
+#shareBox #shareApp84{text-align:center}
+#shareBox #shareAppHelp84{text-align:center;font-size:max(14px,.82em)}
+#shareBox p{margin:5px 0}
+#shareBox #sharePrivacy84,#shareBox #clipboard100{font-size:max(14px,.85em);line-height:1.24;margin:0 0 6px}
+#shareBox #clipboard100{margin:0}
+#shareBox #shareRows87{gap:6px}
+#shareBox .shareRow87{padding:6px 8px;gap:5px}
+#shareBox .shareLabel87{font-size:max(16px,.94em)}
+#shareBox .shareSize84{white-space:nowrap;font-size:max(14px,.9em)}
+#shareBox .shareControls87{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#shareBox #shareStatus84:empty{display:none}
+#shareBox .shareLabel87{display:flex;align-items:baseline;justify-content:space-between;gap:6px;color:var(--gold)}
+#shareBox .shareSize84{color:var(--ink)}
+#shareBox .shareControls87{gap:10px}
+@media(min-height:580px){
+ #shareBox .shareLayout101{display:flex;flex-direction:column;min-height:min(89dvh,740px)}
+ #shareBox #shareHeading84{font-size:1.35em}
+ #shareBox .shareAppGroup84{margin:8px 0 6px}
+ #shareBox #shareAppHelp84{margin-top:4px!important}
+ #shareBox #shareFamily84{font-size:1.05em;margin:4px 0 6px}
+ #shareBox #shareActions84{flex:1;display:flex;flex-direction:column}
+ #shareBox #shareRows87{flex:1;display:flex;flex-direction:column;gap:clamp(7px,1.4dvh,13px)}
+ #shareBox .shareRow87{flex:1 0 auto;align-content:space-evenly;padding:6px 10px;gap:6px}
+ #shareBox #clipboard100,#shareBox #sharePrivacy84{line-height:1.32}
+ #shareBox #sharePrivacy84{margin-bottom:9px}
+}
+@media(orientation:landscape) and (max-height:510px) and (min-width:650px){
+ #shareBox{width:96vw}
+ #shareBox #shareRows87{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #shareBox #shareBranch99{grid-column:1/-1}
+ #shareBox .shareRow87{align-content:start}
+ #shareBox .shareControls87{grid-template-columns:1fr}
+ #shareBox .shareAppGroup84{float:right;width:43%;margin:0 0 5px 8px}
+ #shareBox #shareActions84{clear:both}
+}
+`;document.head.append(style);
  let session=null;
  const tr=(gl,es,en)=>lang3(gl,es,en);
  const signature=()=>JSON.stringify([packet(true),document.body.dataset.look,$('familyTitle').textContent,mode,branch91,branchRef91]);
@@ -4779,17 +4820,17 @@ const RAICES_OFFICIAL_URL_84='https://anxolamas-ops.github.io/Raices/';
  fullShareX=function(){
   if(box.open)return;
   const s={signature:signature(),files:{},origin:modalOrigin73(),backupKey:backupKey78(),backupChanged:backupRead78(backupKey78()).changed};session=s;sharing66=s;
-  $('shareHeading84').textContent=tr('Compartir e descargar','Compartir y descargar','Share and download');
+  $('shareHeading84').textContent=tr('Compartir','Compartir','Share');
   $('shareFamily84').textContent=(family||tr('Árbore familiar','Árbol familiar','Family tree'))+' · '+people.length+' '+(people.length===1?tr('persoa','persona','person'):tr('persoas','personas','people'));
-  $('sharePrivacy84').textContent=tr('Só persoas de confianza: a copia editable inclúe fotos, notas e historial de baixas.','Solo personas de confianza: la copia editable incluye fotos, notas e historial de bajas.','Trusted people only: the editable copy includes photos, notes and deletion history.');
-  const labels={txt:tr('Árbore completa de Raíces (TXT editable)','Árbol completo de Raíces (TXT editable)','Complete Raíces tree (editable TXT)'),png:tr('Imaxe PNG','Imagen PNG','PNG image'),pdf:tr('Documento PDF','Documento PDF','PDF document')};
+  $('sharePrivacy84').textContent=tr('Só con persoas de confianza. O TXT inclúe fotos, notas e historial de baixas.','Solo con personas de confianza. El TXT incluye fotos, notas e historial de bajas.','Trusted people only. TXT includes photos, notes and deletion history.');
+  const labels={txt:tr('Árbore completa (TXT)','Árbol completo (TXT)','Full tree (TXT)'),png:tr('Imaxe PNG','Imagen PNG','PNG image'),pdf:tr('PDF','PDF','PDF')};
   const rows=$('shareRows87');rows.replaceChildren();
   const filtered=mode==='map'&&branch91!=='all'&&!!branchSet91();
   let branch=filtered, generation=0;
   if(filtered){const wrap=document.createElement('label');wrap.id='shareBranch99';const toggle=document.createElement('input');toggle.type='checkbox';toggle.id='shareBranchToggle99';toggle.checked=true;wrap.append(toggle,document.createTextNode(' '+tr('PNG e PDF: rama mostrada (desmarca para a árbore completa)','PNG y PDF: rama mostrada (desmarca para el árbol completo)','PNG and PDF: displayed branch (uncheck for the whole tree)')));rows.append(wrap);toggle.onchange=()=>{branch=toggle.checked;status('');prepareImages()}}
   for(const kind of ['txt','png','pdf']){
    const row=document.createElement('div');row.className='shareRow87';row.dataset.shareKind87=kind;
-   const label=document.createElement('div');label.className='shareLabel87';label.textContent=labels[kind]+' · ';
+   const label=document.createElement('div');label.className='shareLabel87';label.textContent=labels[kind];
    const size=document.createElement('span');size.className='shareSize84';size.textContent=tr('Preparando…','Preparando…','Preparing…');label.append(size);
    const controls=document.createElement('div');controls.className='shareControls87';
    const share=document.createElement('button');share.type='button';share.className='shareButton87';share.textContent=tr('Compartir','Compartir','Share');share.setAttribute('aria-label',tr('Compartir','Compartir','Share')+' '+labels[kind]);share.disabled=true;share.onclick=()=>shareFile(kind);
@@ -4797,11 +4838,11 @@ const RAICES_OFFICIAL_URL_84='https://anxolamas-ops.github.io/Raices/';
    controls.append(share,download);row.append(label,controls);rows.append(row);
    if(kind==='txt'){
     const note=document.createElement('small');note.id='clipboard100';note.setAttribute('role','status');
-    note.textContent=tr('Ao compartir por WhatsApp, terás a mensaxe cos datos da árbore no portapapeis. Mantén pulsado o campo de mensaxe e escolle Pegar.','Al compartir por WhatsApp, tendrás el mensaje con los datos del árbol en el portapapeles. Mantén pulsado el campo de mensaje y elige Pegar.','When sharing via WhatsApp, the message with the tree details will be on your clipboard. Press and hold the message field and choose Paste.');
+    note.textContent=tr('WhatsApp: a mensaxe cópiase ao portapapeis. Mantén pulsado e escolle Pegar.','WhatsApp: el mensaje se copia al portapapeles. Mantén pulsado y elige Pegar.','For WhatsApp, the message is copied to your clipboard. Press and hold, then tap Paste.');
     row.append(note)
    }
   }
-  $('shareApp84').textContent=tr('Compartir a aplicación Raíces','Compartir la aplicación Raíces','Share the Raíces app');$('shareClose84').textContent=tr('Atrás','Atrás','Back');$('shareAppHelp84').textContent=tr('Só a ligazón, sen datos familiares.','Solo el enlace, sin datos familiares.','Link only, no family data.');$('shareLink84').hidden=true;status('');
+  $('shareApp84').textContent=tr('Compartir ligazón a Raíces','Compartir enlace a Raíces','Share Raíces link');$('shareClose84').textContent=tr('Atrás','Atrás','Back');$('shareAppHelp84').textContent=tr('Sen datos familiares','Sin datos familiares','No family data');$('shareLink84').hidden=true;status('');
   suspendModal73(s.origin);box.showModal();box.scrollTop=0;
   function ready(kind,f){if(session!==s||!box.open)return;if(!current(s)){status(tr('A árbore cambiou. Pecha e abre de novo este menú.','El árbol cambió. Cierra y abre de nuevo este menú.','The tree changed. Close and reopen this menu.'));return}s.files[kind]=f;const row=rows.querySelector('[data-share-kind87="'+kind+'"]');row.querySelector('.shareSize84').textContent=new Intl.NumberFormat(prefs.lang==='en'?'en':'es',{maximumFractionDigits:1}).format(f.size>=1000000?f.size/1000000:f.size/1000)+' '+(f.size>=1000000?'MB':'KB');row.querySelector('.downloadButton87').disabled=false;let supported=false;try{supported=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:[f],text:message100(kind,s)}))}catch(e){}const share=row.querySelector('.shareButton87');share.disabled=!supported;if(!supported)share.title=tr('Compartir ficheiros non está dispoñible neste dispositivo.','Compartir archivos no está disponible en este dispositivo.','File sharing is not available on this device.')}
   function failed(kind){if(session!==s||!box.open)return;rows.querySelector('[data-share-kind87="'+kind+'"] .shareSize84').textContent=tr('Non dispoñible','No disponible','Unavailable');status(tr('Non se puido preparar un ficheiro. Pecha e volve intentalo.','No se pudo preparar un archivo. Cierra y vuelve a intentarlo.','Could not prepare a file. Close and try again.'))}
